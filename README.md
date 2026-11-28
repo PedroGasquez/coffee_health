@@ -17,7 +17,7 @@ Os resultados indicam associações nos dados sintéticos, não relações de ca
 ```
 data/        dataset original (não deve ser alterado)
 docs/        enunciado e dicionário de dados (Read_Dataset_Coffee_Health.md) e trilha do projeto (trilha_projeto.csv)
-notebooks/   notebook com a análise
+notebooks/   notebook com a análise (analise_coffee_health_v1.ipynb é a versão entregue)
 scripts/     gerador do documento impresso no padrão ABNT
 ```
 
@@ -36,9 +36,9 @@ scripts/     gerador do documento impresso no padrão ABNT
    pip install -r requirements.txt
    ```
 
-2. Copie `.env.example` para `.env`. Os valores fixos do projeto (caminho do CSV, semente aleatória, proporção de teste, tamanho dos gráficos) ficam lá.
+2. Abra `notebooks/analise_coffee_health_v1.ipynb` e execute **Restart & Run All**.
 
-3. Abra `notebooks/analise_coffee_health.ipynb` e execute **Restart & Run All**.
+O notebook não depende de arquivo `.env`: os valores fixos (caminho do CSV, semente aleatória, proporção de teste, tamanho dos gráficos, limites das faixas) ficam na célula **Configuração**, no início do notebook.
 
 No Google Colab, envie o CSV para a sessão e ajuste `DATA_PATH` na célula de configuração.
 
@@ -46,7 +46,7 @@ No Google Colab, envie o CSV para a sessão e ajuste `DATA_PATH` na célula de c
 
 O documento de análise fica em `docs/documento/` (`.docx` editável e `.pdf` para impressão) e segue a NBR 14724: capa, folha de rosto, resumo, *abstract*, listas, sumário, texto e referências. O conteúdo vem do notebook `analise_coffee_health_v1.ipynb`, e as figuras de `docs/documento/figuras/` são as saídas dele.
 
-1. Se precisar, ajuste no `.env` a identificação do trabalho (`DOC_INSTITUICAO`, `DOC_CURSO`, `DOC_UNIDADE_CURRICULAR`, `DOC_PROFESSOR`, `DOC_CIDADE`, `DOC_AUTORES`).
+1. Se precisar, copie `.env.example` para `.env` e ajuste a identificação do trabalho (`DOC_INSTITUICAO`, `DOC_CURSO`, `DOC_UNIDADE_CURRICULAR`, `DOC_PROFESSOR`, `DOC_CIDADE`, `DOC_AUTORES`).
 2. Gere o documento:
 
    ```

@@ -393,10 +393,10 @@ s, constru=C3=ADdos sobre o matplotlib.</p></div>
     <div class=3D"card lib r" style=3D"--i:6"><div class=3D"ico">sk</div><h=
 3>scikit-learn</h3><p>=C3=81rvore de Decis=C3=A3o da Q8 (prever <code>Sleep=
 _Quality</code>) e regress=C3=A3o linear nas hip=C3=B3teses.</p></div>
-    <div class=3D"card lib r" style=3D"--i:7"><div class=3D"ico">.env</div>=
-<h3>python-dotenv =C2=B7 os =C2=B7 pathlib</h3><p>Valores fixos (caminho do=
- CSV, semente, limites das faixas) ficam no <code>.env</code>, fora do c=C3=
-=B3digo.</p></div>
+    <div class=3D"card lib r" style=3D"--i:7"><div class=3D"ico">cfg</div><=
+h3>pathlib =C2=B7 c=C3=A9lula de configura=C3=A7=C3=A3o</h3><p>Valores fixo=
+s (caminho do CSV, semente, limites das faixas) ficam reunidos em uma c=C3=
+=A9lula no in=C3=ADcio do notebook.</p></div>
     <div class=3D"card lib r" style=3D"--i:8"><div class=3D"ico">sp</div><h=
 3>scipy</h3><p>Testes estat=C3=ADsticos das hip=C3=B3teses com <code>scipy.=
 stats</code>: Pearson, Spearman, ANOVA, teste t e qui-quadrado.</p></div>

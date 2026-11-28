@@ -314,7 +314,6 @@ def procedimentos(d):
             ["seaborn", "Gráficos estatísticos sobre o matplotlib", "Waskom (2021)"],
             ["SciPy", "Testes de correlação, teste *t*, qui-quadrado e análise de variância", "Virtanen *et al.* (2020)"],
             ["scikit-learn", "Separação entre treino e teste, árvore de decisão e regressão linear", "Pedregosa *et al.* (2011)"],
-            ["python-dotenv", "Leitura dos parâmetros fixos guardados no arquivo .env", "–"],
         ],
         [3.0, 9.0, 4.0],
         FONTE_AUTORES_QUADRO,
@@ -322,7 +321,7 @@ def procedimentos(d):
     d.paragrafo(
         "Como boa prática de desenvolvimento, os valores fixos da análise, tais como a semente aleatória, a "
         "proporção de teste, os limites das faixas de consumo e o tamanho mínimo dos grupos no k-anonimato, "
-        "ficam em um arquivo de configuração (.env), e não espalhados pelo código. O código é versionado em um "
+        "ficam reunidos em uma célula de configuração no início do *notebook*, e não espalhados pelo código. O código é versionado em um "
         "repositório Git, e cada alteração é integrada por meio de *pull request*, o que mantém o histórico das "
         "decisões tomadas pelo grupo."
     )

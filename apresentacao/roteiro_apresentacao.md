@@ -28,7 +28,7 @@ Os blocos seguem a ordem do notebook e crescem em complexidade: o primeiro é de
 - O bloco 1 não tem cálculo novo: é `shape`, `dtypes`, `head()` e `describe()`. Dá para dominar em pouco tempo e abre a apresentação com segurança.
 - O bloco 2 acrescenta uma ideia por vez (ausente, duplicado, cópia, média por grupo), sempre com resultado fácil de conferir na tela.
 - Os blocos 3, 4 e 5 concentram o que gera mais pergunta difícil: correlação, modelo de classificação, LGPD e p-valor.
-- Quem apresenta o bloco 5 também é o **apoio técnico**: se alguém travar numa pergunta de código, `.env` ou Git, ele complementa.
+- Quem apresenta o bloco 5 também é o **apoio técnico**: se alguém travar numa pergunta de código, configuração ou Git, ele complementa.
 
 **Regra de passagem:** cada um termina com uma frase que entrega a palavra ao próximo (está no fim de cada roteiro). Evita silêncio e mostra que o grupo conhece o trabalho inteiro.
 
@@ -76,10 +76,9 @@ Contagem por tipo: 5 contínuas, 2 discretas, 3 nominais, 3 ordinais, 2 binária
 | `seaborn` | Gráficos estatísticos prontos, construídos sobre o matplotlib | `regplot` (Q5), `boxplot` (Q6, Q7), `heatmap` (Q9), `set_theme` |
 | `scikit-learn` | Machine Learning | `train_test_split`, `DecisionTreeClassifier`, `accuracy_score` (Q8), `LinearRegression` (H1) |
 | `scipy` | Testes estatísticos | `pearsonr`, `spearmanr`, `ttest_ind`, `chi2_contingency`, `f_oneway` (hipóteses) |
-| `python-dotenv` | Ler o arquivo `.env` | `load_dotenv` na célula de configuração |
-| `os` e `pathlib` | Variáveis de ambiente e caminhos de arquivo | `os.getenv`, `Path` |
+| `pathlib` | Caminhos de arquivo | `Path` na célula de configuração |
 
-Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-learn treina o modelo, scipy testa as hipóteses e o dotenv guarda as configurações."**
+Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-learn treina o modelo e scipy testa as hipóteses."**
 
 ### 2.4 Conceitos
 
@@ -125,7 +124,7 @@ Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-le
 
 **Boas práticas do projeto**
 
-- **Números fixos ficam no `.env`** (semente aleatória, tamanho do teste, top 5, limites das faixas), não espalhados no código. Muda-se num lugar só.
+- **Números fixos ficam na célula de configuração**, no início do notebook (semente aleatória, tamanho do teste, top 5, limites das faixas), não espalhados no código. Muda-se num lugar só, e o notebook roda sem nenhum arquivo extra.
 - **`RANDOM_STATE=42`:** semente que faz o sorteio de treino e teste dar sempre o mesmo resultado.
 - **Git com branch e pull request:** cada etapa foi feita numa branch `feat/` ou `fix/` e revisada antes de entrar na `main`.
 
@@ -167,7 +166,7 @@ Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-le
 | Por que não preencheram os vazios de `Health_Issues`? | Porque são quase 60% da coluna. Preencher com `Mild` ou tratar como "sem problema" inventaria informação. Rotulamos como `Não informado` e, na Q10, filtramos só os preenchidos. |
 | Como garantem que o arquivo original não foi alterado? | O CSV só é lido. Trabalhamos em `df`, cópia de `df_original`, e no fim conferimos que o original continua com os 5.941 ausentes. |
 | Qual a diferença entre média e mediana? | A média soma e divide; a mediana é o valor central. A mediana não é puxada por extremos. Quando as duas são próximas, não há distorção por *outliers*. |
-| Para que serve o `.env`? | Guarda os valores fixos do projeto, como a semente e o tamanho do teste, fora do código. |
+| Para que serve a célula de configuração? | Reúne os valores fixos do projeto, como a semente e o tamanho do teste, com nome e comentário. Evita números soltos no código e permite mudar tudo num lugar só. |
 | Qual a unidade de `Coffee_Intake`? | O arquivo não informa. Como cada unidade equivale a cerca de 95 mg de cafeína, é compatível com xícaras, mas tratamos como "unidade de consumo". |
 | Quem fez o quê? | Cada um responde pelo próprio bloco, e todos revisaram o notebook inteiro pelos pull requests. |
 | Usaram inteligência artificial? | Sim, como apoio, e isso está declarado na seção do documento impresso sobre IA generativa. O grupo revisou e sabe explicar cada trecho. |
@@ -179,7 +178,7 @@ O enunciado avisa que isso pode acontecer. Regras para não se perder:
 - Antes da apresentação, rode **Restart & Run All** e confirme que não há erro.
 - Para testar algo, **crie uma célula nova** abaixo da original em vez de editar a que funciona.
 - Depois de alterar, rode a célula e leia o resultado em voz alta.
-- Os valores vêm do `.env`. Se mudar o `.env`, é preciso **reiniciar o kernel**, porque o `load_dotenv` não sobrescreve o que já foi carregado. Na hora, é mais rápido redefinir a variável numa célula, por exemplo `TOP_N_PAISES = 10`.
+- Os valores fixos estão na célula de configuração (seção 2 do notebook). Se alterar uma constante lá, é preciso **executar de novo as células seguintes**. Na hora, é mais rápido redefinir a variável numa célula nova, por exemplo `TOP_N_PAISES = 10`.
 - Ao agrupar por `Sleep_Quality`, `Stress_Level` ou `Health_Issues`, use `observed=True`.
 
 Alterações que todos devem conseguir fazer:
@@ -323,7 +322,7 @@ df["Country"].nunique()        # quantos países diferentes (20)
 | `Health_Issues` também ficou ordenada? | Ela ficou com as categorias na sequência certa, mas sem `ordered=True`, porque `Não informado` não é maior nem menor que as outras. |
 | O grupo `Other` tem 226 pessoas. Isso importa? | Sim. Com grupo pequeno, a média oscila mais, então comparamos com cautela. |
 | Espanha é o país que mais consome café? | Neste dataset, tem a maior média, mas por 0,01 de diferença. Na prática, os países empatam. |
-| Para que serve o `TOP_N_PAISES`? | É a quantidade de países no ranking, definida no `.env`. Mudando o valor, o ranking muda sem mexer no código. |
+| Para que serve o `TOP_N_PAISES`? | É a quantidade de países no ranking, definida na célula de configuração. Mudando o valor ali, o ranking muda sem mexer no restante do código. |
 
 **Alteração de código para treinar**
 
@@ -491,7 +490,7 @@ pd.crosstab(df["Stress_Level"], df["Sleep_Quality"])
 | Qual a diferença entre anonimização e pseudonimização? | Na pseudonimização, troca-se o identificador por um código e ainda é possível voltar à pessoa com uma chave. Na anonimização, isso não é mais possível, e o dado deixa de ser pessoal (art. 12). |
 | Qual base legal permitiria tratar esses dados? | Por serem dados de saúde, uma das hipóteses do art. 11, como consentimento específico do titular ou estudo por órgão de pesquisa, com anonimização sempre que possível. |
 | Por que a última faixa etária vai de 45 a 80? | Há só 185 registros acima de 60 anos. Com uma faixa separada, a supressão eliminava todos os idosos. Juntar reduz a precisão, mas não apaga um grupo. |
-| Por que k = 5? | É um valor de referência comum e está no `.env`. Aumentar o k protege mais e descarta mais registros. |
+| Por que k = 5? | É um valor de referência comum e está na célula de configuração como `K_ANONIMATO`. Aumentar o k protege mais e descarta mais registros. |
 
 **Alteração de código para treinar**
 
@@ -584,7 +583,7 @@ medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 | Por que usar Pearson e Spearman? | Para conferir se o resultado depende de a relação ser uma reta. Como os dois coincidem, não depende. |
 | O que significa "controlar" variáveis na regressão? | Estimar a associação do café com o sono comparando pessoas com a mesma idade, IMC, atividade, fumo e álcool. |
 | Quando usar teste *t*, ANOVA e qui-quadrado? | Teste *t* para a média de dois grupos, ANOVA para três ou mais e qui-quadrado quando as duas variáveis são categóricas. |
-| De onde vem o limite de 400 mg? | É a referência de consumo diário seguro para adultos saudáveis citada por agências de saúde. Está no `.env` como `LIMITE_CAFEINA_MG`. |
+| De onde vem o limite de 400 mg? | É a referência de consumo diário seguro para adultos saudáveis citada por agências de saúde. Está na célula de configuração como `LIMITE_CAFEINA_MG`. |
 | Na H3, por que `Fair` e `Poor` têm 100% de problemas? | É uma regra do gerador sintético: todo registro com sono ruim tem problema registrado. Isso mostra que a saúde foi gerada a partir do sono, não do café. |
 | A H3 prova que o café prejudica a saúde pelo sono? | Não prova causa. Mostra que, nos dados, a associação entre café e saúde desaparece quando se compara gente com o mesmo sono. |
 | A H4 quer dizer que fumar não faz mal? | Não. Quer dizer que este dataset não contém esse efeito. É uma limitação dos dados sintéticos, e por isso ele não serve para estudar esses hábitos. |
@@ -615,7 +614,7 @@ stats.pearsonr(df["Coffee_Intake"], df["Heart_Rate"])
 
 ## 4. Plano de ensaio (29/11)
 
-1. **Notebook:** rodar Restart & Run All no computador que será usado na apresentação e confirmar que o `.env` existe.
+1. **Notebook:** rodar Restart & Run All no computador que será usado na apresentação. O notebook não precisa de arquivo `.env`.
 2. **Leitura individual (antes do ensaio):** seção 2 inteira e o próprio bloco.
 3. **Primeira rodada, cronometrada:** cada um apresenta o bloco com os slides. Anotar quem passou do tempo.
 4. **Segunda rodada, perguntas:** quem acabou de apresentar responde a três perguntas do próprio bloco, feitas pelos colegas, e a uma da seção 2.7.
