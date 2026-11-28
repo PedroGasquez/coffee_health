@@ -9,8 +9,6 @@ Apresentação em **30/11**, UC Análise de Dados e Big Data. Este roteiro acomp
 2. Cada um estuda o próprio bloco na [seção 3](#3-roteiro-por-integrante): células do notebook, fala sugerida, números e perguntas.
 3. No ensaio de 29/11, cada um apresenta o bloco em voz alta e faz a alteração de código indicada ([seção 4](#4-plano-de-ensaio-2911)).
 
-> **Pendência a decidir antes do ensaio:** as hipóteses dos slides não são as mesmas do notebook v1 e do documento impresso. Veja a [seção 5](#5-pendência-hipóteses-dos-slides--hipóteses-do-notebook-v1).
-
 ---
 
 ## 1. Distribuição da apresentação
@@ -23,7 +21,7 @@ Os blocos seguem a ordem do notebook e crescem em complexidade: o primeiro é de
 | 2 | Gabriel Strapasson Correa | Qualidade/ETL (Q2), perfil (Q3) e consumo (Q4) | Seção 5 e Q3, Q4 (células 22 a 53) | "O original nunca é alterado" · "Uma coluna esconde quase 60% do mistério" · "Quem são essas 10 mil pessoas?" · "O café não tem pátria" | 3 min | Limpeza, contagens e médias por grupo |
 | 3 | Pedro Henrique de Lima Gasquez | Relações entre variáveis: Q5, Q6, Q7 e Q9 | Células 54 a 71 e 81 a 86 | "Uma xícara = 95 mg" · "Mais café, menos sono" · "Estresse rouba horas de sono" · "A pista que mudou a análise" | 3 min | Correlação, agrupamento duplo, boxplot e mapa de calor |
 | 4 | Pedro Henrique Nicolotti Marcondes da Silveira | Machine Learning (Q8), saúde (Q10) e LGPD | Células 72 a 80 e 87 a 106 | "Problemas de saúde: o culpado não é o café" · cartão "LGPD e ética" de "Antes de tirar conclusões" | 3 min 30 | Árvore de Decisão, *overfitting*, causalidade e k-anonimato |
-| 5 | Rodriggo Miranda | Hipóteses H1 a H4, cuidados e conclusão | Seções 8 e 9 (células 107 a 121) | "Quatro hipóteses postas à prova" e seguintes · "Antes de tirar conclusões" · slide final | 3 min | Testes estatísticos, regressão e mediação |
+| 5 | Rodriggo Miranda | Hipóteses H1 a H4, cuidados e conclusão | Seções 8 e 9 (células 107 a 121) | "Quatro hipóteses postas à prova" · "Mais café, menos horas de sono" · "400 mg de cafeína: degrau ou rampa?" · "Com o mesmo sono, a diferença desaparece" · "Fumo, álcool e exercício não aparecem nos dados" · "Antes de tirar conclusões" · slide final | 3 min | Testes estatísticos, regressão e mediação |
 
 **Por que essa divisão**
 
@@ -625,28 +623,3 @@ stats.pearsonr(df["Coffee_Intake"], df["Heart_Rate"])
 6. **Troca de blocos:** cada um explica em uma frase o resultado principal do bloco de outro colega. O professor pode perguntar fora da ordem.
 
 **Se der branco:** leia o que está no slide, diga o número principal e passe a palavra. **Se não souber a resposta:** diga o que sabe e peça complemento a um colega pelo nome.
-
----
-
-## 5. Pendência: hipóteses dos slides × hipóteses do notebook v1
-
-Os slides em `apresentacao/apresentacao_coffee_health.html` foram montados antes do notebook v1 e trazem quatro hipóteses do notebook completo. O notebook v1 e o documento impresso trazem outras quatro. Só a dos 400 mg coincide.
-
-| Slides | Notebook v1 e documento impresso |
-|---|---|
-| Mais café está associado a mais estresse | H1 — Mais café reduz a duração do sono |
-| Ultrapassar 400 mg de cafeína marca uma piora clara | H2 — Ultrapassar 400 mg de cafeína marca uma piora clara |
-| Após os 50 anos, o risco de problemas de saúde dispara | H3 — O café afeta a saúde apenas indiretamente, via sono |
-| O perfil demográfico explica as diferenças de consumo | H4 — Tabagismo, álcool e atividade física influenciam a saúde |
-
-O bloco 5 deste roteiro segue o notebook v1 e o documento. O grupo precisa escolher:
-
-- **Atualizar os slides** para H1 a H4 do v1, se o arquivo entregue no Classroom ainda puder ser o mesmo da apresentação; ou
-- **Manter os slides** e apresentar as hipóteses deles. Nesse caso, use o resumo abaixo, tirado de `notebooks/analise_coffee_health.ipynb` (H3, H5, H7 e H10), e avise que o documento impresso detalha outras quatro.
-
-| Hipótese dos slides | Resultado | Veredito |
-|---|---|---|
-| Mais café, mais estresse | Consumo médio de 2,37 (`Low`), 2,76 (`Medium`) e 2,98 (`High`); ANOVA com F = 117,09 e p < 0,001. Ressalva: `Stress_Level` repete a informação de `Sleep_Quality`. | Confirmada, com ressalva |
-| Limite de 400 mg | Igual à H2 do v1. | Parcialmente confirmada |
-| Após os 50 anos | Até 50 anos, 34,55% têm problema registrado; a partir de 51, 100%. Idade média de 36,62 (`Mild`), 48,09 (`Moderate`) e 56,59 (`Severe`). | Confirmada: regra rígida do gerador |
-| Perfil demográfico | Médias quase iguais entre países (p = 0,6894), gêneros (p = 0,6916) e ocupações (p = 0,8016). | Rejeitada |
