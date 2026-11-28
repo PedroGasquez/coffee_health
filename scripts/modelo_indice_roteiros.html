@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiros · Coffee &amp; Health</title>
+<style>
+:root{--fundo:#faf6f0;--papel:#fff;--texto:#2a1f17;--suave:#6f6156;--linha:#e6dccf;--cafe:#8a5a2b}
+@media (prefers-color-scheme:dark){:root{--fundo:#16110d;--papel:#211a14;--texto:#f3e9dc;--suave:#b3a595;--linha:#3a2e24;--cafe:#e0a458}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+.rotulo{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cafe);font-weight:700}
+h1{font-size:1.6rem;line-height:1.25;margin:.2em 0 .3em}
+p{color:var(--suave);margin:0 0 1.2em}
+a{color:var(--cafe);font-weight:600}
+.tabela{overflow-x:auto;background:var(--papel);border:1px solid var(--linha);border-radius:14px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linha)}
+tr:last-child td{border-bottom:0}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+td span{color:var(--suave);font-size:.9rem}
+td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+  <div class="rotulo">Coffee &amp; Health · Apresentação presencial</div>
+  <h1>Roteiros individuais</h1>
+  <p>A apresentação inteira dura {{TEMPO_TOTAL}}. Abra o seu roteiro interativo para ensaiar com cronômetro e treinar as perguntas; o PDF é a mesma versão, pronta para imprimir.</p>
+  <div class="tabela">
+    <table>
+      <tr><th>Ordem</th><th>Integrante e bloco</th><th>No relógio</th><th>Roteiro</th></tr>
+      {{LINHAS}}
+    </table>
+  </div>
+</main>
+</body>
+</html>
