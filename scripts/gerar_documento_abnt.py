@@ -21,11 +21,11 @@ from matplotlib.patches import FancyBboxPatch
 
 from abnt import RAIZ, TAMANHO_TABELA_LARGA, TAMANHO_TABELA_MEDIA, DocumentoABNT
 
-# Identificação do trabalho (definida no .env; os colchetes marcam o que falta preencher)
-INSTITUICAO = os.getenv("DOC_INSTITUICAO", "[NOME DA INSTITUIÇÃO]")
-CURSO = os.getenv("DOC_CURSO", "[NOME DO CURSO]")
-PROFESSOR = os.getenv("DOC_PROFESSOR", "[NOME DO PROFESSOR]")
-CIDADE = os.getenv("DOC_CIDADE", "[CIDADE]")
+# Identificação do trabalho (pode ser redefinida no .env)
+INSTITUICAO = os.getenv("DOC_INSTITUICAO", "Centro Universitário Curitiba - UniCuritiba")
+CURSO = os.getenv("DOC_CURSO", "Análise de Dados e Big Data")
+PROFESSOR = os.getenv("DOC_PROFESSOR", "Flavio Henrique da Silva")
+CIDADE = os.getenv("DOC_CIDADE", "Curitiba/PR")
 ANO = os.getenv("DOC_ANO", "2026")
 DATA_ACESSO = os.getenv("DOC_DATA_ACESSO", "28 nov. 2026")
 AUTORES = [
@@ -33,10 +33,10 @@ AUTORES = [
     for autor in os.getenv(
         "DOC_AUTORES",
         "Gabriel Strapasson Correa – RA 172514058;"
-        "Otavio Lorenzo de Freias Siqueira – RA 172516411;"
+        "Otávio Lorenzo de Freitas Siqueira – RA 172516411;"
         "Pedro Henrique de Lima Gasquez – RA 172514130;"
         "Pedro Henrique Nicolotti Marcondes da Silveira – RA 172616316;"
-        "Rodrigo Miranda – RA 172512065",
+        "Rodriggo Miranda – RA 172512065",
     ).split(";")
 ]
 
@@ -124,9 +124,8 @@ def elementos_pre_textuais(d):
     d.linha(f"{TITULO}:", negrito=True, antes_pt=ROSTO_ANTES_TITULO_PT)
     d.linha(SUBTITULO)
     d.natureza(
-        "Documento de análise do conjunto de dados apresentado à Unidade Curricular Análise de Dados e "
-        f"Big Data, do curso de {CURSO}, da instituição {INSTITUICAO}, como requisito parcial da "
-        f"Avaliação A3 do 2º semestre de {ANO}.",
+        f"Documento de análise do conjunto de dados apresentado à Unidade Curricular {CURSO}, do "
+        f"{INSTITUICAO}, como requisito parcial da Avaliação A3 do 2º semestre de {ANO}.",
         antes_pt=ROSTO_ANTES_NATUREZA_PT,
     )
     d.natureza(f"Professor: {PROFESSOR}.", antes_pt=ROSTO_ANTES_PROFESSOR_PT)

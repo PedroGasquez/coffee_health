@@ -46,7 +46,7 @@ No Google Colab, envie o CSV para a sessão e ajuste `DATA_PATH` na célula de c
 
 O documento de análise fica em `docs/documento/` (`.docx` editável e `.pdf` para impressão) e segue a NBR 14724: capa, folha de rosto, resumo, *abstract*, listas, sumário, texto e referências. O conteúdo vem do notebook `analise_coffee_health_v1.ipynb`, e as figuras de `docs/documento/figuras/` são as saídas dele.
 
-1. Preencha no `.env` a instituição, o curso, o professor e a cidade (`DOC_INSTITUICAO`, `DOC_CURSO`, `DOC_PROFESSOR`, `DOC_CIDADE`). Sem isso, a capa sai com os campos entre colchetes.
+1. Se precisar, ajuste no `.env` a identificação do trabalho (`DOC_INSTITUICAO`, `DOC_CURSO`, `DOC_PROFESSOR`, `DOC_CIDADE`, `DOC_AUTORES`).
 2. Gere o documento:
 
    ```
