@@ -1,0 +1,1342 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: file:///apresentacao_coffee_health.html
+Subject: =?utf-8?Q?Coffee_&_Health_=E2=80=94_Apresenta=C3=A7=C3=A3o?=
+Date: Sat, 28 Nov 2026 11:49:52 -0300
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--CoffeeHealth2026----"
+
+
+------MultipartBoundary--CoffeeHealth2026----
+Content-Type: text/html
+Content-ID: <frame-0@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///apresentacao_coffee_health.html
+
+<!DOCTYPE html>
+<html lang=3D"pt-BR"><head>
+<meta charset=3D"utf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1">
+<title>Coffee &amp; Health =E2=80=94 Apresenta=C3=A7=C3=A3o</title>
+<style>
+:root{
+  --bg:#14100d; --bg2:#1e1813; --card:#261e17; --line:#3a2e24;
+  --text:#f3e9dc; --muted:#a89a8a; --crema:#e0a458; --crema2:#f4c97a;
+  --red:#e2644f; --green:#7fb685; --blue:#6ea8c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c0907;color:var(--text);font-family:"Seg=
+oe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transfo=
+rm-origin:center;
+  background:radial-gradient(1200px 700px at 80% -10%,#2b2018 0%,var(--bg) =
+60%);overflow:hidden;border-radius:6px}
+.slide{position:absolute;inset:0;padding:64px 80px;display:flex;flex-direct=
+ion:column;justify-content:center;
+  opacity:0;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.kicker{color:var(--crema);font-size:15px;letter-spacing:.22em;text-transfo=
+rm:uppercase;font-weight:600;margin-bottom:14px}
+h1{font-size:76px;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:44px;line-height:1.12;letter-spacing:-.01em;margin-bottom:10px=
+;max-width:1000px}
+h2 em,h1 em{font-style:normal;color:var(--crema2)}
+p.lead{font-size:22px;color:var(--muted);max-width:900px;line-height:1.45;m=
+argin-bottom:28px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16p=
+x;padding:22px 24px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:16px;line-height:1.4}
+code{font-family:Consolas,monospace;background:#0f0b08;color:var(--crema2);=
+padding:2px 7px;border-radius:6px;font-size:.92em}
+
+/* reveal in sequence */
+
+/* cover */
+.cover{justify-content:center}
+.cover .big{font-size:20px;color:var(--muted);margin-top:26px;max-width:700=
+px;line-height:1.5}
+.cup{position:absolute;right:120px;top:50%;margin-top:-150px;width:300px;he=
+ight:300px}
+.steam path{stroke:var(--crema2);stroke-width:5;fill:none;stroke-linecap:ro=
+und;opacity:0;animation:steam 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){anima=
+tion-delay:1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(24px)}35%{opacity:.8}100=
+%{opacity:0;transform:translateY(-26px)}}
+.tags{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-=
+size:14px;color:var(--muted)}
+
+/* big numbers */
+.stats{grid-template-columns:repeat(4,1fr);margin-top:20px}
+.stat{text-align:left}
+.stat b{display:block;font-size:64px;color:var(--crema2);letter-spacing:-.0=
+2em;line-height:1}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:16px}
+
+/* agenda */
+.agenda{grid-template-columns:repeat(3,1fr);margin-top:14px}
+.agenda .card{display:flex;gap:16px;align-items:flex-start}
+.agenda .n{font-size:34px;color:var(--crema);font-weight:700;line-height:1}
+
+/* variable chips */
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:=
+10px}
+.vgroup h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;mar=
+gin-bottom:10px;color:var(--crema)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:Consolas,monospace;font-size:14px;background:#0f0b08;bord=
+er:1px solid var(--line);padding:6px 11px;border-radius:9px}
+.vgroup .sub{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* libs */
+.libs{grid-template-columns:repeat(3,1fr)}
+.lib .ico{width:44px;height:44px;border-radius:12px;display:grid;place-item=
+s:center;font-weight:700;margin-bottom:12px;background:#0f0b08;color:var(--=
+crema2);font-family:Consolas,monospace}
+
+/* etl */
+.etl{display:grid;grid-template-columns:1fr 40px 1.5fr 40px 1fr;align-items=
+:stretch;gap:0;margin-top:14px}
+.etl .arrow{display:grid;place-items:center;color:var(--crema);font-size:30=
+px}
+.etl ul{list-style:none;margin-top:8px}
+.etl li{font-size:15px;color:var(--muted);padding:5px 0;border-top:1px dash=
+ed var(--line)}
+.etl li b{color:var(--text)}
+.phase{font-size:13px;letter-spacing:.18em;color:var(--crema);text-transfor=
+m:uppercase;font-weight:600}
+
+/* donut */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.donut{width:300px;height:300px;margin:0 auto;position:relative}
+.donut svg{transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:34}
+.donut .ring{stroke:var(--crema);stroke-dasharray:0 1000;transition:stroke-=
+dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.slide.active .donut .ring{stroke-dasharray:var(--d) 1000}
+.donut .center{position:absolute;inset:0;display:grid;place-items:center;te=
+xt-align:center}
+.donut .center b{font-size:56px;color:var(--crema2);display:block;line-heig=
+ht:1}
+.donut .center span{font-size:15px;color:var(--muted)}
+
+/* bars */
+.bars .row{display:grid;grid-template-columns:130px 1fr 80px;align-items:ce=
+nter;gap:14px;margin:9px 0;font-size:17px}
+.track{height:24px;background:#0f0b08;border-radius:8px;overflow:hidden;bor=
+der:1px solid var(--line)}
+.bar{height:100%;width:0;border-radius:7px;background:linear-gradient(90deg=
+,#b9803a,var(--crema2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.slide.active .bar{width:var(--w)}
+.bar.red{background:linear-gradient(90deg,#a8442f,var(--red))}
+.bar.green{background:linear-gradient(90deg,#4f8657,var(--green))}
+.bar.blue{background:linear-gradient(90deg,#3f7494,var(--blue))}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--crem=
+a2);font-weight:600}
+.mini .row{grid-template-columns:100px 1fr 54px;margin:4px 0;font-size:13px}
+.mini .track{height:12px;border-radius:5px}
+.mini .bar{border-radius:4px}
+.h5 .row{grid-template-columns:90px 1fr 70px;margin:6px 0;font-size:15px}
+.h5 .track{height:20px}
+.h5 .row.cut{border-top:2px dashed var(--red);padding-top:8px;margin-top:8p=
+x;position:relative}
+.h5 .row.cut::before{content:'400 mg';position:absolute;right:0;top:-9px;fo=
+nt-size:11px;color:var(--red);background:var(--bg);padding:0 6px}
+
+.callout{margin-top:22px;border-left:4px solid var(--crema);padding:12px 20=
+px;background:rgba(224,164,88,.08);border-radius:0 12px 12px 0;font-size:19=
+px;line-height:1.45;max-width:1000px}
+.callout b{color:var(--crema2)}
+
+/* scatter */
+#scatter{width:100%;height:380px;background:#0f0b08;border:1px solid var(--=
+line);border-radius:16px}
+#scatter circle{fill:var(--crema);opacity:0;transition:opacity .3s}
+.slide.active #scatter circle{opacity:.7}
+
+/* relation diagram */
+.rel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:10p=
+x}
+.rel .col h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;c=
+olor:var(--crema);margin-bottom:10px;text-align:center}
+.rel .node{background:var(--card);border:1px solid var(--line);border-radiu=
+s:12px;padding:14px;text-align:center;margin-bottom:10px;font-size:18px}
+.rel .node small{display:block;color:var(--muted);font-size:13px;margin-top=
+:2px}
+.rel .low{border-color:var(--green)}.rel .med{border-color:var(--crema)}.re=
+l .high{border-color:var(--red)}
+.relwrap{position:relative}
+.rel{position:relative;z-index:1}
+.rel .edge{background:none;border-color:transparent;font-size:15px;color:va=
+r(--muted)}
+.rel .edge span{background:var(--bg2);padding:3px 12px;border-radius:99px;b=
+order:1px solid var(--line)}
+.relwrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-event=
+s:none}
+.relwrap line{stroke-width:3;stroke-dasharray:300;stroke-dashoffset:300;tra=
+nsition:stroke-dashoffset .6s ease}
+.slide.active .relwrap line{stroke-dashoffset:0}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:18px;margin-top:6px}
+th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-=
+-muted);text-align:right;padding:10px 14px;border-bottom:1px solid var(--li=
+ne);font-weight:600}
+td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line);f=
+ont-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td.hl{color:var(--crema2);font-weight:700;background:rgba(224,164,88,.08)}
+
+/* hypotheses */
+.hyp{grid-template-columns:repeat(2,1fr);gap:14px}
+.hyp .card{padding:16px 20px}
+.hyp .top{display:flex;justify-content:space-between;align-items:center;mar=
+gin-bottom:6px}
+.hyp .id{font-weight:700;color:var(--crema)}
+.badge{font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-=
+radius:99px;padding:3px 10px;font-weight:700}
+.badge.ok{background:rgba(127,182,133,.18);color:var(--green)}
+.badge.warn{background:rgba(224,164,88,.18);color:var(--crema2)}
+.badge.no{background:rgba(226,100,79,.18);color:var(--red)}
+.hyp h3{font-size:18px;margin-bottom:4px}
+.hyp p{font-size:14.5px}
+
+/* end */
+.end{text-align:center;align-items:center}
+.end h1{font-size:64px;max-width:980px}
+
+/* chrome */
+#progress{position:absolute;left:0;top:0;height:4px;background:linear-gradi=
+ent(90deg,var(--crema),var(--crema2));width:0;z-index:5}
+#hud{position:absolute;bottom:22px;left:80px;right:80px;display:flex;justif=
+y-content:space-between;align-items:center;color:var(--muted);font-size:13p=
+x;z-index:5}
+#dots{display:flex;gap:6px}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--line);curso=
+r:pointer;transition:all .3s}
+#dots i.on{background:var(--crema);width:22px;border-radius:4px}
+.nav{position:fixed;top:0;bottom:0;width:20%;z-index:10;cursor:pointer}
+.nav.l{left:0}.nav.r{right:0}
+#help{position:fixed;right:14px;bottom:10px;font-size:12px;color:#6d6154;z-=
+index:11}
+
+/* vers=C3=A3o est=C3=A1tica para MHTML: o navegador n=C3=A3o executa JavaS=
+cript em arquivos .mhtml */
+html,body{height:auto;overflow:visible}
+html{overflow-y:auto;scroll-snap-type:y mandatory;counter-reset:pg}
+#stage{position:static;width:1280px;height:auto;margin:0 auto;transform:non=
+e;background:none;overflow:visible;border-radius:0}
+.slide,.slide.past{position:relative;inset:auto;width:1280px;height:720px;o=
+pacity:1;pointer-events:auto;transform:none;scroll-snap-align:start;counter=
+-increment:pg;
+  background:radial-gradient(1200px 700px at 80% -10%,#2b2018 0%,var(--bg) =
+60%);border-bottom:1px solid var(--line);overflow:hidden}
+.slide::after{content:counter(pg) " / 21";position:absolute;left:80px;botto=
+m:22px;color:var(--muted);font-size:13px}
+.bar{width:var(--w)}
+.donut .ring{stroke-dasharray:var(--d) 1000}
+.relwrap line{stroke-dashoffset:0}
+#scatter circle{opacity:.7}
+@media (max-width:1279px){#stage{zoom:.75}}
+@media (max-width:959px){#stage{zoom:.5}}
+@media (min-width:1600px) and (min-height:825px){#stage{zoom:1.25}}
+@media (min-width:1920px) and (min-height:990px){#stage{zoom:1.5}}
+@media (min-width:2560px) and (min-height:1320px){#stage{zoom:2}}
+@media print{html{scroll-snap-type:none}.slide{break-after:page;break-insid=
+e:avoid}}
+.relwrap line{stroke-dasharray:none}
+</style>
+</head>
+<body>
+<div id=3D"stage">
+
+
+<!-- 1 CAPA -->
+<section class=3D"slide cover active">
+  <svg class=3D"cup r" style=3D"--i:2" viewBox=3D"0 0 300 300" fill=3D"none=
+">
+    <g class=3D"steam"><path d=3D"M110 90 q-18 -26 0 -48 q18 -22 0 -44"></p=
+ath><path d=3D"M150 90 q-18 -26 0 -48 q18 -22 0 -44"></path><path d=3D"M190=
+ 90 q-18 -26 0 -48 q18 -22 0 -44"></path></g>
+    <path d=3D"M60 110h170v70a85 85 0 0 1 -85 85a85 85 0 0 1 -85 -85z" fill=
+=3D"#2c2119" stroke=3D"#e0a458" stroke-width=3D"5"></path>
+    <path d=3D"M230 135h18a30 30 0 0 1 0 60h-26" stroke=3D"#e0a458" stroke-=
+width=3D"5"></path>
+    <ellipse cx=3D"145" cy=3D"110" rx=3D"85" ry=3D"14" fill=3D"#6b3f1d" str=
+oke=3D"#e0a458" stroke-width=3D"4"></ellipse>
+    <ellipse cx=3D"145" cy=3D"112" rx=3D"60" ry=3D"8" fill=3D"#a8672f" opac=
+ity=3D".7"></ellipse>
+    <path d=3D"M40 285h210" stroke=3D"#e0a458" stroke-width=3D"5" stroke-li=
+necap=3D"round"></path>
+  </svg>
+  <div class=3D"kicker r">An=C3=A1lise de Dados e Big Data =C2=B7 Projeto A=
+3 =C2=B7 2026/2</div>
+  <h1 class=3D"r" style=3D"--i:1">Caf=C3=A9, sono<br>e <em>sa=C3=BAde</em><=
+/h1>
+  <p class=3D"big r" style=3D"--i:3">Dez mil pessoas, dezesseis vari=C3=A1v=
+eis e uma pergunta: o que os dados dizem sobre o que acontece quando a x=C3=
+=ADcara enche?</p>
+  <div class=3D"tags r" style=3D"--i:4"><span class=3D"tag">Dataset sint=C3=
+=A9tico</span><span class=3D"tag">10.000 registros</span><span class=3D"tag=
+">Python =C2=B7 pandas =C2=B7 seaborn</span></div>
+</section>
+
+<!-- 2 ROTEIRO -->
+<section class=3D"slide">
+  <div class=3D"kicker r">Roteiro</div>
+  <h2 class=3D"r" style=3D"--i:1">Do arquivo CSV =C3=A0s <em>hip=C3=B3teses=
+</em></h2>
+  <div class=3D"grid agenda">
+    <div class=3D"card r" style=3D"--i:2"><span class=3D"n">01</span><div><=
+h3>O dataset</h3><p>O que =C3=A9, como =C3=A9 composto e que tipos de vari=
+=C3=A1veis existem.</p></div></div>
+    <div class=3D"card r" style=3D"--i:3"><span class=3D"n">02</span><div><=
+h3>Ferramentas</h3><p>As bibliotecas Python que sustentam a an=C3=A1lise.</=
+p></div></div>
+    <div class=3D"card r" style=3D"--i:4"><span class=3D"n">03</span><div><=
+h3>Qualidade e ETL</h3><p>Ausentes, duplicados e como tratar sem tocar no o=
+riginal.</p></div></div>
+    <div class=3D"card r" style=3D"--i:5"><span class=3D"n">04</span><div><=
+h3>Descobertas</h3><p>Perfil, consumo, cafe=C3=ADna, sono, estresse e sa=C3=
+=BAde.</p></div></div>
+    <div class=3D"card r" style=3D"--i:6"><span class=3D"n">05</span><div><=
+h3>Hip=C3=B3teses</h3><p>Quatro hip=C3=B3teses testadas: o que os dados sus=
+tentam e o que n=C3=A3o.</p></div></div>
+    <div class=3D"card r" style=3D"--i:7"><span class=3D"n">06</span><div><=
+h3>Cuidados</h3><p>Sint=C3=A9tico, correla=C3=A7=C3=A3o =E2=89=A0 causa e L=
+GPD.</p></div></div>
+  </div>
+</section>
+
+<!-- 3 DATASET EM NUMEROS -->
+<section class=3D"slide">
+  <div class=3D"kicker r">01 =C2=B7 O dataset</div>
+  <h2 class=3D"r" style=3D"--i:1"><code>synthetic_coffee_health_10000.csv</=
+code></h2>
+  <p class=3D"lead r" style=3D"--i:2">Cada linha =C3=A9 uma pessoa. Cada co=
+luna, um h=C3=A1bito, uma medida ou um sinal de sa=C3=BAde.</p>
+  <div class=3D"grid stats">
+    <div class=3D"card stat r" style=3D"--i:3"><b data-count=3D"10000">10.0=
+00</b><span>registros (pessoas)</span></div>
+    <div class=3D"card stat r" style=3D"--i:4"><b data-count=3D"16">16</b><=
+span>colunas</span></div>
+    <div class=3D"card stat r" style=3D"--i:5"><b data-count=3D"20">20</b><=
+span>pa=C3=ADses</span></div>
+    <div class=3D"card stat r" style=3D"--i:6"><b data-count=3D"0">0</b><sp=
+an>linhas duplicadas</span></div>
+  </div>
+  <div class=3D"callout r" style=3D"--i:7">Os dados s=C3=A3o <b>sint=C3=A9t=
+icos</b>: o que aparece aqui s=C3=A3o <b>associa=C3=A7=C3=B5es</b> dentro d=
+o dataset, n=C3=A3o evid=C3=AAncia cl=C3=ADnica.</div>
+</section>
+
+<!-- 4 VARIAVEIS -->
+<section class=3D"slide">
+  <div class=3D"kicker r">01 =C2=B7 O dataset</div>
+  <h2 class=3D"r" style=3D"--i:1">16 colunas, <em>6 tipos</em> de dado</h2>
+  <p class=3D"lead r" style=3D"--i:2">O tipo no pandas diz como est=C3=A1 g=
+uardado; a classifica=C3=A7=C3=A3o estat=C3=ADstica diz o que a coluna <em>=
+representa</em>.</p>
+  <div class=3D"vars">
+    <div class=3D"card vgroup r" style=3D"--i:3"><h3>Num=C3=A9ricas cont=C3=
+=ADnuas =C2=B7 5</h3><div class=3D"chips"><span class=3D"chip">Coffee_Intak=
+e</span><span class=3D"chip">Caffeine_mg</span><span class=3D"chip">Sleep_H=
+ours</span><span class=3D"chip">BMI</span><span class=3D"chip">Physical_Act=
+ivity_Hours</span></div></div>
+    <div class=3D"card vgroup r" style=3D"--i:4"><h3>Num=C3=A9ricas discret=
+as =C2=B7 2</h3><div class=3D"chips"><span class=3D"chip">Age</span><span c=
+lass=3D"chip">Heart_Rate</span></div><p class=3D"sub">Inteiros: anos e bati=
+mentos por minuto.</p></div>
+    <div class=3D"card vgroup r" style=3D"--i:5"><h3>Categ=C3=B3ricas nomin=
+ais =C2=B7 3</h3><div class=3D"chips"><span class=3D"chip">Gender</span><sp=
+an class=3D"chip">Country</span><span class=3D"chip">Occupation</span></div=
+><p class=3D"sub">Categorias sem ordem.</p></div>
+    <div class=3D"card vgroup r" style=3D"--i:6"><h3>Categ=C3=B3ricas ordin=
+ais =C2=B7 3</h3><div class=3D"chips"><span class=3D"chip">Sleep_Quality</s=
+pan><span class=3D"chip">Stress_Level</span><span class=3D"chip">Health_Iss=
+ues</span></div><p class=3D"sub">Poor &lt; Fair &lt; Good &lt; Excellent =
+=C2=B7 Low &lt; Medium &lt; High =C2=B7 Mild &lt; Moderate &lt; Severe</p><=
+/div>
+    <div class=3D"card vgroup r" style=3D"--i:7"><h3>Bin=C3=A1rias =C2=B7 2=
+</h3><div class=3D"chips"><span class=3D"chip">Smoking</span><span class=3D=
+"chip">Alcohol_Consumption</span></div><p class=3D"sub">0/1: a m=C3=A9dia =
+=C3=A9 a propor=C3=A7=C3=A3o de 1.</p></div>
+    <div class=3D"card vgroup r" style=3D"--i:8"><h3>Identificador =C2=B7 1=
+</h3><div class=3D"chips"><span class=3D"chip">ID</span></div><p class=3D"s=
+ub">N=C3=A3o =C3=A9 medida; sai na anonimiza=C3=A7=C3=A3o.</p></div>
+  </div>
+</section>
+
+<!-- 5 BIBLIOTECAS -->
+<section class=3D"slide">
+  <div class=3D"kicker r">02 =C2=B7 Ferramentas</div>
+  <h2 class=3D"r" style=3D"--i:1">A <em>caixa de ferramentas</em> em Python=
+</h2>
+  <p class=3D"lead r" style=3D"--i:2">Do CSV ao gr=C3=A1fico em poucas linh=
+as, sempre trabalhando numa c=C3=B3pia dos dados.</p>
+  <div class=3D"grid libs">
+    <div class=3D"card lib r" style=3D"--i:3"><div class=3D"ico">pd</div><h=
+3>pandas</h3><p>L=C3=AA o CSV e manipula os dados em DataFrames: <code>grou=
+pby</code>, <code>describe</code>, <code>corr</code>, <code>value_counts</c=
+ode>.</p></div>
+    <div class=3D"card lib r" style=3D"--i:4"><div class=3D"ico">plt</div><=
+h3>matplotlib</h3><p>Base de todos os gr=C3=A1ficos: barras, histogramas e =
+dispers=C3=A3o.</p></div>
+    <div class=3D"card lib r" style=3D"--i:5"><div class=3D"ico">sns</div><=
+h3>seaborn</h3><p>Gr=C3=A1ficos estat=C3=ADsticos mais bonitos e expressivo=
+s, constru=C3=ADdos sobre o matplotlib.</p></div>
+    <div class=3D"card lib r" style=3D"--i:6"><div class=3D"ico">sk</div><h=
+3>scikit-learn</h3><p>=C3=81rvore de Decis=C3=A3o da Q8 (prever <code>Sleep=
+_Quality</code>) e regress=C3=A3o linear nas hip=C3=B3teses.</p></div>
+    <div class=3D"card lib r" style=3D"--i:7"><div class=3D"ico">.env</div>=
+<h3>python-dotenv =C2=B7 os =C2=B7 pathlib</h3><p>Valores fixos (caminho do=
+ CSV, semente, limites das faixas) ficam no <code>.env</code>, fora do c=C3=
+=B3digo.</p></div>
+    <div class=3D"card lib r" style=3D"--i:8"><div class=3D"ico">sp</div><h=
+3>scipy</h3><p>Testes estat=C3=ADsticos das hip=C3=B3teses com <code>scipy.=
+stats</code>: Pearson, Spearman, ANOVA, teste t e qui-quadrado.</p></div>
+  </div>
+</section>
+
+<!-- 6 ETL -->
+<section class=3D"slide">
+  <div class=3D"kicker r">03 =C2=B7 Qualidade e ETL</div>
+  <h2 class=3D"r" style=3D"--i:1">O original <em>nunca</em> =C3=A9 alterado=
+</h2>
+  <div class=3D"etl">
+    <div class=3D"card r" style=3D"--i:2"><div class=3D"phase">Extra=C3=A7=
+=C3=A3o</div><h3>CSV =E2=86=92 <code>df_original</code></h3><ul><li><code>p=
+d.read_csv</code> s=C3=B3 l=C3=AA</li><li>O arquivo nunca =C3=A9 regravado<=
+/li></ul></div>
+    <div class=3D"arrow r" style=3D"--i:3">=E2=9E=9C</div>
+    <div class=3D"card r" style=3D"--i:4"><div class=3D"phase">Transforma=
+=C3=A7=C3=A3o</div><h3>Tudo na c=C3=B3pia <code>df</code></h3><ul><li><b>1.=
+</b> <code>df.copy()</code></li><li><b>2.</b> Duplicados: <code>drop_duplic=
+ates()</code></li><li><b>3.</b> Ausentes: =E2=80=9CN=C3=A3o informado=E2=80=
+=9D</li><li><b>4.</b> Ordinais com ordem correta</li><li><b>5.</b> Anonimiz=
+a=C3=A7=C3=A3o: remove <code>ID</code></li></ul></div>
+    <div class=3D"arrow r" style=3D"--i:5">=E2=9E=9C</div>
+    <div class=3D"card r" style=3D"--i:6"><div class=3D"phase">Carga</div><=
+h3>DataFrame limpo</h3><ul><li>10.000 =C3=97 15</li><li>Base de todas as an=
+=C3=A1lises</li></ul></div>
+  </div>
+  <div class=3D"callout r" style=3D"--i:7">Tr=C3=AAs verifica=C3=A7=C3=B5es=
+ de duplicidade =E2=80=94 linha inteira, linha ignorando o <code>ID</code> =
+e <code>ID</code> repetido =E2=80=94 todas deram <b>zero</b>. Nenhuma grafi=
+a inconsistente nas categorias.</div>
+</section>
+
+<!-- 7 AUSENTES -->
+<section class=3D"slide">
+  <div class=3D"kicker r">03 =C2=B7 Qualidade e ETL</div>
+  <div class=3D"two">
+    <div>
+      <h2 class=3D"r" style=3D"--i:1">Uma coluna esconde <em>quase 60%</em>=
+ do mist=C3=A9rio</h2>
+      <p class=3D"lead r" style=3D"--i:2">S=C3=B3 <code>Health_Issues</code=
+> tem vazios: <b style=3D"color:var(--text)">5.941</b> registros. As outras=
+ 15 colunas est=C3=A3o completas.</p>
+      <div class=3D"callout r" style=3D"--i:3"><b>Vazio =E2=89=A0 saud=C3=
+=A1vel.</b> N=C3=A3o preenchemos com =E2=80=9CMild=E2=80=9D nem tratamos co=
+mo =E2=80=9Csem problema=E2=80=9D: rotulamos como <i>N=C3=A3o informado</i>=
+ ou filtramos (como na Q10).</div>
+    </div>
+    <div class=3D"donut r" style=3D"--i:2">
+      <svg width=3D"300" height=3D"300" viewBox=3D"0 0 300 300"><circle cx=
+=3D"150" cy=3D"150" r=3D"120" stroke=3D"#0f0b08"></circle><circle class=3D"=
+ring" cx=3D"150" cy=3D"150" r=3D"120" pathLength=3D"1000" style=3D"--d:594"=
+></circle></svg>
+      <div class=3D"center"><div><b data-count=3D"59.41" data-dec=3D"2" dat=
+a-suffix=3D"%">59,41%</b><span>sem Health_Issues</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PERFIL -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Perfil</div>
+  <h2 class=3D"r" style=3D"--i:1">Quem s=C3=A3o essas <em>10 mil pessoas</e=
+m>?</h2>
+  <div class=3D"two" style=3D"margin-top:14px">
+    <div class=3D"bars r" style=3D"--i:2">
+      <p class=3D"muted" style=3D"margin-bottom:6px">Distribui=C3=A7=C3=A3o=
+ por g=C3=AAnero</p>
+      <div class=3D"row"><span>Female</span><div class=3D"track"><div class=
+=3D"bar" style=3D"--w:100%"></div></div><span class=3D"v">50,01%</span></di=
+v>
+      <div class=3D"row"><span>Male</span><div class=3D"track"><div class=
+=3D"bar" style=3D"--w:95.4%"></div></div><span class=3D"v">47,73%</span></d=
+iv>
+      <div class=3D"row"><span>Other</span><div class=3D"track"><div class=
+=3D"bar" style=3D"--w:4.5%"></div></div><span class=3D"v">2,26%</span></div>
+      <p class=3D"muted" style=3D"margin:22px 0 6px">Idade m=C3=A9dia por g=
+=C3=AAnero (anos)</p>
+      <div class=3D"row"><span>Female</span><div class=3D"track"><div class=
+=3D"bar blue" style=3D"--w:43.8%"></div></div><span class=3D"v">35,03</span=
+></div>
+      <div class=3D"row"><span>Male</span><div class=3D"track"><div class=
+=3D"bar blue" style=3D"--w:43.6%"></div></div><span class=3D"v">34,89</span=
+></div>
+      <div class=3D"row"><span>Other</span><div class=3D"track"><div class=
+=3D"bar blue" style=3D"--w:43.1%"></div></div><span class=3D"v">34,50</span=
+></div>
+    </div>
+    <div>
+      <div class=3D"card r" style=3D"--i:3;margin-bottom:14px"><h3>Idades d=
+e 18 a 80 anos</h3><p>M=C3=A9dia geral de <b style=3D"color:var(--crema2)">=
+34,95</b> anos e mediana pr=C3=B3xima de 34=E2=80=9335: sem distor=C3=A7=C3=
+=A3o por extremos.</p></div>
+      <div class=3D"card r" style=3D"--i:4;margin-bottom:14px"><h3>1 em cad=
+a 5 fuma =C2=B7 3 em cada 10 bebem</h3><p>M=C3=A9dias de 0,20 (<code>Smokin=
+g</code>) e 0,30 (<code>Alcohol_Consumption</code>).</p></div>
+      <div class=3D"callout r" style=3D"--i:5">As idades s=C3=A3o praticame=
+nte iguais entre os g=C3=AAneros: <b>a diferen=C3=A7a m=C3=A1xima =C3=A9 de=
+ ~0,5 ano</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 CONSUMO -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Consumo</div>
+  <h2 class=3D"r" style=3D"--i:1">O caf=C3=A9 <em>n=C3=A3o tem p=C3=A1tria<=
+/em></h2>
+  <p class=3D"lead r" style=3D"--i:2;margin-bottom:14px">M=C3=A9dia geral <=
+b style=3D"color:var(--crema2)">2,51</b> =C2=B7 m=C3=ADnimo 0 (558 pessoas =
+n=C3=A3o bebem) =C2=B7 m=C3=A1ximo 8,2. A m=C3=A9dia por pa=C3=ADs vai de 2=
+,41 a 2,60.</p>
+  <div class=3D"two">
+    <div class=3D"bars mini r" style=3D"--i:3" id=3D"paises"><div class=3D"=
+row"><span>Spain</span><div class=3D"track"><div class=3D"bar" style=3D"--w=
+:86.7%"></div></div><span class=3D"v">2,60</span></div><div class=3D"row"><=
+span>Norway</span><div class=3D"track"><div class=3D"bar" style=3D"--w:86.3=
+%"></div></div><span class=3D"v">2,59</span></div><div class=3D"row"><span>=
+UK</span><div class=3D"track"><div class=3D"bar" style=3D"--w:86.0%"></div>=
+</div><span class=3D"v">2,58</span></div><div class=3D"row"><span>China</sp=
+an><div class=3D"track"><div class=3D"bar" style=3D"--w:85.7%"></div></div>=
+<span class=3D"v">2,57</span></div><div class=3D"row"><span>USA</span><div =
+class=3D"track"><div class=3D"bar" style=3D"--w:85.3%"></div></div><span cl=
+ass=3D"v">2,56</span></div><div class=3D"row"><span>Brazil</span><div class=
+=3D"track"><div class=3D"bar" style=3D"--w:85.0%"></div></div><span class=
+=3D"v">2,55</span></div><div class=3D"row"><span>Australia</span><div class=
+=3D"track"><div class=3D"bar" style=3D"--w:84.7%"></div></div><span class=
+=3D"v">2,54</span></div><div class=3D"row"><span>Switzerland</span><div cla=
+ss=3D"track"><div class=3D"bar" style=3D"--w:84.7%"></div></div><span class=
+=3D"v">2,54</span></div><div class=3D"row"><span>Japan</span><div class=3D"=
+track"><div class=3D"bar" style=3D"--w:84.3%"></div></div><span class=3D"v"=
+>2,53</span></div><div class=3D"row"><span>France</span><div class=3D"track=
+"><div class=3D"bar" style=3D"--w:84.3%"></div></div><span class=3D"v">2,53=
+</span></div><div class=3D"row"><span>India</span><div class=3D"track"><div=
+ class=3D"bar" style=3D"--w:83.3%"></div></div><span class=3D"v">2,50</span=
+></div><div class=3D"row"><span>Canada</span><div class=3D"track"><div clas=
+s=3D"bar" style=3D"--w:83.3%"></div></div><span class=3D"v">2,50</span></di=
+v><div class=3D"row"><span>Finland</span><div class=3D"track"><div class=3D=
+"bar" style=3D"--w:82.7%"></div></div><span class=3D"v">2,48</span></div><d=
+iv class=3D"row"><span>Germany</span><div class=3D"track"><div class=3D"bar=
+" style=3D"--w:82.3%"></div></div><span class=3D"v">2,47</span></div><div c=
+lass=3D"row"><span>Netherlands</span><div class=3D"track"><div class=3D"bar=
+" style=3D"--w:82.0%"></div></div><span class=3D"v">2,46</span></div><div c=
+lass=3D"row"><span>South Korea</span><div class=3D"track"><div class=3D"bar=
+" style=3D"--w:82.0%"></div></div><span class=3D"v">2,46</span></div><div c=
+lass=3D"row"><span>Mexico</span><div class=3D"track"><div class=3D"bar" sty=
+le=3D"--w:81.7%"></div></div><span class=3D"v">2,45</span></div><div class=
+=3D"row"><span>Italy</span><div class=3D"track"><div class=3D"bar" style=3D=
+"--w:81.3%"></div></div><span class=3D"v">2,44</span></div><div class=3D"ro=
+w"><span>Sweden</span><div class=3D"track"><div class=3D"bar" style=3D"--w:=
+80.7%"></div></div><span class=3D"v">2,42</span></div><div class=3D"row"><s=
+pan>Belgium</span><div class=3D"track"><div class=3D"bar" style=3D"--w:80.3=
+%"></div></div><span class=3D"v">2,41</span></div></div>
+    <div>
+      <div class=3D"card r" style=3D"--i:4;margin-bottom:14px"><h3>Top 5 pa=
+=C3=ADses por m=C3=A9dia</h3><p>Spain 2,60 =C2=B7 Norway 2,59 =C2=B7 UK 2,5=
+8 =C2=B7 China 2,57 =C2=B7 USA 2,56</p></div>
+      <div class=3D"callout r" style=3D"--i:5">Entre o 1=C2=BA e o =C3=BAlt=
+imo h=C3=A1 <b>0,19</b> de diferen=C3=A7a. Com o eixo come=C3=A7ando em zer=
+o, os 20 pa=C3=ADses parecem o mesmo pa=C3=ADs: <b>o consumo n=C3=A3o depen=
+de do local</b> neste dataset.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CAFE x CAFEINA -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Fato 1</div>
+  <div class=3D"two" style=3D"grid-template-columns:1.25fr 1fr">
+    <div class=3D"r" style=3D"--i:2"><svg id=3D"scatter" viewBox=3D"0 0 640=
+ 380"><line x1=3D"54" x2=3D"624" y1=3D"336" y2=3D"336" stroke=3D"#3a2e24" s=
+troke-width=3D"1"></line><text x=3D"46" y=3D"340" fill=3D"#a89a8a" font-siz=
+e=3D"12" text-anchor=3D"end">0</text><line x1=3D"54" x2=3D"624" y1=3D"256" =
+y2=3D"256" stroke=3D"#3a2e24" stroke-width=3D"1"></line><text x=3D"46" y=3D=
+"260" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">200</text><line=
+ x1=3D"54" x2=3D"624" y1=3D"176" y2=3D"176" stroke=3D"#3a2e24" stroke-width=
+=3D"1"></line><text x=3D"46" y=3D"180" fill=3D"#a89a8a" font-size=3D"12" te=
+xt-anchor=3D"end">400</text><line x1=3D"54" x2=3D"624" y1=3D"96" y2=3D"96" =
+stroke=3D"#3a2e24" stroke-width=3D"1"></line><text x=3D"46" y=3D"100" fill=
+=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">600</text><line x1=3D"54"=
+ x2=3D"624" y1=3D"16" y2=3D"16" stroke=3D"#3a2e24" stroke-width=3D"1"></lin=
+e><text x=3D"46" y=3D"20" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"=
+end">800</text><text x=3D"54" y=3D"356" fill=3D"#a89a8a" font-size=3D"12" t=
+ext-anchor=3D"middle">0</text><text x=3D"188.11764705882354" y=3D"356" fill=
+=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">2</text><text x=3D"322=
+.2352941176471" y=3D"356" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"=
+middle">4</text><text x=3D"456.3529411764706" y=3D"356" fill=3D"#a89a8a" fo=
+nt-size=3D"12" text-anchor=3D"middle">6</text><text x=3D"590.4705882352941"=
+ y=3D"356" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">8</text=
+><text x=3D"320" y=3D"374" fill=3D"#a89a8a" font-size=3D"13" text-anchor=3D=
+"middle">Coffee_Intake</text><text transform=3D"translate(14 190) rotate(-9=
+0)" fill=3D"#a89a8a" font-size=3D"13" text-anchor=3D"middle">Caffeine_mg</t=
+ext><circle cx=3D"228.4" cy=3D"237.6" r=3D"3.4"></circle><circle cx=3D"261.=
+9" cy=3D"218.8" r=3D"3.4"></circle><circle cx=3D"315.5" cy=3D"187.0" r=3D"3=
+.4"></circle><circle cx=3D"121.1" cy=3D"299.0" r=3D"3.4"></circle><circle c=
+x=3D"141.2" cy=3D"288.4" r=3D"3.4"></circle><circle cx=3D"87.5" cy=3D"316.1=
+" r=3D"3.4"></circle><circle cx=3D"362.5" cy=3D"161.0" r=3D"3.4"></circle><=
+circle cx=3D"275.3" cy=3D"210.8" r=3D"3.4"></circle><circle cx=3D"168.0" cy=
+=3D"273.1" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"247.3" r=3D"3.4"><=
+/circle><circle cx=3D"228.4" cy=3D"236.4" r=3D"3.4"></circle><circle cx=3D"=
+194.8" cy=3D"254.6" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.0" r=
+=3D"3.4"></circle><circle cx=3D"168.0" cy=3D"272.2" r=3D"3.4"></circle><cir=
+cle cx=3D"248.5" cy=3D"226.0" r=3D"3.4"></circle><circle cx=3D"241.8" cy=3D=
+"228.8" r=3D"3.4"></circle><circle cx=3D"100.9" cy=3D"310.6" r=3D"3.4"></ci=
+rcle><circle cx=3D"100.9" cy=3D"308.6" r=3D"3.4"></circle><circle cx=3D"489=
+.9" cy=3D"90.5" r=3D"3.4"></circle><circle cx=3D"201.5" cy=3D"252.5" r=3D"3=
+.4"></circle><circle cx=3D"154.6" cy=3D"280.2" r=3D"3.4"></circle><circle c=
+x=3D"322.2" cy=3D"184.8" r=3D"3.4"></circle><circle cx=3D"94.2" cy=3D"312.5=
+" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D"287.7" r=3D"3.4"></circle><=
+circle cx=3D"228.4" cy=3D"235.5" r=3D"3.4"></circle><circle cx=3D"349.1" cy=
+=3D"167.2" r=3D"3.4"></circle><circle cx=3D"349.1" cy=3D"170.6" r=3D"3.4"><=
+/circle><circle cx=3D"235.1" cy=3D"232.6" r=3D"3.4"></circle><circle cx=3D"=
+335.6" cy=3D"175.9" r=3D"3.4"></circle><circle cx=3D"282.0" cy=3D"206.8" r=
+=3D"3.4"></circle><circle cx=3D"241.8" cy=3D"229.9" r=3D"3.4"></circle><cir=
+cle cx=3D"295.4" cy=3D"200.2" r=3D"3.4"></circle><circle cx=3D"214.9" cy=3D=
+"243.7" r=3D"3.4"></circle><circle cx=3D"449.6" cy=3D"111.4" r=3D"3.4"></ci=
+rcle><circle cx=3D"342.4" cy=3D"174.1" r=3D"3.4"></circle><circle cx=3D"161=
+.3" cy=3D"274.9" r=3D"3.4"></circle><circle cx=3D"154.6" cy=3D"279.0" r=3D"=
+3.4"></circle><circle cx=3D"168.0" cy=3D"273.0" r=3D"3.4"></circle><circle =
+cx=3D"161.3" cy=3D"273.6" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D"287=
+.0" r=3D"3.4"></circle><circle cx=3D"100.9" cy=3D"308.3" r=3D"3.4"></circle=
+><circle cx=3D"181.4" cy=3D"264.2" r=3D"3.4"></circle><circle cx=3D"362.5" =
+cy=3D"162.4" r=3D"3.4"></circle><circle cx=3D"422.8" cy=3D"127.5" r=3D"3.4"=
+></circle><circle cx=3D"174.7" cy=3D"267.6" r=3D"3.4"></circle><circle cx=
+=3D"80.8" cy=3D"319.8" r=3D"3.4"></circle><circle cx=3D"74.1" cy=3D"324.5" =
+r=3D"3.4"></circle><circle cx=3D"161.3" cy=3D"276.8" r=3D"3.4"></circle><ci=
+rcle cx=3D"302.1" cy=3D"197.2" r=3D"3.4"></circle><circle cx=3D"100.9" cy=
+=3D"309.3" r=3D"3.4"></circle><circle cx=3D"214.9" cy=3D"244.2" r=3D"3.4"><=
+/circle><circle cx=3D"409.4" cy=3D"135.3" r=3D"3.4"></circle><circle cx=3D"=
+161.3" cy=3D"276.7" r=3D"3.4"></circle><circle cx=3D"308.8" cy=3D"192.5" r=
+=3D"3.4"></circle><circle cx=3D"107.6" cy=3D"307.2" r=3D"3.4"></circle><cir=
+cle cx=3D"168.0" cy=3D"272.1" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D=
+"250.2" r=3D"3.4"></circle><circle cx=3D"221.6" cy=3D"241.4" r=3D"3.4"></ci=
+rcle><circle cx=3D"161.3" cy=3D"274.2" r=3D"3.4"></circle><circle cx=3D"221=
+.6" cy=3D"242.1" r=3D"3.4"></circle><circle cx=3D"315.5" cy=3D"187.0" r=3D"=
+3.4"></circle><circle cx=3D"228.4" cy=3D"237.9" r=3D"3.4"></circle><circle =
+cx=3D"154.6" cy=3D"279.9" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"248=
+.0" r=3D"3.4"></circle><circle cx=3D"241.8" cy=3D"227.9" r=3D"3.4"></circle=
+><circle cx=3D"275.3" cy=3D"211.7" r=3D"3.4"></circle><circle cx=3D"248.5" =
+cy=3D"227.5" r=3D"3.4"></circle><circle cx=3D"127.8" cy=3D"295.6" r=3D"3.4"=
+></circle><circle cx=3D"107.6" cy=3D"304.8" r=3D"3.4"></circle><circle cx=
+=3D"201.5" cy=3D"250.8" r=3D"3.4"></circle><circle cx=3D"221.6" cy=3D"240.6=
+" r=3D"3.4"></circle><circle cx=3D"322.2" cy=3D"185.2" r=3D"3.4"></circle><=
+circle cx=3D"469.8" cy=3D"101.2" r=3D"3.4"></circle><circle cx=3D"161.3" cy=
+=3D"275.7" r=3D"3.4"></circle><circle cx=3D"288.7" cy=3D"201.6" r=3D"3.4"><=
+/circle><circle cx=3D"100.9" cy=3D"308.3" r=3D"3.4"></circle><circle cx=3D"=
+248.5" cy=3D"224.1" r=3D"3.4"></circle><circle cx=3D"74.1" cy=3D"324.7" r=
+=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circ=
+le cx=3D"315.5" cy=3D"185.9" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"3=
+36.0" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"249.8" r=3D"3.4"></circ=
+le><circle cx=3D"147.9" cy=3D"283.6" r=3D"3.4"></circle><circle cx=3D"74.1"=
+ cy=3D"323.7" r=3D"3.4"></circle><circle cx=3D"114.4" cy=3D"303.4" r=3D"3.4=
+"></circle><circle cx=3D"201.5" cy=3D"250.5" r=3D"3.4"></circle><circle cx=
+=3D"402.7" cy=3D"137.4" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0"=
+ r=3D"3.4"></circle><circle cx=3D"221.6" cy=3D"240.7" r=3D"3.4"></circle><c=
+ircle cx=3D"121.1" cy=3D"298.8" r=3D"3.4"></circle><circle cx=3D"74.1" cy=
+=3D"323.3" r=3D"3.4"></circle><circle cx=3D"402.7" cy=3D"140.1" r=3D"3.4"><=
+/circle><circle cx=3D"275.3" cy=3D"211.5" r=3D"3.4"></circle><circle cx=3D"=
+141.2" cy=3D"284.7" r=3D"3.4"></circle><circle cx=3D"389.3" cy=3D"146.2" r=
+=3D"3.4"></circle><circle cx=3D"235.1" cy=3D"232.4" r=3D"3.4"></circle><cir=
+cle cx=3D"241.8" cy=3D"228.9" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"=
+336.0" r=3D"3.4"></circle><circle cx=3D"188.1" cy=3D"258.5" r=3D"3.4"></cir=
+cle><circle cx=3D"127.8" cy=3D"292.8" r=3D"3.4"></circle><circle cx=3D"161.=
+3" cy=3D"274.0" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.0" r=3D"3=
+.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circle cx=
+=3D"382.6" cy=3D"151.1" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0"=
+ r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.2" r=3D"3.4"></circle><c=
+ircle cx=3D"261.9" cy=3D"217.9" r=3D"3.4"></circle><circle cx=3D"188.1" cy=
+=3D"258.6" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></=
+circle><circle cx=3D"235.1" cy=3D"232.8" r=3D"3.4"></circle><circle cx=3D"2=
+14.9" cy=3D"244.7" r=3D"3.4"></circle><circle cx=3D"235.1" cy=3D"231.6" r=
+=3D"3.4"></circle><circle cx=3D"114.4" cy=3D"302.7" r=3D"3.4"></circle><cir=
+cle cx=3D"442.9" cy=3D"114.1" r=3D"3.4"></circle><circle cx=3D"174.7" cy=3D=
+"266.0" r=3D"3.4"></circle><circle cx=3D"355.8" cy=3D"166.5" r=3D"3.4"></ci=
+rcle><circle cx=3D"282.0" cy=3D"207.7" r=3D"3.4"></circle><circle cx=3D"161=
+.3" cy=3D"275.2" r=3D"3.4"></circle><circle cx=3D"282.0" cy=3D"206.3" r=3D"=
+3.4"></circle><circle cx=3D"67.4" cy=3D"329.7" r=3D"3.4"></circle><circle c=
+x=3D"174.7" cy=3D"267.3" r=3D"3.4"></circle><circle cx=3D"60.7" cy=3D"330.6=
+" r=3D"3.4"></circle><circle cx=3D"295.4" cy=3D"197.3" r=3D"3.4"></circle><=
+circle cx=3D"60.7" cy=3D"330.9" r=3D"3.4"></circle><circle cx=3D"174.7" cy=
+=3D"267.4" r=3D"3.4"></circle><circle cx=3D"429.5" cy=3D"123.3" r=3D"3.4"><=
+/circle><circle cx=3D"315.5" cy=3D"188.8" r=3D"3.4"></circle><circle cx=3D"=
+308.8" cy=3D"190.6" r=3D"3.4"></circle><circle cx=3D"369.2" cy=3D"157.5" r=
+=3D"3.4"></circle><circle cx=3D"275.3" cy=3D"210.9" r=3D"3.4"></circle><cir=
+cle cx=3D"248.5" cy=3D"225.4" r=3D"3.4"></circle><circle cx=3D"147.9" cy=3D=
+"282.4" r=3D"3.4"></circle><circle cx=3D"188.1" cy=3D"258.4" r=3D"3.4"></ci=
+rcle><circle cx=3D"255.2" cy=3D"221.0" r=3D"3.4"></circle><circle cx=3D"275=
+.3" cy=3D"211.3" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3=
+.4"></circle><circle cx=3D"154.6" cy=3D"279.4" r=3D"3.4"></circle><circle c=
+x=3D"328.9" cy=3D"178.5" r=3D"3.4"></circle><circle cx=3D"288.7" cy=3D"202.=
+0" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"222.8" r=3D"3.4"></circle>=
+<circle cx=3D"121.1" cy=3D"297.7" r=3D"3.4"></circle><circle cx=3D"248.5" c=
+y=3D"227.0" r=3D"3.4"></circle><circle cx=3D"221.6" cy=3D"242.2" r=3D"3.4">=
+</circle><circle cx=3D"349.1" cy=3D"170.5" r=3D"3.4"></circle><circle cx=3D=
+"208.2" cy=3D"248.6" r=3D"3.4"></circle><circle cx=3D"342.4" cy=3D"172.5" r=
+=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"220.8" r=3D"3.4"></circle><cir=
+cle cx=3D"268.6" cy=3D"212.9" r=3D"3.4"></circle><circle cx=3D"100.9" cy=3D=
+"309.6" r=3D"3.4"></circle><circle cx=3D"422.8" cy=3D"125.8" r=3D"3.4"></ci=
+rcle><circle cx=3D"87.5" cy=3D"317.3" r=3D"3.4"></circle><circle cx=3D"54.0=
+" cy=3D"336.0" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4=
+"></circle><circle cx=3D"147.9" cy=3D"281.4" r=3D"3.4"></circle><circle cx=
+=3D"94.2" cy=3D"313.7" r=3D"3.4"></circle><circle cx=3D"161.3" cy=3D"276.8"=
+ r=3D"3.4"></circle><circle cx=3D"201.5" cy=3D"252.0" r=3D"3.4"></circle><c=
+ircle cx=3D"154.6" cy=3D"280.0" r=3D"3.4"></circle><circle cx=3D"489.9" cy=
+=3D"87.8" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"248.3" r=3D"3.4"></=
+circle><circle cx=3D"288.7" cy=3D"204.7" r=3D"3.4"></circle><circle cx=3D"2=
+48.5" cy=3D"225.4" r=3D"3.4"></circle><circle cx=3D"302.1" cy=3D"194.2" r=
+=3D"3.4"></circle><circle cx=3D"282.0" cy=3D"208.5" r=3D"3.4"></circle><cir=
+cle cx=3D"174.7" cy=3D"268.1" r=3D"3.4"></circle><circle cx=3D"235.1" cy=3D=
+"231.8" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></cir=
+cle><circle cx=3D"288.7" cy=3D"204.6" r=3D"3.4"></circle><circle cx=3D"214.=
+9" cy=3D"245.5" r=3D"3.4"></circle><circle cx=3D"134.5" cy=3D"291.9" r=3D"3=
+.4"></circle><circle cx=3D"221.6" cy=3D"240.5" r=3D"3.4"></circle><circle c=
+x=3D"221.6" cy=3D"239.6" r=3D"3.4"></circle><circle cx=3D"288.7" cy=3D"203.=
+4" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"223.9" r=3D"3.4"></circle>=
+<circle cx=3D"389.3" cy=3D"147.7" r=3D"3.4"></circle><circle cx=3D"322.2" c=
+y=3D"183.3" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"218.6" r=3D"3.4">=
+</circle><circle cx=3D"308.8" cy=3D"192.2" r=3D"3.4"></circle><circle cx=3D=
+"134.5" cy=3D"291.3" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.9" r=
+=3D"3.4"></circle><circle cx=3D"67.4" cy=3D"327.2" r=3D"3.4"></circle><circ=
+le cx=3D"174.7" cy=3D"267.4" r=3D"3.4"></circle><circle cx=3D"181.4" cy=3D"=
+264.4" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"247.2" r=3D"3.4"></cir=
+cle><circle cx=3D"248.5" cy=3D"224.8" r=3D"3.4"></circle><circle cx=3D"174.=
+7" cy=3D"268.7" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"223.6" r=3D"3=
+.4"></circle><circle cx=3D"235.1" cy=3D"234.3" r=3D"3.4"></circle><circle c=
+x=3D"315.5" cy=3D"189.6" r=3D"3.4"></circle><circle cx=3D"248.5" cy=3D"224.=
+8" r=3D"3.4"></circle><circle cx=3D"174.7" cy=3D"268.7" r=3D"3.4"></circle>=
+<circle cx=3D"168.0" cy=3D"272.9" r=3D"3.4"></circle><circle cx=3D"255.2" c=
+y=3D"222.9" r=3D"3.4"></circle><circle cx=3D"282.0" cy=3D"205.0" r=3D"3.4">=
+</circle><circle cx=3D"369.2" cy=3D"157.9" r=3D"3.4"></circle><circle cx=3D=
+"295.4" cy=3D"198.9" r=3D"3.4"></circle><circle cx=3D"275.3" cy=3D"208.9" r=
+=3D"3.4"></circle><circle cx=3D"429.5" cy=3D"121.5" r=3D"3.4"></circle><cir=
+cle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circle cx=3D"154.6" cy=3D"=
+280.2" r=3D"3.4"></circle><circle cx=3D"349.1" cy=3D"170.4" r=3D"3.4"></cir=
+cle><circle cx=3D"282.0" cy=3D"205.4" r=3D"3.4"></circle><circle cx=3D"107.=
+6" cy=3D"304.6" r=3D"3.4"></circle><circle cx=3D"94.2" cy=3D"312.1" r=3D"3.=
+4"></circle><circle cx=3D"121.1" cy=3D"297.4" r=3D"3.4"></circle><circle cx=
+=3D"188.1" cy=3D"258.4" r=3D"3.4"></circle><circle cx=3D"201.5" cy=3D"252.7=
+" r=3D"3.4"></circle><circle cx=3D"188.1" cy=3D"260.8" r=3D"3.4"></circle><=
+circle cx=3D"188.1" cy=3D"258.3" r=3D"3.4"></circle><circle cx=3D"100.9" cy=
+=3D"310.5" r=3D"3.4"></circle><circle cx=3D"308.8" cy=3D"193.3" r=3D"3.4"><=
+/circle><circle cx=3D"154.6" cy=3D"280.0" r=3D"3.4"></circle><circle cx=3D"=
+282.0" cy=3D"208.4" r=3D"3.4"></circle><circle cx=3D"114.4" cy=3D"303.5" r=
+=3D"3.4"></circle><circle cx=3D"174.7" cy=3D"268.8" r=3D"3.4"></circle><cir=
+cle cx=3D"194.8" cy=3D"255.6" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D=
+"287.5" r=3D"3.4"></circle><circle cx=3D"194.8" cy=3D"254.5" r=3D"3.4"></ci=
+rcle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circle cx=3D"362.=
+5" cy=3D"161.0" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"250.2" r=3D"3=
+.4"></circle><circle cx=3D"241.8" cy=3D"229.1" r=3D"3.4"></circle><circle c=
+x=3D"282.0" cy=3D"207.7" r=3D"3.4"></circle><circle cx=3D"389.3" cy=3D"146.=
+7" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.3" r=3D"3.4"></circle>=
+<circle cx=3D"382.6" cy=3D"150.9" r=3D"3.4"></circle><circle cx=3D"221.6" c=
+y=3D"241.6" r=3D"3.4"></circle><circle cx=3D"228.4" cy=3D"237.1" r=3D"3.4">=
+</circle><circle cx=3D"87.5" cy=3D"316.8" r=3D"3.4"></circle><circle cx=3D"=
+308.8" cy=3D"190.3" r=3D"3.4"></circle><circle cx=3D"181.4" cy=3D"264.2" r=
+=3D"3.4"></circle><circle cx=3D"201.5" cy=3D"254.0" r=3D"3.4"></circle><cir=
+cle cx=3D"201.5" cy=3D"253.7" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D=
+"221.8" r=3D"3.4"></circle><circle cx=3D"60.7" cy=3D"332.9" r=3D"3.4"></cir=
+cle><circle cx=3D"275.3" cy=3D"211.0" r=3D"3.4"></circle><circle cx=3D"436.=
+2" cy=3D"121.1" r=3D"3.4"></circle><circle cx=3D"288.7" cy=3D"202.7" r=3D"3=
+.4"></circle><circle cx=3D"208.2" cy=3D"247.1" r=3D"3.4"></circle><circle c=
+x=3D"114.4" cy=3D"301.8" r=3D"3.4"></circle><circle cx=3D"134.5" cy=3D"290.=
+5" r=3D"3.4"></circle><circle cx=3D"295.4" cy=3D"198.0" r=3D"3.4"></circle>=
+<circle cx=3D"107.6" cy=3D"305.4" r=3D"3.4"></circle><circle cx=3D"67.4" cy=
+=3D"327.8" r=3D"3.4"></circle><circle cx=3D"127.8" cy=3D"295.0" r=3D"3.4"><=
+/circle><circle cx=3D"194.8" cy=3D"255.8" r=3D"3.4"></circle><circle cx=3D"=
+161.3" cy=3D"276.1" r=3D"3.4"></circle><circle cx=3D"194.8" cy=3D"256.2" r=
+=3D"3.4"></circle><circle cx=3D"134.5" cy=3D"291.9" r=3D"3.4"></circle><cir=
+cle cx=3D"94.2" cy=3D"313.6" r=3D"3.4"></circle><circle cx=3D"161.3" cy=3D"=
+274.1" r=3D"3.4"></circle><circle cx=3D"168.0" cy=3D"272.1" r=3D"3.4"></cir=
+cle><circle cx=3D"261.9" cy=3D"217.6" r=3D"3.4"></circle><circle cx=3D"255.=
+2" cy=3D"223.0" r=3D"3.4"></circle><circle cx=3D"302.1" cy=3D"196.9" r=3D"3=
+.4"></circle><circle cx=3D"114.4" cy=3D"301.6" r=3D"3.4"></circle><circle c=
+x=3D"315.5" cy=3D"186.9" r=3D"3.4"></circle><circle cx=3D"114.4" cy=3D"301.=
+0" r=3D"3.4"></circle><circle cx=3D"214.9" cy=3D"244.4" r=3D"3.4"></circle>=
+<circle cx=3D"201.5" cy=3D"252.5" r=3D"3.4"></circle><circle cx=3D"302.1" c=
+y=3D"194.5" r=3D"3.4"></circle><circle cx=3D"396.0" cy=3D"140.8" r=3D"3.4">=
+</circle><circle cx=3D"228.4" cy=3D"237.0" r=3D"3.4"></circle><circle cx=3D=
+"188.1" cy=3D"259.6" r=3D"3.4"></circle><circle cx=3D"94.2" cy=3D"311.3" r=
+=3D"3.4"></circle><circle cx=3D"308.8" cy=3D"190.2" r=3D"3.4"></circle><cir=
+cle cx=3D"235.1" cy=3D"234.6" r=3D"3.4"></circle><circle cx=3D"214.9" cy=3D=
+"243.2" r=3D"3.4"></circle><circle cx=3D"396.0" cy=3D"142.6" r=3D"3.4"></ci=
+rcle><circle cx=3D"342.4" cy=3D"173.3" r=3D"3.4"></circle><circle cx=3D"235=
+.1" cy=3D"232.7" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"217.8" r=3D"=
+3.4"></circle><circle cx=3D"121.1" cy=3D"297.6" r=3D"3.4"></circle><circle =
+cx=3D"168.0" cy=3D"271.9" r=3D"3.4"></circle><circle cx=3D"147.9" cy=3D"282=
+.6" r=3D"3.4"></circle><circle cx=3D"188.1" cy=3D"261.0" r=3D"3.4"></circle=
+><circle cx=3D"127.8" cy=3D"294.4" r=3D"3.4"></circle><circle cx=3D"134.5" =
+cy=3D"289.9" r=3D"3.4"></circle><circle cx=3D"121.1" cy=3D"298.6" r=3D"3.4"=
+></circle><circle cx=3D"67.4" cy=3D"328.4" r=3D"3.4"></circle><circle cx=3D=
+"127.8" cy=3D"293.9" r=3D"3.4"></circle><circle cx=3D"127.8" cy=3D"293.3" r=
+=3D"3.4"></circle><circle cx=3D"342.4" cy=3D"172.7" r=3D"3.4"></circle><cir=
+cle cx=3D"74.1" cy=3D"323.8" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"=
+216.8" r=3D"3.4"></circle><circle cx=3D"429.5" cy=3D"122.1" r=3D"3.4"></cir=
+cle><circle cx=3D"80.8" cy=3D"321.9" r=3D"3.4"></circle><circle cx=3D"74.1"=
+ cy=3D"324.4" r=3D"3.4"></circle><circle cx=3D"261.9" cy=3D"216.4" r=3D"3.4=
+"></circle><circle cx=3D"288.7" cy=3D"201.4" r=3D"3.4"></circle><circle cx=
+=3D"328.9" cy=3D"180.4" r=3D"3.4"></circle><circle cx=3D"127.8" cy=3D"294.5=
+" r=3D"3.4"></circle><circle cx=3D"248.5" cy=3D"226.5" r=3D"3.4"></circle><=
+circle cx=3D"181.4" cy=3D"263.8" r=3D"3.4"></circle><circle cx=3D"275.3" cy=
+=3D"209.6" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D"287.2" r=3D"3.4"><=
+/circle><circle cx=3D"147.9" cy=3D"284.1" r=3D"3.4"></circle><circle cx=3D"=
+328.9" cy=3D"180.2" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"223.6" r=
+=3D"3.4"></circle><circle cx=3D"154.6" cy=3D"280.6" r=3D"3.4"></circle><cir=
+cle cx=3D"328.9" cy=3D"179.7" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D=
+"285.2" r=3D"3.4"></circle><circle cx=3D"147.9" cy=3D"284.6" r=3D"3.4"></ci=
+rcle><circle cx=3D"442.9" cy=3D"117.4" r=3D"3.4"></circle><circle cx=3D"349=
+.1" cy=3D"170.5" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"248.4" r=3D"=
+3.4"></circle><circle cx=3D"107.6" cy=3D"307.0" r=3D"3.4"></circle><circle =
+cx=3D"181.4" cy=3D"263.5" r=3D"3.4"></circle><circle cx=3D"94.2" cy=3D"313.=
+3" r=3D"3.4"></circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><=
+circle cx=3D"181.4" cy=3D"262.5" r=3D"3.4"></circle><circle cx=3D"54.0" cy=
+=3D"336.0" r=3D"3.4"></circle><circle cx=3D"208.2" cy=3D"247.4" r=3D"3.4"><=
+/circle><circle cx=3D"87.5" cy=3D"317.3" r=3D"3.4"></circle><circle cx=3D"2=
+41.8" cy=3D"228.8" r=3D"3.4"></circle><circle cx=3D"181.4" cy=3D"264.0" r=
+=3D"3.4"></circle><circle cx=3D"174.7" cy=3D"266.7" r=3D"3.4"></circle><cir=
+cle cx=3D"214.9" cy=3D"246.2" r=3D"3.4"></circle><circle cx=3D"241.8" cy=3D=
+"229.9" r=3D"3.4"></circle><circle cx=3D"201.5" cy=3D"251.8" r=3D"3.4"></ci=
+rcle><circle cx=3D"248.5" cy=3D"227.4" r=3D"3.4"></circle><circle cx=3D"134=
+.5" cy=3D"289.6" r=3D"3.4"></circle><circle cx=3D"308.8" cy=3D"193.5" r=3D"=
+3.4"></circle><circle cx=3D"194.8" cy=3D"256.8" r=3D"3.4"></circle><circle =
+cx=3D"87.5" cy=3D"316.1" r=3D"3.4"></circle><circle cx=3D"154.6" cy=3D"278.=
+3" r=3D"3.4"></circle><circle cx=3D"127.8" cy=3D"294.0" r=3D"3.4"></circle>=
+<circle cx=3D"127.8" cy=3D"293.0" r=3D"3.4"></circle><circle cx=3D"268.6" c=
+y=3D"216.0" r=3D"3.4"></circle><circle cx=3D"141.2" cy=3D"285.8" r=3D"3.4">=
+</circle><circle cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circle cx=3D"=
+94.2" cy=3D"314.5" r=3D"3.4"></circle><circle cx=3D"255.2" cy=3D"223.9" r=
+=3D"3.4"></circle><circle cx=3D"335.6" cy=3D"175.2" r=3D"3.4"></circle><cir=
+cle cx=3D"235.1" cy=3D"234.9" r=3D"3.4"></circle><circle cx=3D"308.8" cy=3D=
+"192.2" r=3D"3.4"></circle><circle cx=3D"328.9" cy=3D"180.7" r=3D"3.4"></ci=
+rcle><circle cx=3D"228.4" cy=3D"237.4" r=3D"3.4"></circle><circle cx=3D"221=
+.6" cy=3D"240.0" r=3D"3.4"></circle><circle cx=3D"214.9" cy=3D"244.2" r=3D"=
+3.4"></circle><circle cx=3D"302.1" cy=3D"196.7" r=3D"3.4"></circle><circle =
+cx=3D"54.0" cy=3D"336.0" r=3D"3.4"></circle><circle cx=3D"60.7" cy=3D"331.5=
+" r=3D"3.4"></circle><circle cx=3D"161.3" cy=3D"274.0" r=3D"3.4"></circle><=
+circle cx=3D"221.6" cy=3D"242.5" r=3D"3.4"></circle><circle cx=3D"288.7" cy=
+=3D"201.6" r=3D"3.4"></circle><circle cx=3D"188.1" cy=3D"260.3" r=3D"3.4"><=
+/circle><circle cx=3D"335.6" cy=3D"175.5" r=3D"3.4"></circle><circle cx=3D"=
+147.9" cy=3D"282.4" r=3D"3.4"></circle><circle cx=3D"248.5" cy=3D"226.7" r=
+=3D"3.4"></circle></svg></div>
+    <div>
+      <h2 class=3D"r" style=3D"--i:1">Uma x=C3=ADcara =3D <em>95 mg</em></h=
+2>
+      <div class=3D"card stat r" style=3D"--i:3;margin-bottom:14px"><b data=
+-count=3D"0.9998" data-dec=3D"4">0,9998</b><span>correla=C3=A7=C3=A3o caf=
+=C3=A9 =C3=97 cafe=C3=ADna</span></div>
+      <p class=3D"lead r" style=3D"--i:4;font-size:18px">Cada unidade de ca=
+f=C3=A9 vale ~95 mg de cafe=C3=ADna (entre 94 e 96 em metade dos casos). =
+=C3=89 praticamente uma reta.</p>
+      <div class=3D"callout r" style=3D"--i:5;font-size:16px">Na pr=C3=A1ti=
+ca, as duas colunas s=C3=A3o <b>a mesma informa=C3=A7=C3=A3o</b>. Para mode=
+los, usar as duas =C3=A9 redundante.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CAFE x SONO -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Fato 2</div>
+  <h2 class=3D"r" style=3D"--i:1">Mais caf=C3=A9, <em>menos sono</em></h2>
+  <p class=3D"lead r" style=3D"--i:2">Agrupando as pessoas pelo consumo de =
+caf=C3=A9, o padr=C3=A3o =C3=A9 uma escada em todos os degraus.</p>
+  <div class=3D"two">
+    <div class=3D"bars r" style=3D"--i:3">
+      <p class=3D"muted" style=3D"margin-bottom:6px">Horas de sono m=C3=A9d=
+ias</p>
+      <div class=3D"row"><span>0 a 1</span><div class=3D"track"><div class=
+=3D"bar green" style=3D"--w:69.6%"></div></div><span class=3D"v">6,96 h</sp=
+an></div>
+      <div class=3D"row"><span>1 a 3</span><div class=3D"track"><div class=
+=3D"bar green" style=3D"--w:67.1%"></div></div><span class=3D"v">6,71 h</sp=
+an></div>
+      <div class=3D"row"><span>3 a 5</span><div class=3D"track"><div class=
+=3D"bar green" style=3D"--w:64.1%"></div></div><span class=3D"v">6,41 h</sp=
+an></div>
+      <div class=3D"row"><span>5 ou mais</span><div class=3D"track"><div cl=
+ass=3D"bar green" style=3D"--w:61.2%"></div></div><span class=3D"v">6,12 h<=
+/span></div>
+      <p class=3D"muted" style=3D"margin:20px 0 6px">% com sono =E2=80=9CPo=
+or=E2=80=9D</p>
+      <div class=3D"row"><span>0 a 1</span><div class=3D"track"><div class=
+=3D"bar red" style=3D"--w:30.6%"></div></div><span class=3D"v">5,6%</span><=
+/div>
+      <div class=3D"row"><span>1 a 3</span><div class=3D"track"><div class=
+=3D"bar red" style=3D"--w:46.4%"></div></div><span class=3D"v">8,5%</span><=
+/div>
+      <div class=3D"row"><span>3 a 5</span><div class=3D"track"><div class=
+=3D"bar red" style=3D"--w:66.7%"></div></div><span class=3D"v">12,2%</span>=
+</div>
+      <div class=3D"row"><span>5 ou mais</span><div class=3D"track"><div cl=
+ass=3D"bar red" style=3D"--w:100%"></div></div><span class=3D"v">18,3%</spa=
+n></div>
+    </div>
+    <div>
+      <div class=3D"card r" style=3D"--i:4;margin-bottom:14px"><h3>Quem dor=
+me mal bebe mais</h3><p>Caf=C3=A9 m=C3=A9dio por qualidade do sono: Excelle=
+nt <b>2,05</b> =C2=B7 Good 2,45 =C2=B7 Fair 2,76 =C2=B7 Poor <b>2,98</b>.</=
+p></div>
+      <div class=3D"callout r" style=3D"--i:5">Quem tem sono <b>Poor</b> co=
+nsome ~45% mais caf=C3=A9 que quem tem sono <b>Excellent</b>. A correla=C3=
+=A7=C3=A3o com as horas de sono =C3=A9 de <b>=E2=88=920,19</b>: fraca, mas =
+consistente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 SONO x ESTRESSE -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Fato 3</div>
+  <h2 class=3D"r" style=3D"--i:1">Estresse <em>rouba horas</em> de sono</h2>
+  <p class=3D"lead r" style=3D"--i:2">M=C3=A9dia de <code>Sleep_Hours</code=
+> por n=C3=ADvel de estresse =E2=80=94 e o caf=C3=A9 acompanha a escada.</p>
+  <div class=3D"two">
+    <div class=3D"bars r" style=3D"--i:3">
+      <div class=3D"row"><span>Low</span><div class=3D"track"><div class=3D=
+"bar green" style=3D"--w:72.5%"></div></div><span class=3D"v">7,25 h</span>=
+</div>
+      <div class=3D"row"><span>Medium</span><div class=3D"track"><div class=
+=3D"bar" style=3D"--w:55.8%"></div></div><span class=3D"v">5,58 h</span></d=
+iv>
+      <div class=3D"row"><span>High</span><div class=3D"track"><div class=
+=3D"bar red" style=3D"--w:44.5%"></div></div><span class=3D"v">4,45 h</span=
+></div>
+    </div>
+    <div>
+      <div class=3D"card r" style=3D"--i:4;margin-bottom:14px"><h3>Quase 3 =
+horas de diferen=C3=A7a</h3><p>Entre estresse baixo e alto: <b style=3D"col=
+or:var(--crema2)">2,8 h</b> de sono a menos por noite.</p></div>
+      <div class=3D"card r" style=3D"--i:5"><h3>E o caf=C3=A9?</h3><p>Caf=
+=C3=A9 m=C3=A9dio: Low <b>2,37</b> =E2=86=92 Medium 2,76 =E2=86=92 High <b>=
+2,98</b>. Entre quem bebe 5+ unidades, 18,3% t=C3=AAm estresse alto (contra=
+ 5,6% em quem bebe at=C3=A9 1).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 COINCIDENCIA -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Fato 4</div>
+  <h2 class=3D"r" style=3D"--i:1">A pista que <em>mudou a an=C3=A1lise</em>=
+</h2>
+  <p class=3D"lead r" style=3D"--i:2">Ao cruzar <code>Stress_Level</code> =
+=C3=97 <code>Sleep_Quality</code> (Q9), esper=C3=A1vamos 12 combina=C3=A7=
+=C3=B5es. Existem s=C3=B3 <b style=3D"color:var(--crema2)">4</b>.</p>
+  <div class=3D"relwrap r" style=3D"--i:3">
+    <div class=3D"rel">
+      <div class=3D"col"><h4>Estresse</h4>
+        <div class=3D"node high" id=3D"a1">High<small>961 pessoas</small></=
+div>
+        <div class=3D"node med" id=3D"a2">Medium<small>2.050 pessoas</small=
+></div>
+        <div class=3D"node low" id=3D"a3">Low<small>6.989 pessoas</small></=
+div></div>
+      <div class=3D"col"><h4>Correspond=C3=AAncia</h4>
+        <div class=3D"node edge"><span>100%</span><small>&nbsp;</small></di=
+v>
+        <div class=3D"node edge"><span>100%</span><small>&nbsp;</small></di=
+v>
+        <div class=3D"node edge"><span>80,7% Good =C2=B7 19,3% Excellent</s=
+pan><small>&nbsp;</small></div></div>
+      <div class=3D"col"><h4>Qualidade do sono</h4>
+        <div class=3D"node high" id=3D"b1">Poor<small>sono 4,45 h =C2=B7 ca=
+f=C3=A9 2,98</small></div>
+        <div class=3D"node med" id=3D"b2">Fair<small>sono 5,58 h =C2=B7 caf=
+=C3=A9 2,76</small></div>
+        <div class=3D"node low" id=3D"b3">Good / Excellent<small>sono 6,92=
+=E2=80=938,59 h =C2=B7 caf=C3=A9 2,45=E2=80=932,05</small></div></div>
+    </div>
+  <svg><line x1=3D"362.656221825827" y1=3D"73.49999343969361" x2=3D"757.328=
+0684271198" y2=3D"73.49999343969361" stroke=3D"#e2644f"></line><line x1=3D"=
+362.656221825827" y1=3D"156.49997532075213" x2=3D"757.3280684271198" y2=3D"=
+156.49997532075213" stroke=3D"#e0a458"></line><line x1=3D"362.656221825827"=
+ y1=3D"239.49995720181064" x2=3D"757.3280684271198" y2=3D"239.4999572018106=
+4" stroke=3D"#7fb685"></line></svg></div>
+  <div class=3D"callout r" style=3D"--i:5">Estresse e qualidade do sono s=
+=C3=A3o, aqui, <b>quase a mesma vari=C3=A1vel</b>. =C3=89 uma marca cl=C3=
+=A1ssica de dado sint=C3=A9tico gerado por regras =E2=80=94 e um alerta par=
+a n=C3=A3o =E2=80=9Csomar=E2=80=9D os dois como se fossem evid=C3=AAncias i=
+ndependentes.</div>
+</section>
+
+<!-- 14 SAUDE -->
+<section class=3D"slide">
+  <div class=3D"kicker r">04 =C2=B7 Descobertas =C2=B7 Fato 5</div>
+  <h2 class=3D"r" style=3D"--i:1">Problemas de sa=C3=BAde: o culpado <em>n=
+=C3=A3o =C3=A9 o caf=C3=A9</em></h2>
+  <p class=3D"lead r" style=3D"--i:2">S=C3=B3 os 4.059 registros com <code>=
+Health_Issues</code> preenchido (Q10).</p>
+  <div class=3D"r" style=3D"--i:3">
+  <table>
+    <tbody><tr><th>Grau</th><th>Registros</th><th>Caf=C3=A9</th><th>Cafe=C3=
+=ADna (mg)</th><th>IMC</th><th>Freq. card.</th><th>Fumantes</th><th>Sono (h=
+)</th></tr>
+    <tr><td>Mild</td><td>3.579</td><td>2,69</td><td>255,7</td><td>24,36</td=
+><td>70,8</td><td>19%</td><td>5,80</td></tr>
+    <tr><td>Moderate</td><td>463</td><td>2,80</td><td>266,5</td><td class=
+=3D"hl">27,26</td><td>71,3</td><td>23%</td><td>5,37</td></tr>
+    <tr><td>Severe</td><td>17</td><td>2,49</td><td>236,1</td><td class=3D"h=
+l">31,98</td><td>72,9</td><td>24%</td><td>5,41</td></tr>
+  </tbody></table></div>
+  <div class=3D"callout r" style=3D"--i:4">O <b>IMC</b> sobe a cada grau (2=
+4,4 =E2=86=92 27,3 =E2=86=92 32,0); o caf=C3=A9 <b>n=C3=A3o segue padr=C3=
+=A3o</b> (2,69 =E2=86=92 2,80 =E2=86=92 2,49). O grupo Severe tem s=C3=B3 1=
+7 pessoas: qualquer m=C3=A9dia ali =C3=A9 fr=C3=A1gil. E, de qualquer forma=
+, <b>associa=C3=A7=C3=A3o n=C3=A3o prova que o caf=C3=A9 cause problemas de=
+ sa=C3=BAde</b>.</div>
+</section>
+
+<!-- 15 HIPOTESES -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses</div>
+  <h2 class=3D"r">Quatro hip=C3=B3teses <em>postas =C3=A0 prova</em></h2>
+  <p class=3D"lead r">Cada uma segue o mesmo caminho no notebook: enunciado=
+ =E2=86=92 an=C3=A1lise em Python =E2=86=92 resultado =E2=86=92 conclus=C3=
+=A3o.</p>
+  <div class=3D"grid hyp">
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H3</span><s=
+pan class=3D"badge warn">Confirmada com ressalva</span></div><h3>Mais caf=
+=C3=A9 est=C3=A1 associado a mais estresse</h3><p>O consumo sobe a cada n=
+=C3=ADvel de estresse =E2=80=94 mas estresse e sono s=C3=A3o a mesma inform=
+a=C3=A7=C3=A3o.</p></div>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H5</span><s=
+pan class=3D"badge warn">Parcialmente confirmada</span></div><h3>Ultrapassa=
+r 400 mg de cafe=C3=ADna por dia marca uma piora clara</h3><p>Quem passa de=
+ 400 mg est=C3=A1 pior, mas a piora =C3=A9 gradual, sem degrau.</p></div>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H7</span><s=
+pan class=3D"badge ok">Confirmada</span></div><h3>Ap=C3=B3s os 50 anos, o r=
+isco de problemas de sa=C3=BAde dispara</h3><p>De ~35% para 100% a partir d=
+os 51 anos: um limiar r=C3=ADgido.</p></div>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H10</span><=
+span class=3D"badge no">Rejeitada</span></div><h3>O perfil demogr=C3=A1fico=
+ explica as diferen=C3=A7as de consumo de caf=C3=A9</h3><p>Pa=C3=ADs, g=C3=
+=AAnero e ocupa=C3=A7=C3=A3o n=C3=A3o mudam o consumo de forma relevante.</=
+p></div>
+  </div>
+  <p class=3D"muted r" style=3D"margin-top:16px;font-size:14px">Numera=C3=
+=A7=C3=A3o do notebook (se=C3=A7=C3=A3o 8, H1 a H10). Testes com <code>scip=
+y.stats</code>: ANOVA, teste t e qui-quadrado.</p>
+</section>
+
+<!-- H3 -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H3 <span class=3D=
+"badge warn" style=3D"margin-left:10px">Confirmada com ressalva</span></div>
+  <h2 class=3D"r">Mais caf=C3=A9 est=C3=A1 associado a <em>mais estresse</e=
+m></h2>
+  <p class=3D"lead r">M=C3=A9dia de <code>Coffee_Intake</code> por <code>St=
+ress_Level</code>, comparada com ANOVA <i>one-way</i>.</p>
+  <div class=3D"two">
+    <div>
+      <div class=3D"bars r">
+        <div class=3D"row"><span>Low</span><div class=3D"track"><div class=
+=3D"bar green" style=3D"--w:79.5%"></div></div><span class=3D"v">2,37</span=
+></div>
+        <div class=3D"row"><span>Medium</span><div class=3D"track"><div cla=
+ss=3D"bar" style=3D"--w:92.6%"></div></div><span class=3D"v">2,76</span></d=
+iv>
+        <div class=3D"row"><span>High</span><div class=3D"track"><div class=
+=3D"bar red" style=3D"--w:100%"></div></div><span class=3D"v">2,98</span></=
+div>
+      </div>
+      <div class=3D"grid r" style=3D"grid-template-columns:1fr 1fr;margin-t=
+op:18px">
+        <div class=3D"card stat"><b style=3D"font-size:44px">117,09</b><spa=
+n>estat=C3=ADstica F (ANOVA)</span></div>
+        <div class=3D"card stat"><b style=3D"font-size:44px">&lt; 0,001</b>=
+<span>p-valor</span></div>
+      </div>
+    </div>
+    <div>
+      <div class=3D"card r" style=3D"margin-bottom:14px"><h3>O que o teste =
+diz</h3><p>A diferen=C3=A7a entre os tr=C3=AAs n=C3=ADveis =C3=A9 estatisti=
+camente significativa: quem tem estresse alto consome ~26% mais caf=C3=A9 q=
+ue quem tem estresse baixo.</p></div>
+      <div class=3D"callout r" style=3D"margin-top:0"><b>Ressalva cr=C3=ADt=
+ica:</b> <code>Stress_Level</code> =C3=A9 uma recodifica=C3=A7=C3=A3o exata=
+ de <code>Sleep_Quality</code> (High =3D Poor, Medium =3D Fair, Low =3D Goo=
+d/Excellent). N=C3=A3o d=C3=A1 para separar =E2=80=9Cestresse=E2=80=9D de =
+=E2=80=9Csono ruim=E2=80=9D neste dataset.</div>
+    </div>
+  </div>
+</section>
+
+<!-- H5 -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H5 <span class=3D=
+"badge warn" style=3D"margin-left:10px">Parcialmente confirmada</span></div>
+  <h2 class=3D"r">400 mg de cafe=C3=ADna: <em>degrau ou rampa?</em></h2>
+  <p class=3D"lead r" style=3D"margin-bottom:16px">12,46% das pessoas passa=
+m de 400 mg/dia. Elas est=C3=A3o piores =E2=80=94 mas a curva n=C3=A3o d=C3=
+=A1 salto nesse ponto.</p>
+  <div class=3D"two" style=3D"gap:36px;align-items:start">
+    <div class=3D"bars h5 r">
+      <p class=3D"muted" style=3D"margin-bottom:4px">Sono m=C3=A9dio por fa=
+ixa de cafe=C3=ADna (mg)</p>
+      <div class=3D"row"><span>0=E2=80=93100</span><div class=3D"track"><di=
+v class=3D"bar green" style=3D"--w:87%"></div></div><span class=3D"v">6,96 =
+h</span></div>
+      <div class=3D"row"><span>100=E2=80=93200</span><div class=3D"track"><=
+div class=3D"bar green" style=3D"--w:85.1%"></div></div><span class=3D"v">6=
+,81 h</span></div>
+      <div class=3D"row"><span>200=E2=80=93300</span><div class=3D"track"><=
+div class=3D"bar green" style=3D"--w:82.5%"></div></div><span class=3D"v">6=
+,60 h</span></div>
+      <div class=3D"row"><span>300=E2=80=93400</span><div class=3D"track"><=
+div class=3D"bar green" style=3D"--w:80.6%"></div></div><span class=3D"v">6=
+,45 h</span></div>
+      <div class=3D"row cut"><span>400=E2=80=93500</span><div class=3D"trac=
+k"><div class=3D"bar red" style=3D"--w:78.8%"></div></div><span class=3D"v"=
+>6,30 h</span></div>
+      <div class=3D"row"><span>&gt; 500</span><div class=3D"track"><div cla=
+ss=3D"bar red" style=3D"--w:76.3%"></div></div><span class=3D"v">6,10 h</sp=
+an></div>
+    </div>
+    <div class=3D"bars h5 r">
+      <p class=3D"muted" style=3D"margin-bottom:4px">% com problema de sa=
+=C3=BAde registrado</p>
+      <div class=3D"row"><span>0=E2=80=93100</span><div class=3D"track"><di=
+v class=3D"bar" style=3D"--w:55.3%"></div></div><span class=3D"v">33,2%</sp=
+an></div>
+      <div class=3D"row"><span>100=E2=80=93200</span><div class=3D"track"><=
+div class=3D"bar" style=3D"--w:62.1%"></div></div><span class=3D"v">37,2%</=
+span></div>
+      <div class=3D"row"><span>200=E2=80=93300</span><div class=3D"track"><=
+div class=3D"bar" style=3D"--w:67.5%"></div></div><span class=3D"v">40,5%</=
+span></div>
+      <div class=3D"row"><span>300=E2=80=93400</span><div class=3D"track"><=
+div class=3D"bar" style=3D"--w:75.5%"></div></div><span class=3D"v">45,3%</=
+span></div>
+      <div class=3D"row cut"><span>400=E2=80=93500</span><div class=3D"trac=
+k"><div class=3D"bar red" style=3D"--w:78.8%"></div></div><span class=3D"v"=
+>47,3%</span></div>
+      <div class=3D"row"><span>&gt; 500</span><div class=3D"track"><div cla=
+ss=3D"bar red" style=3D"--w:93.3%"></div></div><span class=3D"v">56,0%</spa=
+n></div>
+    </div>
+  </div>
+  <div class=3D"callout r" style=3D"margin-top:16px">Acima de 400 mg: sono =
+de <b>6,24 h</b> contra 6,69 h, e problemas de sa=C3=BAde em <b>49,68%</b> =
+contra 39,30% (p &lt; 0,001). S=C3=B3 que cada faixa piora um pouco em rela=
+=C3=A7=C3=A3o =C3=A0 anterior: =C3=A9 um <b>efeito cont=C3=ADnuo, n=C3=A3o =
+um limiar</b>.</div>
+</section>
+
+<!-- H7 -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H7 <span class=3D=
+"badge ok" style=3D"margin-left:10px">Confirmada</span></div>
+  <div class=3D"two" style=3D"grid-template-columns:1.3fr 1fr">
+    <div class=3D"r"><svg id=3D"idade" viewBox=3D"0 0 660 400" style=3D"wid=
+th:100%;background:#0f0b08;border:1px solid var(--line);border-radius:16px"=
+><line x1=3D"54" x2=3D"640" y1=3D"354" y2=3D"354" stroke=3D"#3a2e24"></line=
+><text x=3D"46" y=3D"358" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"=
+end">0%</text><line x1=3D"54" x2=3D"640" y1=3D"271.5" y2=3D"271.5" stroke=
+=3D"#3a2e24"></line><text x=3D"46" y=3D"275.5" fill=3D"#a89a8a" font-size=
+=3D"12" text-anchor=3D"end">25%</text><line x1=3D"54" x2=3D"640" y1=3D"189"=
+ y2=3D"189" stroke=3D"#3a2e24"></line><text x=3D"46" y=3D"193" fill=3D"#a89=
+a8a" font-size=3D"12" text-anchor=3D"end">50%</text><line x1=3D"54" x2=3D"6=
+40" y1=3D"106.5" y2=3D"106.5" stroke=3D"#3a2e24"></line><text x=3D"46" y=3D=
+"110.5" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">75%</text><li=
+ne x1=3D"54" x2=3D"640" y1=3D"24" y2=3D"24" stroke=3D"#3a2e24"></line><text=
+ x=3D"46" y=3D"28" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">10=
+0%</text><text x=3D"72.90322580645162" y=3D"374" fill=3D"#a89a8a" font-size=
+=3D"12" text-anchor=3D"middle">20</text><text x=3D"167.4193548387097" y=3D"=
+374" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">30</text><tex=
+t x=3D"261.93548387096774" y=3D"374" fill=3D"#a89a8a" font-size=3D"12" text=
+-anchor=3D"middle">40</text><text x=3D"356.4516129032258" y=3D"374" fill=3D=
+"#a89a8a" font-size=3D"12" text-anchor=3D"middle">50</text><text x=3D"450.9=
+6774193548384" y=3D"374" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"m=
+iddle">60</text><text x=3D"545.483870967742" y=3D"374" fill=3D"#a89a8a" fon=
+t-size=3D"12" text-anchor=3D"middle">70</text><text x=3D"640" y=3D"374" fil=
+l=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">80</text><text x=3D"3=
+30" y=3D"392" fill=3D"#a89a8a" font-size=3D"13" text-anchor=3D"middle">Idad=
+e (anos)</text><line x1=3D"361.1774193548387" x2=3D"361.1774193548387" y1=
+=3D"24" y2=3D"354" stroke=3D"#e2644f" stroke-dasharray=3D"6 5" stroke-width=
+=3D"2"></line><text x=3D"353.1774193548387" y=3D"38" fill=3D"#e2644f" font-=
+size=3D"13" text-anchor=3D"end">corte em 50 anos</text><polyline fill=3D"no=
+ne" stroke=3D"#e0a458" stroke-width=3D"2.5" points=3D"54.0,235.9 63.5,244.8=
+ 72.9,233.9 82.4,249.7 91.8,260.3 101.3,242.1 110.7,238.8 120.2,220.0 129.6=
+,242.5 139.1,246.4 148.5,234.9 158.0,242.8 167.4,245.4 176.9,221.0 186.3,23=
+5.9 195.8,248.4 205.2,235.5 214.7,234.9 224.1,237.2 233.6,242.5 243.0,234.2=
+ 252.5,252.0 261.9,240.5 271.4,241.5 280.8,248.1 290.3,240.5 299.7,253.4 30=
+9.2,228.6 318.6,252.4 328.1,233.2 337.5,248.7 347.0,231.9 356.5,252.7 365.9=
+,24.0 375.4,24.0 384.8,24.0 394.3,24.0 403.7,24.0 413.2,24.0 422.6,24.0 432=
+.1,24.0 441.5,24.0 451.0,24.0 460.4,24.0 469.9,24.0 479.3,24.0 488.8,24.0 4=
+98.2,24.0 507.7,24.0 517.1,24.0 526.6,24.0 536.0,24.0 545.5,24.0 554.9,24.0=
+ 564.4,24.0 573.8,24.0 592.7,24.0 611.6,24.0 640.0,24.0"></polyline><circle=
+ cx=3D"54.0" cy=3D"235.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"6=
+3.5" cy=3D"244.8" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"72.9" cy=
+=3D"233.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"82.4" cy=3D"249.=
+7" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"91.8" cy=3D"260.3" r=3D"=
+3" fill=3D"#f4c97a"></circle><circle cx=3D"101.3" cy=3D"242.1" r=3D"3" fill=
+=3D"#f4c97a"></circle><circle cx=3D"110.7" cy=3D"238.8" r=3D"3" fill=3D"#f4=
+c97a"></circle><circle cx=3D"120.2" cy=3D"220.0" r=3D"3" fill=3D"#f4c97a"><=
+/circle><circle cx=3D"129.6" cy=3D"242.5" r=3D"3" fill=3D"#f4c97a"></circle=
+><circle cx=3D"139.1" cy=3D"246.4" r=3D"3" fill=3D"#f4c97a"></circle><circl=
+e cx=3D"148.5" cy=3D"234.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
+"158.0" cy=3D"242.8" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"167.4"=
+ cy=3D"245.4" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"176.9" cy=3D"=
+221.0" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"186.3" cy=3D"235.9" =
+r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"195.8" cy=3D"248.4" r=3D"3"=
+ fill=3D"#f4c97a"></circle><circle cx=3D"205.2" cy=3D"235.5" r=3D"3" fill=
+=3D"#f4c97a"></circle><circle cx=3D"214.7" cy=3D"234.9" r=3D"3" fill=3D"#f4=
+c97a"></circle><circle cx=3D"224.1" cy=3D"237.2" r=3D"3" fill=3D"#f4c97a"><=
+/circle><circle cx=3D"233.6" cy=3D"242.5" r=3D"3" fill=3D"#f4c97a"></circle=
+><circle cx=3D"243.0" cy=3D"234.2" r=3D"3" fill=3D"#f4c97a"></circle><circl=
+e cx=3D"252.5" cy=3D"252.0" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
+"261.9" cy=3D"240.5" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"271.4"=
+ cy=3D"241.5" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"280.8" cy=3D"=
+248.1" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"290.3" cy=3D"240.5" =
+r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"299.7" cy=3D"253.4" r=3D"3"=
+ fill=3D"#f4c97a"></circle><circle cx=3D"309.2" cy=3D"228.6" r=3D"3" fill=
+=3D"#f4c97a"></circle><circle cx=3D"318.6" cy=3D"252.4" r=3D"3" fill=3D"#f4=
+c97a"></circle><circle cx=3D"328.1" cy=3D"233.2" r=3D"3" fill=3D"#f4c97a"><=
+/circle><circle cx=3D"337.5" cy=3D"248.7" r=3D"3" fill=3D"#f4c97a"></circle=
+><circle cx=3D"347.0" cy=3D"231.9" r=3D"3" fill=3D"#f4c97a"></circle><circl=
+e cx=3D"356.5" cy=3D"252.7" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
+"365.9" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"375.4" =
+cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"384.8" cy=3D"24=
+.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"394.3" cy=3D"24.0" r=3D=
+"3" fill=3D"#e2644f"></circle><circle cx=3D"403.7" cy=3D"24.0" r=3D"3" fill=
+=3D"#e2644f"></circle><circle cx=3D"413.2" cy=3D"24.0" r=3D"3" fill=3D"#e26=
+44f"></circle><circle cx=3D"422.6" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></c=
+ircle><circle cx=3D"432.1" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><c=
+ircle cx=3D"441.5" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=
+=3D"451.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"460.=
+4" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"469.9" cy=3D=
+"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"479.3" cy=3D"24.0" r=
+=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"488.8" cy=3D"24.0" r=3D"3" f=
+ill=3D"#e2644f"></circle><circle cx=3D"498.2" cy=3D"24.0" r=3D"3" fill=3D"#=
+e2644f"></circle><circle cx=3D"507.7" cy=3D"24.0" r=3D"3" fill=3D"#e2644f">=
+</circle><circle cx=3D"517.1" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle=
+><circle cx=3D"526.6" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle=
+ cx=3D"536.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"5=
+45.5" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"554.9" cy=
+=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"564.4" cy=3D"24.0=
+" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"573.8" cy=3D"24.0" r=3D"3=
+" fill=3D"#e2644f"></circle><circle cx=3D"592.7" cy=3D"24.0" r=3D"3" fill=
+=3D"#e2644f"></circle><circle cx=3D"611.6" cy=3D"24.0" r=3D"3" fill=3D"#e26=
+44f"></circle><circle cx=3D"640.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></c=
+ircle></svg></div>
+    <div>
+      <h2 class=3D"r">Aos 51 anos, um <em>pared=C3=A3o</em></h2>
+      <p class=3D"lead r" style=3D"font-size:18px;margin-bottom:16px">Taxa =
+de problemas de sa=C3=BAde registrados em cada idade.</p>
+      <div class=3D"grid r" style=3D"grid-template-columns:1fr 1fr;margin-b=
+ottom:14px">
+        <div class=3D"card stat"><b style=3D"font-size:40px">34,55%</b><spa=
+n>at=C3=A9 50 anos</span></div>
+        <div class=3D"card stat"><b style=3D"font-size:40px;color:var(--red=
+)">100%</b><span>acima de 50 (923 pessoas)</span></div>
+      </div>
+      <div class=3D"callout r" style=3D"margin-top:0;font-size:16px">A grav=
+idade acompanha a idade m=C3=A9dia: Mild <b>36,6</b> =C2=B7 Moderate <b>48,=
+1</b> =C2=B7 Severe <b>56,6</b> anos. E a idade n=C3=A3o se relaciona com c=
+af=C3=A9 (r =3D =E2=88=920,01) nem com sono: =C3=A9 uma <b>regra do gerador=
+ sint=C3=A9tico</b>, n=C3=A3o uma progress=C3=A3o suave.</div>
+    </div>
+  </div>
+</section>
+
+<!-- H10 -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H10 <span class=
+=3D"badge no" style=3D"margin-left:10px">Rejeitada</span></div>
+  <h2 class=3D"r">O perfil demogr=C3=A1fico <em>n=C3=A3o explica</em> o con=
+sumo</h2>
+  <p class=3D"lead r">ANOVA de <code>Coffee_Intake</code> para pa=C3=ADs, g=
+=C3=AAnero e ocupa=C3=A7=C3=A3o: nenhuma diferen=C3=A7a significativa.</p>
+  <div class=3D"r">
+  <table>
+    <tbody><tr><th>Dimens=C3=A3o</th><th>Menor m=C3=A9dia</th><th>Maior m=
+=C3=A9dia</th><th>F (ANOVA)</th><th>p-valor</th></tr>
+    <tr><td>Pa=C3=ADs (20)</td><td>2,41 =C2=B7 Belgium</td><td>2,60 =C2=B7 =
+Spain</td><td>0,82</td><td class=3D"hl">0,6894</td></tr>
+    <tr><td>G=C3=AAnero (3)</td><td>2,49 =C2=B7 Other</td><td>2,52 =C2=B7 M=
+ale</td><td>0,37</td><td class=3D"hl">0,6916</td></tr>
+    <tr><td>Ocupa=C3=A7=C3=A3o (5)</td><td>2,48 =C2=B7 Office</td><td>2,54 =
+=C2=B7 Healthcare</td><td>0,41</td><td class=3D"hl">0,8016</td></tr>
+  </tbody></table></div>
+  <div class=3D"callout r">Com p-valores t=C3=A3o altos, as pequenas varia=
+=C3=A7=C3=B5es s=C3=A3o compat=C3=ADveis com <b>flutua=C3=A7=C3=A3o aleat=
+=C3=B3ria</b>. =C3=9Anico sinal: a taxa de problemas de sa=C3=BAde por pa=
+=C3=ADs (35,87% na Fran=C3=A7a a 46,91% na Espanha, p =3D 0,0074) =E2=80=94=
+ fraco e isolado entre v=C3=A1rios testes, a ser lido com cautela.</div>
+</section>
+
+<!-- 16 CUIDADOS -->
+<section class=3D"slide">
+  <div class=3D"kicker r">06 =C2=B7 Cuidados</div>
+  <h2 class=3D"r" style=3D"--i:1">Antes de <em>tirar conclus=C3=B5es</em></=
+h2>
+  <div class=3D"grid" style=3D"grid-template-columns:repeat(3,1fr);margin-t=
+op:16px">
+    <div class=3D"card r" style=3D"--i:2"><h3>=F0=9F=A7=AA Dado sint=C3=A9t=
+ico</h3><p>Padr=C3=B5es t=C3=A3o limpos (r =3D 0,9998; estresse =3D sono) n=
+=C3=A3o aparecem em dados reais. Os resultados valem para este dataset.</p>=
+</div>
+    <div class=3D"card r" style=3D"--i:3"><h3>=F0=9F=94=97 Correla=C3=A7=C3=
+=A3o =E2=89=A0 causa</h3><p>Dormir mal pode levar a beber mais caf=C3=A9 =
+=E2=80=94 ou o contr=C3=A1rio. S=C3=B3 um experimento controlado separa as =
+duas dire=C3=A7=C3=B5es.</p></div>
+    <div class=3D"card r" style=3D"--i:4"><h3>=E2=9A=96=EF=B8=8F LGPD e =C3=
+=A9tica</h3><p>Sa=C3=BAde =C3=A9 dado sens=C3=ADvel. Cruzar idade + g=C3=AA=
+nero + pa=C3=ADs + ocupa=C3=A7=C3=A3o pode reidentificar algu=C3=A9m; segur=
+adoras poderiam discriminar. Por isso o <code>ID</code> sai na ETL.</p></di=
+v>
+    <div class=3D"card r" style=3D"--i:5"><h3>=F0=9F=93=8F Unidades indefin=
+idas</h3><p>O CSV n=C3=A3o diz a unidade de <code>Coffee_Intake</code> nem =
+o per=C3=ADodo de <code>Physical_Activity_Hours</code>.</p></div>
+    <div class=3D"card r" style=3D"--i:6"><h3>=F0=9F=91=A5 Grupos pequenos<=
+/h3><p>Severe tem 17 registros e =E2=80=9COther=E2=80=9D 2,26% do total: m=
+=C3=A9dias ali oscilam muito.</p></div>
+    <div class=3D"card r" style=3D"--i:7"><h3>=F0=9F=95=B3=EF=B8=8F Vazios =
+importam</h3><p>Aus=C3=AAncia em <code>Health_Issues</code> n=C3=A3o =C3=A9=
+ =E2=80=9Csaud=C3=A1vel=E2=80=9D: =C3=A9 informa=C3=A7=C3=A3o que n=C3=A3o =
+temos.</p></div>
+  </div>
+</section>
+
+<!-- 17 FIM -->
+<section class=3D"slide end">
+  <div class=3D"kicker r">Em uma frase</div>
+  <h1 class=3D"r" style=3D"--i:1">Mais caf=C3=A9 acompanha <em>menos sono</=
+em> e mais estresse. Mas o caf=C3=A9, sozinho, <em>n=C3=A3o explica</em> a =
+sa=C3=BAde.</h1>
+  <p class=3D"big r" style=3D"--i:3;color:var(--muted);font-size:20px;margi=
+n-top:28px">Idade, IMC e sono explicam os problemas de sa=C3=BAde neste dat=
+aset. Pr=C3=B3ximo passo: validar esses padr=C3=B5es em dados reais.</p>
+  <div class=3D"tags r" style=3D"--i:4;justify-content:center"><span class=
+=3D"tag">Obrigado!</span><span class=3D"tag">Perguntas?</span></div>
+</section>
+
+</div>
+
+
+
+
+
+</body></html>
+
+------MultipartBoundary--CoffeeHealth2026------
