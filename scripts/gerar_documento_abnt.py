@@ -23,7 +23,8 @@ from abnt import RAIZ, TAMANHO_TABELA_LARGA, TAMANHO_TABELA_MEDIA, DocumentoABNT
 
 # Identificação do trabalho (pode ser redefinida no .env)
 INSTITUICAO = os.getenv("DOC_INSTITUICAO", "Centro Universitário Curitiba - UniCuritiba")
-CURSO = os.getenv("DOC_CURSO", "Análise de Dados e Big Data")
+CURSO = os.getenv("DOC_CURSO", "Engenharia de Software")
+UNIDADE_CURRICULAR = os.getenv("DOC_UNIDADE_CURRICULAR", "Análise de Dados e Big Data")
 PROFESSOR = os.getenv("DOC_PROFESSOR", "Flavio Henrique da Silva")
 CIDADE = os.getenv("DOC_CIDADE", "Curitiba/PR")
 ANO = os.getenv("DOC_ANO", "2026")
@@ -124,8 +125,9 @@ def elementos_pre_textuais(d):
     d.linha(f"{TITULO}:", negrito=True, antes_pt=ROSTO_ANTES_TITULO_PT)
     d.linha(SUBTITULO)
     d.natureza(
-        f"Documento de análise do conjunto de dados apresentado à Unidade Curricular {CURSO}, do "
-        f"{INSTITUICAO}, como requisito parcial da Avaliação A3 do 2º semestre de {ANO}.",
+        f"Documento de análise do conjunto de dados apresentado à Unidade Curricular {UNIDADE_CURRICULAR}, "
+        f"do curso de {CURSO} do {INSTITUICAO}, como requisito parcial da Avaliação A3 do 2º semestre "
+        f"de {ANO}.",
         antes_pt=ROSTO_ANTES_NATUREZA_PT,
     )
     d.natureza(f"Professor: {PROFESSOR}.", antes_pt=ROSTO_ANTES_PROFESSOR_PT)
