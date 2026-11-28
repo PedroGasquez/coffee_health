@@ -382,6 +382,24 @@ def procedimentos(d):
         "extraídas todas as tabelas e figuras deste documento."
     )
 
+    d.titulo("3.4 USO DE INTELIGÊNCIA ARTIFICIAL GENERATIVA", 2)
+    d.paragrafo(
+        "Em atenção à transparência acadêmica, registra-se que ferramentas de inteligência artificial "
+        "generativa, entre elas o assistente Claude (Anthropic, 2026), foram utilizadas como apoio em três "
+        "atividades do projeto:"
+    )
+    d.alineas([
+        "modelagem da apresentação em formato HTML, a partir das informações e dos achados elaborados pela equipe no *notebook*;",
+        "busca de fontes bibliográficas para fundamentar as análises;",
+        "apoio à redação e à formatação deste documento segundo as normas da ABNT, a partir dos resultados registrados no *notebook*.",
+    ])
+    d.paragrafo(
+        "As análises, os achados e as hipóteses apresentados resultam do trabalho da equipe, desenvolvido no "
+        "arquivo analise_coffee_health_v1.ipynb. Todo o conteúdo produzido com o apoio dessas ferramentas foi "
+        "revisado pelos integrantes, que conferiram os números com as saídas do *notebook* e respondem "
+        "integralmente pelo texto e pelas conclusões deste documento."
+    )
+
 
 def questoes(d):
     d.titulo("4 RESOLUÇÃO DAS QUESTÕES")
@@ -1119,6 +1137,8 @@ def conclusao(d):
 def referencias(d):
     d.titulo_centralizado("REFERÊNCIAS", no_sumario=True)
     for texto in [
+        "ANTHROPIC. **Claude**. [*S. l.*]: Anthropic, 2026. Assistente de inteligência artificial generativa. "
+        f"Disponível em: https://claude.ai. Acesso em: {DATA_ACESSO}.",
         "BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). "
         "Brasília, DF: Presidência da República, 2018. Disponível em: "
         f"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: {DATA_ACESSO}.",
