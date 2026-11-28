@@ -18,6 +18,7 @@ Os resultados indicam associações nos dados sintéticos, não relações de ca
 data/        dataset original (não deve ser alterado)
 docs/        enunciado e dicionário de dados (Read_Dataset_Coffee_Health.md) e trilha do projeto (trilha_projeto.csv)
 notebooks/   notebook com a análise
+scripts/     gerador do documento impresso no padrão ABNT
 ```
 
 ## Requisitos
@@ -40,6 +41,19 @@ notebooks/   notebook com a análise
 3. Abra `notebooks/analise_coffee_health.ipynb` e execute **Restart & Run All**.
 
 No Google Colab, envie o CSV para a sessão e ajuste `DATA_PATH` na célula de configuração.
+
+## Documento impresso (ABNT)
+
+O documento de análise fica em `docs/documento/` (`.docx` editável e `.pdf` para impressão) e segue a NBR 14724: capa, folha de rosto, resumo, *abstract*, listas, sumário, texto e referências. O conteúdo vem do notebook `analise_coffee_health_v1.ipynb`, e as figuras de `docs/documento/figuras/` são as saídas dele.
+
+1. Preencha no `.env` a instituição, o curso, o professor e a cidade (`DOC_INSTITUICAO`, `DOC_CURSO`, `DOC_PROFESSOR`, `DOC_CIDADE`). Sem isso, a capa sai com os campos entre colchetes.
+2. Gere o documento:
+
+   ```
+   python scripts/gerar_documento_abnt.py --pdf
+   ```
+
+A opção `--pdf` abre o arquivo no Word para atualizar o sumário, as listas e a numeração e exportar o PDF; exige Windows com Microsoft Word. Sem ela, só o `.docx` é gerado, e o sumário é atualizado ao abrir o arquivo no Word (F9).
 
 ## Entregas
 
