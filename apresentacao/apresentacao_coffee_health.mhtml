@@ -393,10 +393,10 @@ s, constru=C3=ADdos sobre o matplotlib.</p></div>
     <div class=3D"card lib r" style=3D"--i:6"><div class=3D"ico">sk</div><h=
 3>scikit-learn</h3><p>=C3=81rvore de Decis=C3=A3o da Q8 (prever <code>Sleep=
 _Quality</code>) e regress=C3=A3o linear nas hip=C3=B3teses.</p></div>
-    <div class=3D"card lib r" style=3D"--i:7"><div class=3D"ico">.env</div>=
-<h3>python-dotenv =C2=B7 os =C2=B7 pathlib</h3><p>Valores fixos (caminho do=
- CSV, semente, limites das faixas) ficam no <code>.env</code>, fora do c=C3=
-=B3digo.</p></div>
+    <div class=3D"card lib r" style=3D"--i:7"><div class=3D"ico">cfg</div><=
+h3>pathlib =C2=B7 c=C3=A9lula de configura=C3=A7=C3=A3o</h3><p>Valores fixo=
+s (caminho do CSV, semente, limites das faixas) ficam reunidos em uma c=C3=
+=A9lula no in=C3=ADcio do notebook.</p></div>
     <div class=3D"card lib r" style=3D"--i:8"><div class=3D"ico">sp</div><h=
 3>scipy</h3><p>Testes estat=C3=ADsticos das hip=C3=B3teses com <code>scipy.=
 stats</code>: Pearson, Spearman, ANOVA, teste t e qui-quadrado.</p></div>
@@ -1014,76 +1014,81 @@ l">31,98</td><td>72,9</td><td>24%</td><td>5,41</td></tr>
  =E2=86=92 an=C3=A1lise em Python =E2=86=92 resultado =E2=86=92 conclus=C3=
 =A3o.</p>
   <div class=3D"grid hyp">
-    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H3</span><s=
-pan class=3D"badge warn">Confirmada com ressalva</span></div><h3>Mais caf=
-=C3=A9 est=C3=A1 associado a mais estresse</h3><p>O consumo sobe a cada n=
-=C3=ADvel de estresse =E2=80=94 mas estresse e sono s=C3=A3o a mesma inform=
-a=C3=A7=C3=A3o.</p></div>
-    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H5</span><s=
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H1</span><s=
+pan class=3D"badge ok">Confirmada</span></div><h3>Mais caf=C3=A9 reduz a du=
+ra=C3=A7=C3=A3o do sono</h3><p>Cada unidade a mais acompanha cerca de 10 mi=
+nutos a menos de sono =E2=80=94 associa=C3=A7=C3=A3o consistente, mas peque=
+na.</p></div>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H2</span><s=
 pan class=3D"badge warn">Parcialmente confirmada</span></div><h3>Ultrapassa=
 r 400 mg de cafe=C3=ADna por dia marca uma piora clara</h3><p>Quem passa de=
  400 mg est=C3=A1 pior, mas a piora =C3=A9 gradual, sem degrau.</p></div>
-    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H7</span><s=
-pan class=3D"badge ok">Confirmada</span></div><h3>Ap=C3=B3s os 50 anos, o r=
-isco de problemas de sa=C3=BAde dispara</h3><p>De ~35% para 100% a partir d=
-os 51 anos: um limiar r=C3=ADgido.</p></div>
-    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H10</span><=
-span class=3D"badge no">Rejeitada</span></div><h3>O perfil demogr=C3=A1fico=
- explica as diferen=C3=A7as de consumo de caf=C3=A9</h3><p>Pa=C3=ADs, g=C3=
-=AAnero e ocupa=C3=A7=C3=A3o n=C3=A3o mudam o consumo de forma relevante.</=
-p></div>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H3</span><s=
+pan class=3D"badge ok">Confirmada</span></div><h3>O caf=C3=A9 afeta a sa=C3=
+=BAde apenas indiretamente, via sono</h3><p>Entre pessoas com a mesma quali=
+dade de sono, a diferen=C3=A7a por consumo de caf=C3=A9 desaparece.</p></di=
+v>
+    <div class=3D"card r"><div class=3D"top"><span class=3D"id">H4</span><s=
+pan class=3D"badge no">Rejeitada</span></div><h3>Tabagismo, =C3=A1lcool e a=
+tividade f=C3=ADsica influenciam a sa=C3=BAde</h3><p>Nenhuma diferen=C3=A7a=
+ significativa: o gerador sint=C3=A9tico n=C3=A3o modelou esses efeitos.</p=
+></div>
   </div>
   <p class=3D"muted r" style=3D"margin-top:16px;font-size:14px">Numera=C3=
-=A7=C3=A3o do notebook (se=C3=A7=C3=A3o 8, H1 a H10). Testes com <code>scip=
-y.stats</code>: ANOVA, teste t e qui-quadrado.</p>
+=A7=C3=A3o do notebook (se=C3=A7=C3=A3o 8, H1 a H4). Testes com <code>scipy=
+.stats</code>: Pearson, Spearman, teste t, qui-quadrado e ANOVA; regress=C3=
+=A3o linear com <code>scikit-learn</code>.</p>
 </section>
 
-<!-- H3 -->
+<!-- H1 -->
 <section class=3D"slide">
-  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H3 <span class=3D=
-"badge warn" style=3D"margin-left:10px">Confirmada com ressalva</span></div>
-  <h2 class=3D"r">Mais caf=C3=A9 est=C3=A1 associado a <em>mais estresse</e=
-m></h2>
-  <p class=3D"lead r">M=C3=A9dia de <code>Coffee_Intake</code> por <code>St=
-ress_Level</code>, comparada com ANOVA <i>one-way</i>.</p>
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H1 <span class=3D=
+"badge ok" style=3D"margin-left:10px">Confirmada</span></div>
+  <h2 class=3D"r">Mais caf=C3=A9, <em>menos horas</em> de sono</h2>
+  <p class=3D"lead r">M=C3=A9dia de <code>Sleep_Hours</code> por faixa de <=
+code>Coffee_Intake</code>, com correla=C3=A7=C3=A3o e regress=C3=A3o linear=
+ m=C3=BAltipla.</p>
   <div class=3D"two">
     <div>
       <div class=3D"bars r">
-        <div class=3D"row"><span>Low</span><div class=3D"track"><div class=
-=3D"bar green" style=3D"--w:79.5%"></div></div><span class=3D"v">2,37</span=
-></div>
-        <div class=3D"row"><span>Medium</span><div class=3D"track"><div cla=
-ss=3D"bar" style=3D"--w:92.6%"></div></div><span class=3D"v">2,76</span></d=
-iv>
-        <div class=3D"row"><span>High</span><div class=3D"track"><div class=
-=3D"bar red" style=3D"--w:100%"></div></div><span class=3D"v">2,98</span></=
-div>
+        <div class=3D"row"><span>0=E2=80=931</span><div class=3D"track"><di=
+v class=3D"bar green" style=3D"--w:87%"></div></div><span class=3D"v">6,96 =
+h</span></div>
+        <div class=3D"row"><span>&gt; 1=E2=80=933</span><div class=3D"track=
+"><div class=3D"bar green" style=3D"--w:83.9%"></div></div><span class=3D"v=
+">6,71 h</span></div>
+        <div class=3D"row"><span>&gt; 3=E2=80=935</span><div class=3D"track=
+"><div class=3D"bar" style=3D"--w:80.1%"></div></div><span class=3D"v">6,41=
+ h</span></div>
+        <div class=3D"row"><span>&gt; 5</span><div class=3D"track"><div cla=
+ss=3D"bar red" style=3D"--w:76.5%"></div></div><span class=3D"v">6,12 h</sp=
+an></div>
       </div>
       <div class=3D"grid r" style=3D"grid-template-columns:1fr 1fr;margin-t=
 op:18px">
-        <div class=3D"card stat"><b style=3D"font-size:44px">117,09</b><spa=
-n>estat=C3=ADstica F (ANOVA)</span></div>
-        <div class=3D"card stat"><b style=3D"font-size:44px">&lt; 0,001</b>=
-<span>p-valor</span></div>
+        <div class=3D"card stat"><b style=3D"font-size:44px">=E2=88=920,19<=
+/b><span>correla=C3=A7=C3=A3o de Pearson (p &lt; 0,001)</span></div>
+        <div class=3D"card stat"><b style=3D"font-size:44px">=E2=89=88 10 m=
+in</b><span>a menos de sono por unidade de caf=C3=A9</span></div>
       </div>
     </div>
     <div>
       <div class=3D"card r" style=3D"margin-bottom:14px"><h3>O que o teste =
-diz</h3><p>A diferen=C3=A7a entre os tr=C3=AAs n=C3=ADveis =C3=A9 estatisti=
-camente significativa: quem tem estresse alto consome ~26% mais caf=C3=A9 q=
-ue quem tem estresse baixo.</p></div>
-      <div class=3D"callout r" style=3D"margin-top:0"><b>Ressalva cr=C3=ADt=
-ica:</b> <code>Stress_Level</code> =C3=A9 uma recodifica=C3=A7=C3=A3o exata=
- de <code>Sleep_Quality</code> (High =3D Poor, Medium =3D Fair, Low =3D Goo=
-d/Excellent). N=C3=A3o d=C3=A1 para separar =E2=80=9Cestresse=E2=80=9D de =
-=E2=80=9Csono ruim=E2=80=9D neste dataset.</div>
+diz</h3><p>Pearson (=E2=88=920,1903) e Spearman (=E2=88=920,1901) coincidem=
+. Na regress=C3=A3o, controlando idade, IMC, atividade f=C3=ADsica, fumo e =
+=C3=A1lcool, o coeficiente do caf=C3=A9 =C3=A9 de =E2=88=920,16 h por unida=
+de.</p></div>
+      <div class=3D"callout r" style=3D"margin-top:0"><b>Consistente, mas p=
+equena:</b> a associa=C3=A7=C3=A3o aparece em todas as faixas et=C3=A1rias =
+(r de =E2=88=920,18 a =E2=88=920,20), por=C3=A9m o caf=C3=A9 explica s=C3=
+=B3 <b>3,62%</b> da varia=C3=A7=C3=A3o das horas de sono (R=C2=B2).</div>
     </div>
   </div>
 </section>
 
-<!-- H5 -->
+<!-- H2 -->
 <section class=3D"slide">
-  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H5 <span class=3D=
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H2 <span class=3D=
 "badge warn" style=3D"margin-left:10px">Parcialmente confirmada</span></div>
   <h2 class=3D"r">400 mg de cafe=C3=ADna: <em>degrau ou rampa?</em></h2>
   <p class=3D"lead r" style=3D"margin-bottom:16px">12,46% das pessoas passa=
@@ -1142,147 +1147,63 @@ contra 39,30% (p &lt; 0,001). S=C3=B3 que cada faixa piora um pouco em rela=
 um limiar</b>.</div>
 </section>
 
-<!-- H7 -->
+<!-- H3 -->
 <section class=3D"slide">
-  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H7 <span class=3D=
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H3 <span class=3D=
 "badge ok" style=3D"margin-left:10px">Confirmada</span></div>
-  <div class=3D"two" style=3D"grid-template-columns:1.3fr 1fr">
-    <div class=3D"r"><svg id=3D"idade" viewBox=3D"0 0 660 400" style=3D"wid=
-th:100%;background:#0f0b08;border:1px solid var(--line);border-radius:16px"=
-><line x1=3D"54" x2=3D"640" y1=3D"354" y2=3D"354" stroke=3D"#3a2e24"></line=
-><text x=3D"46" y=3D"358" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"=
-end">0%</text><line x1=3D"54" x2=3D"640" y1=3D"271.5" y2=3D"271.5" stroke=
-=3D"#3a2e24"></line><text x=3D"46" y=3D"275.5" fill=3D"#a89a8a" font-size=
-=3D"12" text-anchor=3D"end">25%</text><line x1=3D"54" x2=3D"640" y1=3D"189"=
- y2=3D"189" stroke=3D"#3a2e24"></line><text x=3D"46" y=3D"193" fill=3D"#a89=
-a8a" font-size=3D"12" text-anchor=3D"end">50%</text><line x1=3D"54" x2=3D"6=
-40" y1=3D"106.5" y2=3D"106.5" stroke=3D"#3a2e24"></line><text x=3D"46" y=3D=
-"110.5" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">75%</text><li=
-ne x1=3D"54" x2=3D"640" y1=3D"24" y2=3D"24" stroke=3D"#3a2e24"></line><text=
- x=3D"46" y=3D"28" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"end">10=
-0%</text><text x=3D"72.90322580645162" y=3D"374" fill=3D"#a89a8a" font-size=
-=3D"12" text-anchor=3D"middle">20</text><text x=3D"167.4193548387097" y=3D"=
-374" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">30</text><tex=
-t x=3D"261.93548387096774" y=3D"374" fill=3D"#a89a8a" font-size=3D"12" text=
--anchor=3D"middle">40</text><text x=3D"356.4516129032258" y=3D"374" fill=3D=
-"#a89a8a" font-size=3D"12" text-anchor=3D"middle">50</text><text x=3D"450.9=
-6774193548384" y=3D"374" fill=3D"#a89a8a" font-size=3D"12" text-anchor=3D"m=
-iddle">60</text><text x=3D"545.483870967742" y=3D"374" fill=3D"#a89a8a" fon=
-t-size=3D"12" text-anchor=3D"middle">70</text><text x=3D"640" y=3D"374" fil=
-l=3D"#a89a8a" font-size=3D"12" text-anchor=3D"middle">80</text><text x=3D"3=
-30" y=3D"392" fill=3D"#a89a8a" font-size=3D"13" text-anchor=3D"middle">Idad=
-e (anos)</text><line x1=3D"361.1774193548387" x2=3D"361.1774193548387" y1=
-=3D"24" y2=3D"354" stroke=3D"#e2644f" stroke-dasharray=3D"6 5" stroke-width=
-=3D"2"></line><text x=3D"353.1774193548387" y=3D"38" fill=3D"#e2644f" font-=
-size=3D"13" text-anchor=3D"end">corte em 50 anos</text><polyline fill=3D"no=
-ne" stroke=3D"#e0a458" stroke-width=3D"2.5" points=3D"54.0,235.9 63.5,244.8=
- 72.9,233.9 82.4,249.7 91.8,260.3 101.3,242.1 110.7,238.8 120.2,220.0 129.6=
-,242.5 139.1,246.4 148.5,234.9 158.0,242.8 167.4,245.4 176.9,221.0 186.3,23=
-5.9 195.8,248.4 205.2,235.5 214.7,234.9 224.1,237.2 233.6,242.5 243.0,234.2=
- 252.5,252.0 261.9,240.5 271.4,241.5 280.8,248.1 290.3,240.5 299.7,253.4 30=
-9.2,228.6 318.6,252.4 328.1,233.2 337.5,248.7 347.0,231.9 356.5,252.7 365.9=
-,24.0 375.4,24.0 384.8,24.0 394.3,24.0 403.7,24.0 413.2,24.0 422.6,24.0 432=
-.1,24.0 441.5,24.0 451.0,24.0 460.4,24.0 469.9,24.0 479.3,24.0 488.8,24.0 4=
-98.2,24.0 507.7,24.0 517.1,24.0 526.6,24.0 536.0,24.0 545.5,24.0 554.9,24.0=
- 564.4,24.0 573.8,24.0 592.7,24.0 611.6,24.0 640.0,24.0"></polyline><circle=
- cx=3D"54.0" cy=3D"235.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"6=
-3.5" cy=3D"244.8" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"72.9" cy=
-=3D"233.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"82.4" cy=3D"249.=
-7" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"91.8" cy=3D"260.3" r=3D"=
-3" fill=3D"#f4c97a"></circle><circle cx=3D"101.3" cy=3D"242.1" r=3D"3" fill=
-=3D"#f4c97a"></circle><circle cx=3D"110.7" cy=3D"238.8" r=3D"3" fill=3D"#f4=
-c97a"></circle><circle cx=3D"120.2" cy=3D"220.0" r=3D"3" fill=3D"#f4c97a"><=
-/circle><circle cx=3D"129.6" cy=3D"242.5" r=3D"3" fill=3D"#f4c97a"></circle=
-><circle cx=3D"139.1" cy=3D"246.4" r=3D"3" fill=3D"#f4c97a"></circle><circl=
-e cx=3D"148.5" cy=3D"234.9" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
-"158.0" cy=3D"242.8" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"167.4"=
- cy=3D"245.4" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"176.9" cy=3D"=
-221.0" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"186.3" cy=3D"235.9" =
-r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"195.8" cy=3D"248.4" r=3D"3"=
- fill=3D"#f4c97a"></circle><circle cx=3D"205.2" cy=3D"235.5" r=3D"3" fill=
-=3D"#f4c97a"></circle><circle cx=3D"214.7" cy=3D"234.9" r=3D"3" fill=3D"#f4=
-c97a"></circle><circle cx=3D"224.1" cy=3D"237.2" r=3D"3" fill=3D"#f4c97a"><=
-/circle><circle cx=3D"233.6" cy=3D"242.5" r=3D"3" fill=3D"#f4c97a"></circle=
-><circle cx=3D"243.0" cy=3D"234.2" r=3D"3" fill=3D"#f4c97a"></circle><circl=
-e cx=3D"252.5" cy=3D"252.0" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
-"261.9" cy=3D"240.5" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"271.4"=
- cy=3D"241.5" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"280.8" cy=3D"=
-248.1" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"290.3" cy=3D"240.5" =
-r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D"299.7" cy=3D"253.4" r=3D"3"=
- fill=3D"#f4c97a"></circle><circle cx=3D"309.2" cy=3D"228.6" r=3D"3" fill=
-=3D"#f4c97a"></circle><circle cx=3D"318.6" cy=3D"252.4" r=3D"3" fill=3D"#f4=
-c97a"></circle><circle cx=3D"328.1" cy=3D"233.2" r=3D"3" fill=3D"#f4c97a"><=
-/circle><circle cx=3D"337.5" cy=3D"248.7" r=3D"3" fill=3D"#f4c97a"></circle=
-><circle cx=3D"347.0" cy=3D"231.9" r=3D"3" fill=3D"#f4c97a"></circle><circl=
-e cx=3D"356.5" cy=3D"252.7" r=3D"3" fill=3D"#f4c97a"></circle><circle cx=3D=
-"365.9" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"375.4" =
-cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"384.8" cy=3D"24=
-.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"394.3" cy=3D"24.0" r=3D=
-"3" fill=3D"#e2644f"></circle><circle cx=3D"403.7" cy=3D"24.0" r=3D"3" fill=
-=3D"#e2644f"></circle><circle cx=3D"413.2" cy=3D"24.0" r=3D"3" fill=3D"#e26=
-44f"></circle><circle cx=3D"422.6" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></c=
-ircle><circle cx=3D"432.1" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><c=
-ircle cx=3D"441.5" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=
-=3D"451.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"460.=
-4" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"469.9" cy=3D=
-"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"479.3" cy=3D"24.0" r=
-=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"488.8" cy=3D"24.0" r=3D"3" f=
-ill=3D"#e2644f"></circle><circle cx=3D"498.2" cy=3D"24.0" r=3D"3" fill=3D"#=
-e2644f"></circle><circle cx=3D"507.7" cy=3D"24.0" r=3D"3" fill=3D"#e2644f">=
-</circle><circle cx=3D"517.1" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle=
-><circle cx=3D"526.6" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle=
- cx=3D"536.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"5=
-45.5" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"554.9" cy=
-=3D"24.0" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"564.4" cy=3D"24.0=
-" r=3D"3" fill=3D"#e2644f"></circle><circle cx=3D"573.8" cy=3D"24.0" r=3D"3=
-" fill=3D"#e2644f"></circle><circle cx=3D"592.7" cy=3D"24.0" r=3D"3" fill=
-=3D"#e2644f"></circle><circle cx=3D"611.6" cy=3D"24.0" r=3D"3" fill=3D"#e26=
-44f"></circle><circle cx=3D"640.0" cy=3D"24.0" r=3D"3" fill=3D"#e2644f"></c=
-ircle></svg></div>
-    <div>
-      <h2 class=3D"r">Aos 51 anos, um <em>pared=C3=A3o</em></h2>
-      <p class=3D"lead r" style=3D"font-size:18px;margin-bottom:16px">Taxa =
-de problemas de sa=C3=BAde registrados em cada idade.</p>
-      <div class=3D"grid r" style=3D"grid-template-columns:1fr 1fr;margin-b=
-ottom:14px">
-        <div class=3D"card stat"><b style=3D"font-size:40px">34,55%</b><spa=
-n>at=C3=A9 50 anos</span></div>
-        <div class=3D"card stat"><b style=3D"font-size:40px;color:var(--red=
-)">100%</b><span>acima de 50 (923 pessoas)</span></div>
-      </div>
-      <div class=3D"callout r" style=3D"margin-top:0;font-size:16px">A grav=
-idade acompanha a idade m=C3=A9dia: Mild <b>36,6</b> =C2=B7 Moderate <b>48,=
-1</b> =C2=B7 Severe <b>56,6</b> anos. E a idade n=C3=A3o se relaciona com c=
-af=C3=A9 (r =3D =E2=88=920,01) nem com sono: =C3=A9 uma <b>regra do gerador=
- sint=C3=A9tico</b>, n=C3=A3o uma progress=C3=A3o suave.</div>
-    </div>
-  </div>
-</section>
-
-<!-- H10 -->
-<section class=3D"slide">
-  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H10 <span class=
-=3D"badge no" style=3D"margin-left:10px">Rejeitada</span></div>
-  <h2 class=3D"r">O perfil demogr=C3=A1fico <em>n=C3=A3o explica</em> o con=
-sumo</h2>
-  <p class=3D"lead r">ANOVA de <code>Coffee_Intake</code> para pa=C3=ADs, g=
-=C3=AAnero e ocupa=C3=A7=C3=A3o: nenhuma diferen=C3=A7a significativa.</p>
+  <h2 class=3D"r">Com o mesmo sono, a diferen=C3=A7a <em>desaparece</em></h=
+2>
+  <p class=3D"lead r">% com problema de sa=C3=BAde registrado, por consumo =
+de caf=C3=A9 (corte em 3 unidades): no geral e dentro de cada <code>Sleep_Q=
+uality</code>.</p>
   <div class=3D"r">
   <table>
-    <tbody><tr><th>Dimens=C3=A3o</th><th>Menor m=C3=A9dia</th><th>Maior m=
-=C3=A9dia</th><th>F (ANOVA)</th><th>p-valor</th></tr>
-    <tr><td>Pa=C3=ADs (20)</td><td>2,41 =C2=B7 Belgium</td><td>2,60 =C2=B7 =
-Spain</td><td>0,82</td><td class=3D"hl">0,6894</td></tr>
-    <tr><td>G=C3=AAnero (3)</td><td>2,49 =C2=B7 Other</td><td>2,52 =C2=B7 M=
-ale</td><td>0,37</td><td class=3D"hl">0,6916</td></tr>
-    <tr><td>Ocupa=C3=A7=C3=A3o (5)</td><td>2,48 =C2=B7 Office</td><td>2,54 =
-=C2=B7 Healthcare</td><td>0,41</td><td class=3D"hl">0,8016</td></tr>
-  </tbody></table></div>
-  <div class=3D"callout r">Com p-valores t=C3=A3o altos, as pequenas varia=
-=C3=A7=C3=B5es s=C3=A3o compat=C3=ADveis com <b>flutua=C3=A7=C3=A3o aleat=
-=C3=B3ria</b>. =C3=9Anico sinal: a taxa de problemas de sa=C3=BAde por pa=
-=C3=ADs (35,87% na Fran=C3=A7a a 46,91% na Espanha, p =3D 0,0074) =E2=80=94=
- fraco e isolado entre v=C3=A1rios testes, a ser lido com cautela.</div>
+    <tr><th>Grupo</th><th>Registros</th><th>Menos de 3 unidades</th><th>3 u=
+nidades ou mais</th><th>Diferen=C3=A7a</th></tr>
+    <tr><td>Todos, sem controle</td><td>10.000</td><td>37,11%</td><td class=
+=3D"hl">46,44%</td><td class=3D"hl">+9,33 p.p.</td></tr>
+    <tr><td>Sono Poor</td><td>961</td><td>100,00%</td><td>100,00%</td><td>0=
+</td></tr>
+    <tr><td>Sono Fair</td><td>2.050</td><td>100,00%</td><td>100,00%</td><td=
+>0</td></tr>
+    <tr><td>Sono Good</td><td>5.637</td><td>14,92%</td><td>14,17%</td><td>=
+=E2=88=920,75 p.p.</td></tr>
+    <tr><td>Sono Excellent</td><td>1.352</td><td>16,67%</td><td>15,68%</td>=
+<td>=E2=88=920,99 p.p.</td></tr>
+  </table></div>
+  <div class=3D"callout r">Sem controle, mais caf=C3=A9 parece trazer mais =
+problemas (de <b>33,20%</b> em 0=E2=80=931 unidade a <b>55,39%</b> acima de=
+ 5). Dentro de cada categoria de sono, a diferen=C3=A7a some: a associa=C3=
+=A7=C3=A3o <b>passa pelo sono</b>. Os 100% em Poor e Fair s=C3=A3o uma regr=
+a do gerador sint=C3=A9tico.</div>
+</section>
+
+<!-- H4 -->
+<section class=3D"slide">
+  <div class=3D"kicker r">05 =C2=B7 Hip=C3=B3teses =C2=B7 H4 <span class=3D=
+"badge no" style=3D"margin-left:10px">Rejeitada</span></div>
+  <h2 class=3D"r">Fumo, =C3=A1lcool e exerc=C3=ADcio <em>n=C3=A3o aparecem<=
+/em> nos dados</h2>
+  <p class=3D"lead r">Qui-quadrado para tabagismo e =C3=A1lcool, ANOVA para=
+ atividade f=C3=ADsica: nenhuma diferen=C3=A7a significativa.</p>
+  <div class=3D"r">
+  <table>
+    <tr><th>H=C3=A1bito</th><th>O que foi comparado</th><th>Resultado</th><=
+th>p-valor</th></tr>
+    <tr><td>Tabagismo</td><td>Problemas de sa=C3=BAde: fumantes =C3=97 n=C3=
+=A3o fumantes</td><td>39,82% =C3=97 40,78%</td><td class=3D"hl">0,4477</td>=
+</tr>
+    <tr><td>=C3=81lcool</td><td>Problemas de sa=C3=BAde: consome =C3=97 n=
+=C3=A3o consome</td><td>39,81% =C3=97 40,93%</td><td class=3D"hl">0,3062</t=
+d></tr>
+    <tr><td>Atividade f=C3=ADsica</td><td>Horas entre os graus de <code>Hea=
+lth_Issues</code></td><td>F =3D 0,89</td><td class=3D"hl">0,4451</td></tr>
+  </table></div>
+  <div class=3D"callout r">A atividade f=C3=ADsica tamb=C3=A9m tem correla=
+=C3=A7=C3=A3o pr=C3=B3xima de zero com IMC (0,002), frequ=C3=AAncia card=C3=
+=ADaca (=E2=88=920,003) e sono (=E2=88=920,011). Isso <b>contraria o conhec=
+imento cl=C3=ADnico</b>: o gerador sint=C3=A9tico n=C3=A3o modelou esses ef=
+eitos, e o dataset n=C3=A3o serve para estudar esses h=C3=A1bitos.</div>
 </section>
 
 <!-- 16 CUIDADOS -->
@@ -1325,8 +1246,9 @@ temos.</p></div>
 em> e mais estresse. Mas o caf=C3=A9, sozinho, <em>n=C3=A3o explica</em> a =
 sa=C3=BAde.</h1>
   <p class=3D"big r" style=3D"--i:3;color:var(--muted);font-size:20px;margi=
-n-top:28px">Idade, IMC e sono explicam os problemas de sa=C3=BAde neste dat=
-aset. Pr=C3=B3ximo passo: validar esses padr=C3=B5es em dados reais.</p>
+n-top:28px">Neste dataset, os problemas de sa=C3=BAde acompanham o sono e o=
+ IMC, n=C3=A3o o caf=C3=A9 por si s=C3=B3. Pr=C3=B3ximo passo: validar esse=
+s padr=C3=B5es em dados reais.</p>
   <div class=3D"tags r" style=3D"--i:4;justify-content:center"><span class=
 =3D"tag">Obrigado!</span><span class=3D"tag">Perguntas?</span></div>
 </section>

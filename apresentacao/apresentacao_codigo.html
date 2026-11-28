@@ -215,23 +215,23 @@ kbd { font-size: .78rem; padding: 2px 7px; border: 1px solid var(--linha); borde
       <h2>Bibliotecas e configuração</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 2 · Configuração</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 2 · Configuração</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">RAIZ = Path.cwd().parent if Path.cwd().name == &quot;notebooks&quot; else Path.cwd()
-load_dotenv(RAIZ / &quot;.env&quot;)
 
-DATA_PATH = RAIZ / os.getenv(
-    &quot;DATA_PATH&quot;, &quot;data/synthetic_coffee_health_10000.csv&quot;
-)
-RANDOM_STATE = int(os.getenv(&quot;RANDOM_STATE&quot;, &quot;42&quot;))
-TEST_SIZE = float(os.getenv(&quot;TEST_SIZE&quot;, &quot;0.2&quot;))
-TOP_N_PAISES = int(os.getenv(&quot;TOP_N_PAISES&quot;, &quot;5&quot;))
-MAX_PROFUNDIDADE_ARVORE = int(os.getenv(&quot;MAX_PROFUNDIDADE_ARVORE&quot;, &quot;3&quot;))
-K_ANONIMATO = int(os.getenv(&quot;K_ANONIMATO&quot;, &quot;5&quot;))</code></pre>
+# Caminho do CSV, relativo à raiz do repositório
+DATA_PATH = RAIZ / &quot;data&quot; / &quot;synthetic_coffee_health_10000.csv&quot;
+
+RANDOM_STATE = 42            # semente: resultados reproduzíveis
+TEST_SIZE = 0.2              # proporção de teste (Q8)
+TOP_N_PAISES = 5             # países no ranking (Q4)
+MAX_PROFUNDIDADE_ARVORE = 3  # poda da árvore (Q8)
+FAIXAS_ETARIAS = [18, 30, 45, 81]
+K_ANONIMATO = 5              # tamanho mínimo dos grupos (LGPD)</code></pre>
         </figure>
         <div class="explica">
           <h3>O que o código faz</h3>
-          <ol><li><span><code>RAIZ</code> encontra a pasta do repositório, seja o notebook aberto em <code>notebooks/</code> ou na raiz.</span></li><li><span><code>load_dotenv</code> lê o arquivo <code>.env</code>, onde ficam os valores fixos do projeto (regra do CLAUDE.md: nada de números mágicos no código).</span></li><li><span><code>os.getenv(nome, padrão)</code> busca cada valor; o segundo argumento só é usado se o <code>.env</code> não existir.</span></li><li><span><code>int()</code> e <code>float()</code> convertem o texto lido para número.</span></li></ol>
-          <div class="resultado"><span class="rotulo-resultado">Resultado</span><strong>18</strong><span>valores configuráveis no .env, de semente aleatória a faixas etárias</span></div>
+          <ol><li><span><code>RAIZ</code> encontra a pasta do repositório, seja o notebook aberto em <code>notebooks/</code> ou na raiz.</span></li><li><span>Os valores fixos do projeto ficam reunidos nesta célula, com nome e comentário: nada de números mágicos espalhados pelo código.</span></li><li><span>Não há arquivo externo de configuração: basta abrir o notebook e executar.</span></li><li><span>Para testar outro valor, altera-se a constante aqui e roda-se o notebook de novo.</span></li></ol>
+          <div class="resultado"><span class="rotulo-resultado">Resultado</span><strong>24</strong><span>constantes na célula de configuração, de semente aleatória a faixas etárias</span></div>
         </div>
       </div>
     </section>
@@ -240,11 +240,11 @@ K_ANONIMATO = int(os.getenv(&quot;K_ANONIMATO&quot;, &quot;5&quot;))</code></pre
       <h2>Q1 · Carga e conhecimento do dataset</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seções 3 e 4 · Carga e Q1</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seções 3 e 4 · Carga e Q1</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">if not DATA_PATH.exists():
     raise FileNotFoundError(
         f&quot;CSV não encontrado em {DATA_PATH}. &quot;
-        &quot;Confira DATA_PATH no arquivo .env.&quot;
+        &quot;Confira DATA_PATH na célula de configuração.&quot;
     )
 
 df_original = pd.read_csv(DATA_PATH)
@@ -266,7 +266,7 @@ df.describe()</code></pre>
       <h2>Q2 · Valores ausentes e duplicados</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 5 · Q2</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 5 · Q2</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">ausentes = pd.DataFrame({
     &quot;Valores ausentes&quot;: df_original.isnull().sum(),
     &quot;% do total&quot;: df_original.isnull().mean() * 100,
@@ -288,7 +288,7 @@ ids_repetidos = df_original[&quot;ID&quot;].duplicated().sum()</code></pre>
       <h2>ETL · Transformação dos dados</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 5 · Transformação</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 5 · Transformação</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">ROTULO_NAO_INFORMADO = &quot;Não informado&quot;
 ORDEM_SLEEP_QUALITY = [&quot;Poor&quot;, &quot;Fair&quot;, &quot;Good&quot;, &quot;Excellent&quot;]
 
@@ -312,7 +312,7 @@ df = df.drop(columns=&quot;ID&quot;).reset_index(drop=True)</code></pre>
       <h2>Q3 · Perfil das pessoas</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q3</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q3</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">contagem_genero = df[&quot;Gender&quot;].value_counts()
 percentual_genero = df[&quot;Gender&quot;].value_counts(normalize=True) * 100
 
@@ -334,7 +334,7 @@ idade_por_genero = (
       <h2>Q4 · Consumo de café</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q4</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q4</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">registros_zero = df[&quot;Coffee_Intake&quot;].eq(0).sum()
 
 consumo_por_pais = (
@@ -348,7 +348,7 @@ top_paises = consumo_por_pais.head(TOP_N_PAISES)</code></pre>
         </figure>
         <div class="explica">
           <h3>O que o código faz</h3>
-          <ol><li><span><code>eq(0).sum()</code> conta as pessoas com consumo zero, que puxam a média para baixo.</span></li><li><span>O <code>groupby("Country")</code> calcula o consumo médio de cada um dos 20 países.</span></li><li><span><code>sort_values(..., ascending=False)</code> ordena do maior para o menor, e <code>head(TOP_N_PAISES)</code> pega os 5 primeiros (valor vindo do <code>.env</code>).</span></li></ol>
+          <ol><li><span><code>eq(0).sum()</code> conta as pessoas com consumo zero, que puxam a média para baixo.</span></li><li><span>O <code>groupby("Country")</code> calcula o consumo médio de cada um dos 20 países.</span></li><li><span><code>sort_values(..., ascending=False)</code> ordena do maior para o menor, e <code>head(TOP_N_PAISES)</code> pega os 5 primeiros (constante da célula de configuração).</span></li></ol>
           <div class="resultado"><span class="rotulo-resultado">Resultado</span><strong>2,51</strong><span>consumo médio (de 0 a 8,2); Spain lidera com 2,60</span></div>
         </div>
       </div>
@@ -358,7 +358,7 @@ top_paises = consumo_por_pais.head(TOP_N_PAISES)</code></pre>
       <h2>Q5 · Café e cafeína</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q5</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q5</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">correlacao_cafe_cafeina = df[&quot;Coffee_Intake&quot;].corr(df[&quot;Caffeine_mg&quot;])
 
 consumo_positivo = df[df[&quot;Coffee_Intake&quot;] &gt; 0]
@@ -380,7 +380,7 @@ sns.regplot(data=df, x=&quot;Coffee_Intake&quot;, y=&quot;Caffeine_mg&quot;, ax=
       <h2>Q6 · Consumo de café e sono</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q6</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q6</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">cafe_por_sono = (
     df.groupby(&quot;Sleep_Quality&quot;, observed=True)[&quot;Coffee_Intake&quot;]
     .agg([&quot;count&quot;, &quot;mean&quot;, &quot;median&quot;])
@@ -407,7 +407,7 @@ dif_poor_excellent = (
       <h2>Q7 · Sono e estresse</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q7</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q7</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">sono_por_estresse = (
     df.groupby(&quot;Stress_Level&quot;, observed=True)[&quot;Sleep_Hours&quot;]
     .agg([&quot;count&quot;, &quot;mean&quot;, &quot;median&quot;, &quot;std&quot;, &quot;min&quot;, &quot;max&quot;])
@@ -428,7 +428,7 @@ sns.boxplot(data=df, x=&quot;Stress_Level&quot;, y=&quot;Sleep_Hours&quot;, ax=a
       <h2>Q8 · Árvore de decisão</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q8</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q8</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">X = df[ATRIBUTOS_Q8]
 y = df[ALVO_Q8]  # &quot;Sleep_Quality&quot;
 
@@ -454,7 +454,7 @@ accuracy_score(y_test, modelo_podado.predict(X_test))</code></pre>
       <h2>Q9 · Consumo, sono e estresse juntos</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q9</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q9</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">analise_conjunta = (
     df.groupby([&quot;Stress_Level&quot;, &quot;Sleep_Quality&quot;], observed=True)
     .agg(
@@ -479,7 +479,7 @@ accuracy_score(y_test, modelo_podado.predict(X_test))</code></pre>
       <h2>Q10 · Associações com problemas de saúde</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 6 · Q10</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 6 · Q10</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">df_saude = df[df[&quot;Health_Issues&quot;] != ROTULO_NAO_INFORMADO].copy()
 
 resumo_saude = (
@@ -506,7 +506,7 @@ resumo_saude = (
       <h2>LGPD · Medindo o risco de reidentificação</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 7 · Risco</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 7 · Risco</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">QUASE_IDENTIFICADORES = [&quot;Age&quot;, &quot;Gender&quot;, &quot;Country&quot;, &quot;Occupation&quot;]
 
 def medir_risco(dados, colunas, k=K_ANONIMATO):
@@ -531,7 +531,7 @@ def medir_risco(dados, colunas, k=K_ANONIMATO):
       <h2>LGPD · Generalização e supressão</h2>
       <div class="grade">
         <figure class="codigo">
-          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health.ipynb · Seção 7 · Proteção</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
+          <figcaption><span class="janela" aria-hidden="true"><i></i><i></i><i></i></span><span class="arquivo">analise_coffee_health_v1.ipynb · Seção 7 · Proteção</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></figcaption>
           <pre><code class="language-python">df_generalizado = df.copy()
 df_generalizado[&quot;Faixa_Etaria&quot;] = pd.cut(
     df_generalizado[&quot;Age&quot;], bins=FAIXAS_ETARIAS,
@@ -546,7 +546,7 @@ df_compartilhavel = df_generalizado[tamanho_do_grupo &gt;= K_ANONIMATO]</code></
         </figure>
         <div class="explica">
           <h3>O que o código faz</h3>
-          <ol><li><span><b>Generalização:</b> <code>pd.cut</code> troca a idade exata por faixas (18–29, 30–44 e 45–80), definidas no <code>.env</code>.</span></li><li><span><code>transform("size")</code> escreve em cada linha o tamanho do grupo a que ela pertence.</span></li><li><span><b>Supressão:</b> o filtro descarta quem continua em grupo menor que k.</span></li><li><span>O <code>df</code> original segue intacto para as análises; só <code>df_compartilhavel</code> sairia do ambiente.</span></li></ol>
+          <ol><li><span><b>Generalização:</b> <code>pd.cut</code> troca a idade exata por faixas (18–29, 30–44 e 45–80), definidas na célula de configuração.</span></li><li><span><code>transform("size")</code> escreve em cada linha o tamanho do grupo a que ela pertence.</span></li><li><span><b>Supressão:</b> o filtro descarta quem continua em grupo menor que k.</span></li><li><span>O <code>df</code> original segue intacto para as análises; só <code>df_compartilhavel</code> sairia do ambiente.</span></li></ol>
           <div class="resultado"><span class="rotulo-resultado">Resultado</span><strong>0%</strong><span>em risco depois da proteção, mantendo 97,6% dos registros</span></div>
         </div>
       </div>
@@ -555,7 +555,7 @@ df_compartilhavel = df_generalizado[tamanho_do_grupo &gt;= K_ANONIMATO]</code></
       <p class="eyebrow"><span class="ponto"></span>Encerramento</p>
       <h2>Hipóteses e conclusões</h2>
       <div class="duas">
-        <div class="painel"><h3>Hipóteses do grupo</h3><ul class="hipoteses"><li><span class="cod">H1</span><span>Fumantes têm frequência cardíaca maior?<small>Resultado: em validação no notebook</small></span></li><li><span class="cod">H2</span><span>Quem faz mais atividade física dorme mais?<small>Resultado: em validação no notebook</small></span></li><li><span class="cod">H3</span><span>Alguma ocupação consome mais café?<small>Resultado: em validação no notebook</small></span></li><li><span class="cod">H4</span><span>Quem consome álcool tem pior qualidade de sono?<small>Resultado: em validação no notebook</small></span></li></ul></div>
+        <div class="painel"><h3>Hipóteses do grupo</h3><ul class="hipoteses"><li><span class="cod">H1</span><span>Mais café reduz a duração do sono?<small>Resultado: Confirmada: r = −0,19; cerca de 10 min a menos por unidade</small></span></li><li><span class="cod">H2</span><span>Passar de 400 mg de cafeína marca uma piora clara?<small>Resultado: Parcialmente confirmada: a piora é gradual, sem degrau</small></span></li><li><span class="cod">H3</span><span>O café afeta a saúde só indiretamente, via sono?<small>Resultado: Confirmada: com o mesmo sono, a diferença desaparece</small></span></li><li><span class="cod">H4</span><span>Tabagismo, álcool e atividade física influenciam a saúde?<small>Resultado: Rejeitada: p de 0,31 a 0,45; o gerador não modelou</small></span></li></ul></div>
         <div class="painel"><h3>Conclusões</h3><ul class="conclusoes"><li>Mais café aparece junto de pior sono e mais estresse, sem relação de causa e efeito.</li><li>Várias colunas sintéticas repetem a mesma informação: cafeína acompanha o café, e estresse e qualidade do sono seguem as faixas de horas de sono.</li><li>Os seis preditores da Q8 não separam a qualidade do sono melhor que a baseline.</li><li>Generalização e supressão protegem os titulares e preservam 97,6% dos dados.</li></ul></div>
       </div>
     </section>

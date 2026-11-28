@@ -228,7 +228,7 @@ td.hl{color:var(--crema2);font-weight:700;background:rgba(224,164,88,.08)}
     <div class="card lib r" style="--i:4"><div class="ico">plt</div><h3>matplotlib</h3><p>Base de todos os gráficos: barras, histogramas e dispersão.</p></div>
     <div class="card lib r" style="--i:5"><div class="ico">sns</div><h3>seaborn</h3><p>Gráficos estatísticos mais bonitos e expressivos, construídos sobre o matplotlib.</p></div>
     <div class="card lib r" style="--i:6"><div class="ico">sk</div><h3>scikit-learn</h3><p>Árvore de Decisão da Q8 (prever <code>Sleep_Quality</code>) e regressão linear nas hipóteses.</p></div>
-    <div class="card lib r" style="--i:7"><div class="ico">.env</div><h3>python-dotenv · os · pathlib</h3><p>Valores fixos (caminho do CSV, semente, limites das faixas) ficam no <code>.env</code>, fora do código.</p></div>
+    <div class="card lib r" style="--i:7"><div class="ico">cfg</div><h3>pathlib · célula de configuração</h3><p>Valores fixos (caminho do CSV, semente, limites das faixas) ficam reunidos em uma célula no início do notebook.</p></div>
     <div class="card lib r" style="--i:8"><div class="ico">sp</div><h3>scipy</h3><p>Testes estatísticos das hipóteses com <code>scipy.stats</code>: Pearson, Spearman, ANOVA, teste t e qui-quadrado.</p></div>
   </div>
 </section>
@@ -402,41 +402,42 @@ td.hl{color:var(--crema2);font-weight:700;background:rgba(224,164,88,.08)}
   <h2 class="r">Quatro hipóteses <em>postas à prova</em></h2>
   <p class="lead r">Cada uma segue o mesmo caminho no notebook: enunciado → análise em Python → resultado → conclusão.</p>
   <div class="grid hyp">
-    <div class="card r"><div class="top"><span class="id">H3</span><span class="badge warn">Confirmada com ressalva</span></div><h3>Mais café está associado a mais estresse</h3><p>O consumo sobe a cada nível de estresse — mas estresse e sono são a mesma informação.</p></div>
-    <div class="card r"><div class="top"><span class="id">H5</span><span class="badge warn">Parcialmente confirmada</span></div><h3>Ultrapassar 400 mg de cafeína por dia marca uma piora clara</h3><p>Quem passa de 400 mg está pior, mas a piora é gradual, sem degrau.</p></div>
-    <div class="card r"><div class="top"><span class="id">H7</span><span class="badge ok">Confirmada</span></div><h3>Após os 50 anos, o risco de problemas de saúde dispara</h3><p>De ~35% para 100% a partir dos 51 anos: um limiar rígido.</p></div>
-    <div class="card r"><div class="top"><span class="id">H10</span><span class="badge no">Rejeitada</span></div><h3>O perfil demográfico explica as diferenças de consumo de café</h3><p>País, gênero e ocupação não mudam o consumo de forma relevante.</p></div>
+    <div class="card r"><div class="top"><span class="id">H1</span><span class="badge ok">Confirmada</span></div><h3>Mais café reduz a duração do sono</h3><p>Cada unidade a mais acompanha cerca de 10 minutos a menos de sono — associação consistente, mas pequena.</p></div>
+    <div class="card r"><div class="top"><span class="id">H2</span><span class="badge warn">Parcialmente confirmada</span></div><h3>Ultrapassar 400 mg de cafeína por dia marca uma piora clara</h3><p>Quem passa de 400 mg está pior, mas a piora é gradual, sem degrau.</p></div>
+    <div class="card r"><div class="top"><span class="id">H3</span><span class="badge ok">Confirmada</span></div><h3>O café afeta a saúde apenas indiretamente, via sono</h3><p>Entre pessoas com a mesma qualidade de sono, a diferença por consumo de café desaparece.</p></div>
+    <div class="card r"><div class="top"><span class="id">H4</span><span class="badge no">Rejeitada</span></div><h3>Tabagismo, álcool e atividade física influenciam a saúde</h3><p>Nenhuma diferença significativa: o gerador sintético não modelou esses efeitos.</p></div>
   </div>
-  <p class="muted r" style="margin-top:16px;font-size:14px">Numeração do notebook (seção 8, H1 a H10). Testes com <code>scipy.stats</code>: ANOVA, teste t e qui-quadrado.</p>
+  <p class="muted r" style="margin-top:16px;font-size:14px">Numeração do notebook (seção 8, H1 a H4). Testes com <code>scipy.stats</code>: Pearson, Spearman, teste t, qui-quadrado e ANOVA; regressão linear com <code>scikit-learn</code>.</p>
 </section>
 
-<!-- H3 -->
+<!-- H1 -->
 <section class="slide">
-  <div class="kicker r">05 · Hipóteses · H3 <span class="badge warn" style="margin-left:10px">Confirmada com ressalva</span></div>
-  <h2 class="r">Mais café está associado a <em>mais estresse</em></h2>
-  <p class="lead r">Média de <code>Coffee_Intake</code> por <code>Stress_Level</code>, comparada com ANOVA <i>one-way</i>.</p>
+  <div class="kicker r">05 · Hipóteses · H1 <span class="badge ok" style="margin-left:10px">Confirmada</span></div>
+  <h2 class="r">Mais café, <em>menos horas</em> de sono</h2>
+  <p class="lead r">Média de <code>Sleep_Hours</code> por faixa de <code>Coffee_Intake</code>, com correlação e regressão linear múltipla.</p>
   <div class="two">
     <div>
       <div class="bars r">
-        <div class="row"><span>Low</span><div class="track"><div class="bar green" style="--w:79.5%"></div></div><span class="v">2,37</span></div>
-        <div class="row"><span>Medium</span><div class="track"><div class="bar" style="--w:92.6%"></div></div><span class="v">2,76</span></div>
-        <div class="row"><span>High</span><div class="track"><div class="bar red" style="--w:100%"></div></div><span class="v">2,98</span></div>
+        <div class="row"><span>0–1</span><div class="track"><div class="bar green" style="--w:87%"></div></div><span class="v">6,96 h</span></div>
+        <div class="row"><span>&gt; 1–3</span><div class="track"><div class="bar green" style="--w:83.9%"></div></div><span class="v">6,71 h</span></div>
+        <div class="row"><span>&gt; 3–5</span><div class="track"><div class="bar" style="--w:80.1%"></div></div><span class="v">6,41 h</span></div>
+        <div class="row"><span>&gt; 5</span><div class="track"><div class="bar red" style="--w:76.5%"></div></div><span class="v">6,12 h</span></div>
       </div>
       <div class="grid r" style="grid-template-columns:1fr 1fr;margin-top:18px">
-        <div class="card stat"><b style="font-size:44px">117,09</b><span>estatística F (ANOVA)</span></div>
-        <div class="card stat"><b style="font-size:44px">&lt; 0,001</b><span>p-valor</span></div>
+        <div class="card stat"><b style="font-size:44px">−0,19</b><span>correlação de Pearson (p &lt; 0,001)</span></div>
+        <div class="card stat"><b style="font-size:44px">≈ 10 min</b><span>a menos de sono por unidade de café</span></div>
       </div>
     </div>
     <div>
-      <div class="card r" style="margin-bottom:14px"><h3>O que o teste diz</h3><p>A diferença entre os três níveis é estatisticamente significativa: quem tem estresse alto consome ~26% mais café que quem tem estresse baixo.</p></div>
-      <div class="callout r" style="margin-top:0"><b>Ressalva crítica:</b> <code>Stress_Level</code> é uma recodificação exata de <code>Sleep_Quality</code> (High = Poor, Medium = Fair, Low = Good/Excellent). Não dá para separar “estresse” de “sono ruim” neste dataset.</div>
+      <div class="card r" style="margin-bottom:14px"><h3>O que o teste diz</h3><p>Pearson (−0,1903) e Spearman (−0,1901) coincidem. Na regressão, controlando idade, IMC, atividade física, fumo e álcool, o coeficiente do café é de −0,16 h por unidade.</p></div>
+      <div class="callout r" style="margin-top:0"><b>Consistente, mas pequena:</b> a associação aparece em todas as faixas etárias (r de −0,18 a −0,20), porém o café explica só <b>3,62%</b> da variação das horas de sono (R²).</div>
     </div>
   </div>
 </section>
 
-<!-- H5 -->
+<!-- H2 -->
 <section class="slide">
-  <div class="kicker r">05 · Hipóteses · H5 <span class="badge warn" style="margin-left:10px">Parcialmente confirmada</span></div>
+  <div class="kicker r">05 · Hipóteses · H2 <span class="badge warn" style="margin-left:10px">Parcialmente confirmada</span></div>
   <h2 class="r">400 mg de cafeína: <em>degrau ou rampa?</em></h2>
   <p class="lead r" style="margin-bottom:16px">12,46% das pessoas passam de 400 mg/dia. Elas estão piores — mas a curva não dá salto nesse ponto.</p>
   <div class="two" style="gap:36px;align-items:start">
@@ -462,36 +463,36 @@ td.hl{color:var(--crema2);font-weight:700;background:rgba(224,164,88,.08)}
   <div class="callout r" style="margin-top:16px">Acima de 400 mg: sono de <b>6,24 h</b> contra 6,69 h, e problemas de saúde em <b>49,68%</b> contra 39,30% (p &lt; 0,001). Só que cada faixa piora um pouco em relação à anterior: é um <b>efeito contínuo, não um limiar</b>.</div>
 </section>
 
-<!-- H7 -->
+<!-- H3 -->
 <section class="slide">
-  <div class="kicker r">05 · Hipóteses · H7 <span class="badge ok" style="margin-left:10px">Confirmada</span></div>
-  <div class="two" style="grid-template-columns:1.3fr 1fr">
-    <div class="r"><svg id="idade" viewBox="0 0 660 400" style="width:100%;background:#0f0b08;border:1px solid var(--line);border-radius:16px"></svg></div>
-    <div>
-      <h2 class="r">Aos 51 anos, um <em>paredão</em></h2>
-      <p class="lead r" style="font-size:18px;margin-bottom:16px">Taxa de problemas de saúde registrados em cada idade.</p>
-      <div class="grid r" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
-        <div class="card stat"><b style="font-size:40px">34,55%</b><span>até 50 anos</span></div>
-        <div class="card stat"><b style="font-size:40px;color:var(--red)">100%</b><span>acima de 50 (923 pessoas)</span></div>
-      </div>
-      <div class="callout r" style="margin-top:0;font-size:16px">A gravidade acompanha a idade média: Mild <b>36,6</b> · Moderate <b>48,1</b> · Severe <b>56,6</b> anos. E a idade não se relaciona com café (r = −0,01) nem com sono: é uma <b>regra do gerador sintético</b>, não uma progressão suave.</div>
-    </div>
-  </div>
-</section>
-
-<!-- H10 -->
-<section class="slide">
-  <div class="kicker r">05 · Hipóteses · H10 <span class="badge no" style="margin-left:10px">Rejeitada</span></div>
-  <h2 class="r">O perfil demográfico <em>não explica</em> o consumo</h2>
-  <p class="lead r">ANOVA de <code>Coffee_Intake</code> para país, gênero e ocupação: nenhuma diferença significativa.</p>
+  <div class="kicker r">05 · Hipóteses · H3 <span class="badge ok" style="margin-left:10px">Confirmada</span></div>
+  <h2 class="r">Com o mesmo sono, a diferença <em>desaparece</em></h2>
+  <p class="lead r">% com problema de saúde registrado, por consumo de café (corte em 3 unidades): no geral e dentro de cada <code>Sleep_Quality</code>.</p>
   <div class="r">
   <table>
-    <tr><th>Dimensão</th><th>Menor média</th><th>Maior média</th><th>F (ANOVA)</th><th>p-valor</th></tr>
-    <tr><td>País (20)</td><td>2,41 · Belgium</td><td>2,60 · Spain</td><td>0,82</td><td class="hl">0,6894</td></tr>
-    <tr><td>Gênero (3)</td><td>2,49 · Other</td><td>2,52 · Male</td><td>0,37</td><td class="hl">0,6916</td></tr>
-    <tr><td>Ocupação (5)</td><td>2,48 · Office</td><td>2,54 · Healthcare</td><td>0,41</td><td class="hl">0,8016</td></tr>
+    <tr><th>Grupo</th><th>Registros</th><th>Menos de 3 unidades</th><th>3 unidades ou mais</th><th>Diferença</th></tr>
+    <tr><td>Todos, sem controle</td><td>10.000</td><td>37,11%</td><td class="hl">46,44%</td><td class="hl">+9,33 p.p.</td></tr>
+    <tr><td>Sono Poor</td><td>961</td><td>100,00%</td><td>100,00%</td><td>0</td></tr>
+    <tr><td>Sono Fair</td><td>2.050</td><td>100,00%</td><td>100,00%</td><td>0</td></tr>
+    <tr><td>Sono Good</td><td>5.637</td><td>14,92%</td><td>14,17%</td><td>−0,75 p.p.</td></tr>
+    <tr><td>Sono Excellent</td><td>1.352</td><td>16,67%</td><td>15,68%</td><td>−0,99 p.p.</td></tr>
   </table></div>
-  <div class="callout r">Com p-valores tão altos, as pequenas variações são compatíveis com <b>flutuação aleatória</b>. Único sinal: a taxa de problemas de saúde por país (35,87% na França a 46,91% na Espanha, p = 0,0074) — fraco e isolado entre vários testes, a ser lido com cautela.</div>
+  <div class="callout r">Sem controle, mais café parece trazer mais problemas (de <b>33,20%</b> em 0–1 unidade a <b>55,39%</b> acima de 5). Dentro de cada categoria de sono, a diferença some: a associação <b>passa pelo sono</b>. Os 100% em Poor e Fair são uma regra do gerador sintético.</div>
+</section>
+
+<!-- H4 -->
+<section class="slide">
+  <div class="kicker r">05 · Hipóteses · H4 <span class="badge no" style="margin-left:10px">Rejeitada</span></div>
+  <h2 class="r">Fumo, álcool e exercício <em>não aparecem</em> nos dados</h2>
+  <p class="lead r">Qui-quadrado para tabagismo e álcool, ANOVA para atividade física: nenhuma diferença significativa.</p>
+  <div class="r">
+  <table>
+    <tr><th>Hábito</th><th>O que foi comparado</th><th>Resultado</th><th>p-valor</th></tr>
+    <tr><td>Tabagismo</td><td>Problemas de saúde: fumantes × não fumantes</td><td>39,82% × 40,78%</td><td class="hl">0,4477</td></tr>
+    <tr><td>Álcool</td><td>Problemas de saúde: consome × não consome</td><td>39,81% × 40,93%</td><td class="hl">0,3062</td></tr>
+    <tr><td>Atividade física</td><td>Horas entre os graus de <code>Health_Issues</code></td><td>F = 0,89</td><td class="hl">0,4451</td></tr>
+  </table></div>
+  <div class="callout r">A atividade física também tem correlação próxima de zero com IMC (0,002), frequência cardíaca (−0,003) e sono (−0,011). Isso <b>contraria o conhecimento clínico</b>: o gerador sintético não modelou esses efeitos, e o dataset não serve para estudar esses hábitos.</div>
 </section>
 
 <!-- 16 CUIDADOS -->
@@ -512,7 +513,7 @@ td.hl{color:var(--crema2);font-weight:700;background:rgba(224,164,88,.08)}
 <section class="slide end">
   <div class="kicker r">Em uma frase</div>
   <h1 class="r" style="--i:1">Mais café acompanha <em>menos sono</em> e mais estresse. Mas o café, sozinho, <em>não explica</em> a saúde.</h1>
-  <p class="big r" style="--i:3;color:var(--muted);font-size:20px;margin-top:28px">Idade, IMC e sono explicam os problemas de saúde neste dataset. Próximo passo: validar esses padrões em dados reais.</p>
+  <p class="big r" style="--i:3;color:var(--muted);font-size:20px;margin-top:28px">Neste dataset, os problemas de saúde acompanham o sono e o IMC, não o café por si só. Próximo passo: validar esses padrões em dados reais.</p>
   <div class="tags r" style="--i:4;justify-content:center"><span class="tag">Obrigado!</span><span class="tag">Perguntas?</span></div>
 </section>
 
@@ -581,20 +582,6 @@ const pts=[[2.6,245.9],[3.1,293.1],[3.9,372.4],[1.0,92.5],[1.3,119.0],[0.5,49.8]
     svg.innerHTML=h;
   }
   addEventListener('load',()=>setTimeout(draw,100));addEventListener('resize',draw);
-})();
-
-/* H7: taxa de problemas de saúde por idade */
-const idades=[[18,35.8],[19,33.1],[20,36.4],[21,31.6],[22,28.4],[23,33.9],[24,34.9],[25,40.6],[26,33.8],[27,32.6],[28,36.1],[29,33.7],[30,32.9],[31,40.3],[32,35.8],[33,32.0],[34,35.9],[35,36.1],[36,35.4],[37,33.8],[38,36.3],[39,30.9],[40,34.4],[41,34.1],[42,32.1],[43,34.4],[44,30.5],[45,38.0],[46,30.8],[47,36.6],[48,31.9],[49,37.0],[50,30.7],[51,100],[52,100],[53,100],[54,100],[55,100],[56,100],[57,100],[58,100],[59,100],[60,100],[61,100],[62,100],[63,100],[64,100],[65,100],[66,100],[67,100],[68,100],[69,100],[70,100],[71,100],[72,100],[73,100],[75,100],[77,100],[80,100]];
-(function(){
-  const W=660,H=400,m={l:54,r:20,t:24,b:46},sx=v=>m.l+(v-18)/62*(W-m.l-m.r),sy=v=>H-m.b-v/100*(H-m.t-m.b);
-  let s='';
-  for(let v=0;v<=100;v+=25)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="#3a2e24"/><text x="${m.l-8}" y="${sy(v)+4}" fill="#a89a8a" font-size="12" text-anchor="end">${v}%</text>`;
-  for(let v=20;v<=80;v+=10)s+=`<text x="${sx(v)}" y="${H-m.b+20}" fill="#a89a8a" font-size="12" text-anchor="middle">${v}</text>`;
-  s+=`<text x="${W/2}" y="${H-8}" fill="#a89a8a" font-size="13" text-anchor="middle">Idade (anos)</text>`;
-  s+=`<line x1="${sx(50.5)}" x2="${sx(50.5)}" y1="${m.t}" y2="${H-m.b}" stroke="#e2644f" stroke-dasharray="6 5" stroke-width="2"/><text x="${sx(50.5)-8}" y="${m.t+14}" fill="#e2644f" font-size="13" text-anchor="end">corte em 50 anos</text>`;
-  s+=`<polyline fill="none" stroke="#e0a458" stroke-width="2.5" points="${idades.map(([x,y])=>sx(x).toFixed(1)+','+sy(y).toFixed(1)).join(' ')}"/>`;
-  s+=idades.map(([x,y])=>`<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="3" fill="${x>50?'#e2644f':'#f4c97a'}"/>`).join('');
-  document.getElementById('idade').innerHTML=s;
 })();
 
 go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
