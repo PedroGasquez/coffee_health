@@ -149,7 +149,8 @@ def elementos_pre_textuais(d):
         "(r = 0,9998); o consumo médio de café diminui à medida que a qualidade do sono melhora (2,98 no sono "
         "ruim contra 2,05 no excelente); e a média de horas de sono cai de 7,25 h no estresse baixo para 4,45 h "
         "no estresse alto. A árvore de decisão construída para prever a qualidade do sono obteve acurácia de "
-        "56,40%, equivalente à da classe majoritária. Quanto às hipóteses, confirmou-se a associação negativa, "
+        "56,40%, equivalente à da classe majoritária; refeita com a inclusão de Sleep_Hours, alcançou 96,95%. "
+        "Quanto às hipóteses, confirmou-se a associação negativa, "
         "fraca e consistente, entre café e duração do sono; confirmou-se parcialmente a piora dos indicadores "
         "acima de 400 mg diários de cafeína, sem efeito de limiar; confirmou-se que a associação entre café e "
         "problemas de saúde desaparece quando se controla a qualidade do sono; e rejeitou-se a influência de "
@@ -656,21 +657,31 @@ def questoes(d):
     d.paragrafo(
         "Como referência, calculou-se a acurácia de um classificador trivial, que sempre prevê a classe mais "
         "frequente (Good). Além da árvore sem limite de profundidade, treinou-se uma árvore com profundidade "
-        "máxima igual a 3, a fim de observar o efeito do sobreajuste (*overfitting*). A Tabela 9 compara os "
-        "modelos, e a Figura 7 apresenta a matriz de confusão e a importância dos atributos da árvore limitada."
+        "máxima igual a 3, a fim de observar o efeito do sobreajuste (*overfitting*). De forma complementar, "
+        "as duas árvores foram treinadas novamente com a inclusão de Sleep_Hours, variável que não consta "
+        "entre os atributos do enunciado, nos mesmos registros de treinamento e de teste. A Tabela 9 compara "
+        "os modelos, e a Figura 7 apresenta a matriz de confusão e a importância dos atributos das árvores "
+        "limitadas, com e sem Sleep_Hours."
     )
     d.tabela(
         "Acurácia dos modelos de classificação da qualidade do sono",
-        ["Modelo", "Acurácia no treino (%)", "Acurácia no teste (%)"],
+        ["Atributos", "Modelo", "Acurácia no treino (%)", "Acurácia no teste (%)"],
         [
-            ["Referência (sempre prever Good)", "56,36", "56,40"],
-            ["Árvore de decisão sem limite de profundidade", "100,00", "38,90"],
-            ["Árvore de decisão com profundidade máxima 3", "56,51", "56,40"],
+            ["Nenhum", "Referência (sempre prever Good)", "56,36", "56,40"],
+            ["Enunciado (6 atributos)", "Árvore sem limite de profundidade", "100,00", "38,90"],
+            ["Enunciado (6 atributos)", "Árvore com profundidade máxima 3", "56,51", "56,40"],
+            ["Enunciado e Sleep_Hours", "Árvore sem limite de profundidade", "100,00", "96,80"],
+            ["Enunciado e Sleep_Hours", "Árvore com profundidade máxima 3", "97,32", "96,95"],
         ],
-        [8.0, 4.0, 4.0],
+        [4.5, 5.5, 3.0, 3.0],
+        FONTE_AUTORES,
+        esquerda=(0, 1),
+    )
+    d.figura(
+        PASTA_FIGURAS / "q8_arvore.png",
+        "Matriz de confusão e importância dos atributos das árvores de decisão, sem e com Sleep_Hours",
         FONTE_AUTORES,
     )
-    d.figura(PASTA_FIGURAS / "q8_arvore.png", "Matriz de confusão e importância dos atributos da árvore de decisão", FONTE_AUTORES)
     d.paragrafo(
         "A árvore sem limite de profundidade atingiu 100,00% de acurácia no treino e apenas 38,90% no teste, "
         "o que evidencia sobreajuste: o modelo memorizou os dados de treinamento e não generaliza. Com a "
@@ -683,6 +694,22 @@ def questoes(d):
         "dados. As Questões 7 e 9 indicam o motivo: Sleep_Quality está ligada principalmente a Sleep_Hours, "
         "variável que não integra a lista de preditores, enquanto os atributos utilizados se sobrepõem "
         "fortemente entre as quatro classes."
+    )
+    d.paragrafo(
+        "O modelo refeito com Sleep_Hours confirma essa explicação. A árvore com profundidade máxima 3 passa "
+        "a acertar 96,95% dos registros de teste (97,32% no treino), 40,55 pontos percentuais acima do "
+        "classificador de referência, e a árvore sem limite de profundidade chega a 96,80%, de modo que a "
+        "profundidade adicional não traz ganho. Na árvore limitada, Sleep_Hours concentra 100,00% da "
+        "importância, e os seis atributos do enunciado deixam de ser utilizados. Os 61 erros no teste ocorrem "
+        "todos nos valores de fronteira entre duas classes (8 erros em 5,0 h, 36 em 6,0 h e 17 em 8,0 h), nos "
+        "quais a mesma quantidade de horas aparece em duas categorias de Sleep_Quality."
+    )
+    d.paragrafo(
+        "Esse ganho deve ser lido com cautela. Como Sleep_Quality corresponde, na prática, a faixas de "
+        "Sleep_Hours (de 3 a 5 h, de 5 a 6 h, de 6 a 8 h e de 8 a 10 h), incluir essa variável equivale quase "
+        "a informar a resposta ao modelo. O resultado não indica que os hábitos permitam prever a qualidade "
+        "do sono; indica que, nesse conjunto de dados, o consumo de café, a cafeína, a idade, o índice de "
+        "massa corporal, a frequência cardíaca e a atividade física não acrescentam poder de previsão."
     )
 
     # ---------------------------------------------------------------- Q9
@@ -1102,7 +1129,9 @@ def conclusao(d):
         "praticamente a mesma informação (r = 0,9998); o consumo médio de café diminui à medida que a "
         "qualidade do sono melhora; e a duração do sono cai 2,80 horas entre o estresse baixo e o alto. A "
         "árvore de decisão, com acurácia de 56,40%, não superou a simples previsão da classe majoritária, o "
-        "que mostra que os atributos indicados não permitem prever a qualidade do sono."
+        "que mostra que os atributos indicados não permitem prever a qualidade do sono. Refeita com a "
+        "inclusão de Sleep_Hours, a árvore alcançou 96,95%, com toda a importância concentrada nessa "
+        "variável, o que confirma que a qualidade do sono é, nesses dados, uma faixa da duração do sono."
     )
     d.paragrafo(
         "As hipóteses permitiram ir além da descrição. O consumo de café está associado a menos horas de sono, "
@@ -1128,8 +1157,8 @@ def conclusao(d):
         "Como limitações, registram-se a natureza sintética dos dados, a falta de documentação da unidade de "
         "Coffee_Intake e do período de Physical_Activity_Hours, a elevada proporção de valores ausentes em "
         "Health_Issues e o reduzido número de registros na categoria Severe. Em trabalhos futuros, "
-        "recomenda-se repetir a análise com dados reais e devidamente anonimizados, incluir Sleep_Hours entre "
-        "os preditores do modelo de classificação e avaliar outros algoritmos de aprendizado de máquina."
+        "recomenda-se repetir a análise com dados reais e devidamente anonimizados, nos quais a qualidade do "
+        "sono não seja função direta da duração do sono, e avaliar outros algoritmos de aprendizado de máquina."
     )
 
 
