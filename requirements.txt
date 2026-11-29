@@ -6,3 +6,4 @@ scipy
 python-dotenv
 jupyter
 python-docx
+mistune

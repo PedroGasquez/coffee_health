@@ -8,20 +8,21 @@ Apresentação em **30/11**, UC Análise de Dados e Big Data. Este roteiro acomp
 1. Todos leem a [seção 2](#2-conhecimento-comum-todos-precisam-saber) inteira. O professor pode perguntar qualquer coisa dela a qualquer integrante.
 2. Cada um estuda o próprio bloco na [seção 3](#3-roteiro-por-integrante): células do notebook, fala sugerida, números e perguntas.
 3. No ensaio de 29/11, cada um apresenta o bloco em voz alta e faz a alteração de código indicada ([seção 4](#4-plano-de-ensaio-2911)).
+4. Cada integrante tem um roteiro individual em `apresentacao/roteiros/`: uma página interativa (`.html`, com cronômetro de ensaio e cartões de perguntas) e uma versão para imprimir (`.pdf`). Eles são gerados a partir deste arquivo com `python scripts/gerar_roteiros.py --pdf`.
 
 ---
 
 ## 1. Distribuição da apresentação
 
-Os blocos seguem a ordem do notebook e crescem em complexidade: o primeiro é descritivo (ler e mostrar os dados) e o último exige estatística inferencial. Os tempos supõem **15 minutos** no total; se o professor der outro tempo, mantenha a proporção.
+Os blocos seguem a ordem do notebook e crescem em complexidade: o primeiro é descritivo (ler e mostrar os dados) e o último exige estatística inferencial. A apresentação tem **no máximo 10 minutos**: os tempos somam 9 min 50, e a coluna "Termina em" mostra o relógio ao fim de cada bloco. As falas da seção 3 foram escritas para caber nesse tempo em ritmo normal; números de apoio ficam nos slides e não precisam ser ditos.
 
-| Ordem | Integrante | Bloco | Notebook v1 | Slides (título) | Tempo | Complexidade |
-|---|---|---|---|---|---|---|
-| 1 | Otávio Lorenzo de Freitas Siqueira | Abertura, dataset e Q1 | Seções 1 a 4 (células 0 a 21) | Capa · "Do arquivo CSV às hipóteses" · "synthetic_coffee_health_10000.csv" · "16 colunas, 6 tipos de dado" · "A caixa de ferramentas em Python" | 2 min 30 | Descritivo: mostrar e ler os dados |
-| 2 | Gabriel Strapasson Correa | Qualidade/ETL (Q2), perfil (Q3) e consumo (Q4) | Seção 5 e Q3, Q4 (células 22 a 53) | "O original nunca é alterado" · "Uma coluna esconde quase 60% do mistério" · "Quem são essas 10 mil pessoas?" · "O café não tem pátria" | 3 min | Limpeza, contagens e médias por grupo |
-| 3 | Pedro Henrique de Lima Gasquez | Relações entre variáveis: Q5, Q6, Q7 e Q9 | Células 54 a 71 e 81 a 86 | "Uma xícara = 95 mg" · "Mais café, menos sono" · "Estresse rouba horas de sono" · "A pista que mudou a análise" | 3 min | Correlação, agrupamento duplo, boxplot e mapa de calor |
-| 4 | Pedro Henrique Nicolotti Marcondes da Silveira | Machine Learning (Q8), saúde (Q10) e LGPD | Células 72 a 80 e 87 a 106 | "Problemas de saúde: o culpado não é o café" · cartão "LGPD e ética" de "Antes de tirar conclusões" | 3 min 30 | Árvore de Decisão, *overfitting*, causalidade e k-anonimato |
-| 5 | Rodriggo Miranda | Hipóteses H1 a H4, cuidados e conclusão | Seções 8 e 9 (células 107 a 121) | "Quatro hipóteses postas à prova" · "Mais café, menos horas de sono" · "400 mg de cafeína: degrau ou rampa?" · "Com o mesmo sono, a diferença desaparece" · "Fumo, álcool e exercício não aparecem nos dados" · "Antes de tirar conclusões" · slide final | 3 min | Testes estatísticos, regressão e mediação |
+| Ordem | Integrante | Chamado de | Bloco | Notebook v1 | Slides (título) | Tempo | Termina em | Complexidade |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Otávio Lorenzo de Freitas Siqueira | Otávio | Abertura, dataset e Q1 | Seções 1 a 4 (células 0 a 21) | Capa · "Do arquivo CSV às hipóteses" · "synthetic_coffee_health_10000.csv" · "16 colunas, 6 tipos de dado" · "A caixa de ferramentas em Python" | 1 min 30 | 1:30 | Descritivo: mostrar e ler os dados |
+| 2 | Gabriel Strapasson Correa | Gabriel | Qualidade/ETL (Q2), perfil (Q3) e consumo (Q4) | Seção 5 e Q3, Q4 (células 22 a 53) | "O original nunca é alterado" · "Uma coluna esconde quase 60% do mistério" · "Quem são essas 10 mil pessoas?" · "O café não tem pátria" | 2 min | 3:30 | Limpeza, contagens e médias por grupo |
+| 3 | Pedro Henrique de Lima Gasquez | Pedro Gasquez | Relações entre variáveis: Q5, Q6, Q7 e Q9 | Células 54 a 71 e 81 a 86 | "Uma xícara = 95 mg" · "Mais café, menos sono" · "Estresse rouba horas de sono" · "A pista que mudou a análise" | 2 min | 5:30 | Correlação, agrupamento duplo, boxplot e mapa de calor |
+| 4 | Pedro Henrique Nicolotti Marcondes da Silveira | Pedro Nicolotti | Machine Learning (Q8), saúde (Q10) e LGPD | Células 72 a 80 e 87 a 106 | "Problemas de saúde: o culpado não é o café" · cartão "LGPD e ética" de "Antes de tirar conclusões" | 2 min 10 | 7:40 | Árvore de Decisão, *overfitting*, causalidade e k-anonimato |
+| 5 | Rodriggo Miranda | Rodriggo | Hipóteses H1 a H4, cuidados e conclusão | Seções 8 e 9 (células 107 a 121) | "Quatro hipóteses postas à prova" · "Mais café, menos horas de sono" · "400 mg de cafeína: degrau ou rampa?" · "Com o mesmo sono, a diferença desaparece" · "Fumo, álcool e exercício não aparecem nos dados" · "Antes de tirar conclusões" · slide final | 2 min 10 | 9:50 | Testes estatísticos, regressão e mediação |
 
 **Por que essa divisão**
 
@@ -197,9 +198,13 @@ df["Coffee_Intake"].corr(df["Sleep_Hours"])   # correlação entre duas colunas
 
 ### 3.1 Otávio Lorenzo de Freitas Siqueira — Abertura, dataset e Q1
 
-**O que você apresenta:** quem somos, qual é o tema, o que há no arquivo e as ferramentas usadas. Seu bloco é o cartão de visitas do trabalho.
+#### O que você apresenta
 
-**O que estudar no notebook:** células 0 a 21. São seis comandos curtos; rode um por um e veja o que aparece.
+quem somos, qual é o tema, o que há no arquivo e as ferramentas usadas. Seu bloco é o cartão de visitas do trabalho.
+
+#### O que estudar no notebook
+
+células 0 a 21. São seis comandos curtos; rode um por um e veja o que aparece.
 
 | Comando | O que mostra | Resultado |
 |---|---|---|
@@ -210,7 +215,7 @@ df["Coffee_Intake"].corr(df["Sleep_Hours"])   # correlação entre duas colunas
 | `df.head()` | Cinco primeiras linhas | Já aparece `NaN` em `Health_Issues` |
 | `df.describe()` | Resumo estatístico das colunas numéricas | Idade média 35, café 2,5, sono 6,6 h |
 
-**Conceitos do seu bloco**
+#### Conceitos do seu bloco
 
 - **CSV:** arquivo de texto em que cada linha é um registro e as colunas são separadas por vírgula.
 - **DataFrame:** a tabela do pandas.
@@ -218,25 +223,25 @@ df["Coffee_Intake"].corr(df["Sleep_Hours"])   # correlação entre duas colunas
 - **Nominal × ordinal:** país não tem ordem; qualidade do sono tem (`Poor` é pior que `Good`).
 - **Média de uma coluna 0/1 é uma proporção:** a média de `Smoking` é 0,20, ou seja, 20% fumam.
 
-**Fala sugerida (cerca de 2 min 30)**
+#### Fala sugerida (1 min 30)
 
 > "Bom dia. Somos o grupo do projeto Coffee & Health: Gabriel, Pedro Gasquez, Pedro Nicolotti, Rodriggo e eu, Otávio.
 >
-> Nosso trabalho investiga como o consumo de café se relaciona com sono, estresse e saúde. Usamos o arquivo `synthetic_coffee_health_10000.csv`. É um conjunto de dados sintético, ou seja, gerado por computador. Por isso, tudo o que vamos mostrar são associações nos dados, e não prova de causa e efeito.
+> Investigamos como o consumo de café se relaciona com sono, estresse e saúde, usando um conjunto de dados sintético, ou seja, gerado por computador. Por isso, falamos em associações, e não em causa e efeito.
 >
-> O arquivo tem 10 mil registros e 16 colunas, e cada linha representa uma pessoa. Carregamos o arquivo com o pandas, usando `read_csv`, e logo fizemos uma cópia, para nunca alterar o original.
+> O arquivo tem 10 mil registros e 16 colunas; cada linha é uma pessoa. Carregamos com o pandas, usando `read_csv`, e fizemos uma cópia para nunca alterar o original. Com `shape`, `dtypes`, `head` e `describe`, conhecemos os dados: idade média de 35 anos, consumo médio de 2,5 e 6,6 horas de sono.
 >
-> Com `shape` vimos o tamanho, com `dtypes` os tipos, com `head` as cinco primeiras linhas e com `describe` o resumo estatístico. A idade média é de cerca de 35 anos, o consumo médio de café é 2,5 e a média de sono é de 6,6 horas.
+> Classificamos as colunas pelo tipo de dado: 5 contínuas, 2 discretas, 3 nominais, 3 ordinais, 2 binárias e 1 identificador.
 >
-> Também classificamos cada coluna pelo tipo de dado: 5 numéricas contínuas, como o consumo de café; 2 discretas, como a idade; 3 categóricas nominais, como o país; 3 ordinais, como a qualidade do sono; 2 binárias, que são fumo e álcool; e 1 identificador.
+> Tudo foi feito em Python: pandas para os dados, matplotlib e seaborn para os gráficos, scikit-learn para o modelo e scipy para os testes.
 >
-> As ferramentas foram todas em Python: pandas para manipular os dados, matplotlib e seaborn para os gráficos, scikit-learn para o modelo de Machine Learning e scipy para os testes estatísticos.
->
-> Já nas primeiras linhas notamos valores vazios na coluna de problemas de saúde. O Gabriel vai mostrar como tratamos isso."
+> Já nas primeiras linhas aparecem vazios na coluna de problemas de saúde. O Gabriel mostra como tratamos isso."
 
-**Cola de bolso:** 10.000 linhas · 16 colunas · idade 35 · café 2,5 · sono 6,6 h · 20% fumam · 30% bebem.
+#### Números-chave
 
-**Perguntas prováveis**
+10.000 linhas · 16 colunas · idade 35 · café 2,5 · sono 6,6 h · 20% fumam · 30% bebem.
+
+#### Perguntas prováveis
 
 | Pergunta | Resposta |
 |---|---|
@@ -249,7 +254,7 @@ df["Coffee_Intake"].corr(df["Sleep_Hours"])   # correlação entre duas colunas
 | Por que fizeram uma cópia do DataFrame? | Para preservar os dados originais e poder comparar antes e depois da limpeza. |
 | O que é `NaN`? | É como o pandas representa um valor ausente. |
 
-**Alteração de código para treinar**
+#### Código para treinar
 
 ```python
 df.head(10)                    # mostrar 10 linhas em vez de 5
@@ -258,15 +263,21 @@ df["Sleep_Hours"].describe()   # resumo de uma coluna só
 df["Country"].nunique()        # quantos países diferentes (20)
 ```
 
-**Passagem:** "O Gabriel vai mostrar como tratamos isso."
+#### Passagem
+
+"O Gabriel vai mostrar como tratamos isso."
 
 ---
 
 ### 3.2 Gabriel Strapasson Correa — Qualidade/ETL (Q2), perfil (Q3) e consumo (Q4)
 
-**O que você apresenta:** como verificamos e limpamos os dados, quem são as pessoas e quanto café consomem.
+#### O que você apresenta
 
-**O que estudar no notebook:** células 22 a 53.
+como verificamos e limpamos os dados, quem são as pessoas e quanto café consomem.
+
+#### O que estudar no notebook
+
+células 22 a 53.
 
 | Trecho | Função | O que faz |
 |---|---|---|
@@ -282,7 +293,7 @@ df["Country"].nunique()        # quantos países diferentes (20)
 | Q4 | `sort_values("Média", ascending=False).head(TOP_N_PAISES)` | Ordena e pega os cinco maiores |
 | Gráficos | `ax.bar`, `ax.hist`, `ax.barh`, `ax.axhline` | Barras, histograma, barras horizontais e linha de referência |
 
-**Conceitos do seu bloco**
+#### Conceitos do seu bloco
 
 - **ETL** em três fases: extração (ler o CSV), transformação (cinco passos) e carga (`df` limpo).
 - **Os cinco passos da transformação:** cópia → duplicados → ausentes → ordinais → remoção do `ID`.
@@ -291,25 +302,25 @@ df["Country"].nunique()        # quantos países diferentes (20)
 - **Histograma:** mostra quantos registros caem em cada faixa de valor.
 - **Média × mediana:** se forem próximas, não há distorção por valores extremos.
 
-**Fala sugerida (cerca de 3 min)**
+#### Fala sugerida (2 min)
 
-> "Antes de analisar, verificamos a qualidade dos dados. Com `isnull().sum()` contamos os valores ausentes em cada coluna. Das 16 colunas, 15 estão completas. Só `Health_Issues` tem vazios: 5.941 registros, ou 59,41%.
+> "Antes de analisar, verificamos a qualidade dos dados. Das 16 colunas, 15 estão completas. Só `Health_Issues` tem vazios: 5.941 registros, quase 60%. Procuramos duplicados de três formas e não encontramos nenhum.
 >
-> Também procuramos duplicados de três formas: linhas inteiras repetidas, linhas iguais com `ID` diferente e `ID` repetido. Não encontramos nenhum.
+> O tratamento seguiu um fluxo ETL. Na extração, lemos o CSV. Na transformação, trabalhamos numa cópia: removemos duplicados, rotulamos os vazios como `Não informado`, ordenamos as categorias ordinais e retiramos o `ID`. Na carga, ficamos com o DataFrame limpo, usado em todo o restante.
 >
-> O tratamento seguiu um fluxo ETL. Na extração, lemos o CSV. Na transformação, trabalhamos numa cópia e fizemos cinco passos: cópia, remoção de duplicados, rótulo `Não informado` nos vazios, ordenação das categorias ordinais e remoção do `ID`. Na carga, ficamos com o DataFrame limpo, usado em todo o restante.
+> O ponto principal: vazio não significa que a pessoa não tem problema de saúde; significa que a informação não foi registrada. Por isso não preenchemos com a categoria mais comum.
 >
-> Um ponto importante: vazio não significa que a pessoa não tem problema de saúde. Significa só que a informação não foi registrada. Por isso não preenchemos com a categoria mais comum, o que alteraria quase 60% da coluna.
+> Sobre o perfil: 50% são do gênero feminino, 48% do masculino e 2% estão em `Other`. A idade média é de cerca de 35 anos nos três grupos.
 >
-> Sobre o perfil das pessoas: 50% são do gênero feminino, 47,7% do masculino e 2,3% estão em `Other`. A idade média é praticamente a mesma nos três grupos, em torno de 35 anos, e a mediana fica muito próxima da média.
+> Sobre o consumo: a média é 2,51, com mínimo zero e máximo 8,2. Os cinco países com maior média são Espanha, Noruega, Reino Unido, China e Estados Unidos, mas a diferença é mínima: entre os 20 países, a média vai de 2,41 a 2,60.
 >
-> Sobre o consumo de café: a média é 2,51, o mínimo é zero e o máximo é 8,2. Os cinco países com maior média são Espanha, Noruega, Reino Unido, China e Estados Unidos. Mas a diferença é mínima: entre os 20 países, a média vai de 2,41 a 2,60. Neste dataset, o país não muda o consumo.
->
-> Se perfil e país não diferenciam as pessoas, o que diferencia? O Pedro Gasquez mostra as relações entre as variáveis."
+> Se perfil e país não diferenciam as pessoas, o que diferencia? O Pedro Gasquez mostra."
 
-**Números-chave:** 5.941 ausentes (59,41%) · 0 duplicados · `Female` 5.001 · `Male` 4.773 · `Other` 226 · café 2,51 (0 a 8,2) · 558 pessoas (5,58%) com consumo zero · Espanha 2,60 e Bélgica 2,41.
+#### Números-chave
 
-**Perguntas prováveis**
+5.941 ausentes (59,41%) · 0 duplicados · `Female` 5.001 · `Male` 4.773 · `Other` 226 · café 2,51 (0 a 8,2) · 558 pessoas (5,58%) com consumo zero · Espanha 2,60 e Bélgica 2,41.
+
+#### Perguntas prováveis
 
 | Pergunta | Resposta |
 |---|---|
@@ -324,7 +335,7 @@ df["Country"].nunique()        # quantos países diferentes (20)
 | Espanha é o país que mais consome café? | Neste dataset, tem a maior média, mas por 0,01 de diferença. Na prática, os países empatam. |
 | Para que serve o `TOP_N_PAISES`? | É a quantidade de países no ranking, definida na célula de configuração. Mudando o valor ali, o ranking muda sem mexer no restante do código. |
 
-**Alteração de código para treinar**
+#### Código para treinar
 
 ```python
 # Top 10 em vez de top 5
@@ -341,15 +352,21 @@ df.groupby("Occupation")["Age"].mean().round(2)
 df.groupby("Gender")["Sleep_Hours"].mean().round(2)
 ```
 
-**Passagem:** "O Pedro Gasquez mostra as relações entre as variáveis."
+#### Passagem
+
+"O Pedro Gasquez mostra as relações entre as variáveis."
 
 ---
 
 ### 3.3 Pedro Henrique de Lima Gasquez — Relações entre variáveis (Q5, Q6, Q7 e Q9)
 
-**O que você apresenta:** como café, cafeína, sono e estresse se relacionam, e a descoberta que muda a leitura do dataset.
+#### O que você apresenta
 
-**O que estudar no notebook:** células 54 a 71 (Q5, Q6, Q7) e 81 a 86 (Q9).
+como café, cafeína, sono e estresse se relacionam, e a descoberta que muda a leitura do dataset.
+
+#### O que estudar no notebook
+
+células 54 a 71 (Q5, Q6, Q7) e 81 a 86 (Q9).
 
 | Questão | Função | O que faz |
 |---|---|---|
@@ -361,7 +378,7 @@ df.groupby("Gender")["Sleep_Hours"].mean().round(2)
 | Q9 | `agg(Pessoas=("Coffee_Intake", "count"), ...)` | Agregação nomeada: uma estatística por coluna |
 | Q9 | `pivot_table` e `sns.heatmap` | Tabela cruzada e mapa de calor |
 
-**Conceitos do seu bloco**
+#### Conceitos do seu bloco
 
 - **Correlação de Pearson:** mede relação **linear**, de −1 a +1. Referência prática: abaixo de 0,3 é fraca, de 0,3 a 0,7 é moderada, acima de 0,7 é forte.
 - **Gráfico de dispersão:** cada ponto é uma pessoa; se os pontos formam uma reta, a correlação é forte.
@@ -370,25 +387,27 @@ df.groupby("Gender")["Sleep_Hours"].mean().round(2)
 - **Variável redundante:** duas colunas que carregam a mesma informação (`Coffee_Intake` e `Caffeine_mg`).
 - **Tamanho do grupo:** uma média de grupo pequeno é menos confiável; por isso o gráfico mostra o `n`.
 
-**Fala sugerida (cerca de 3 min)**
+#### Fala sugerida (2 min)
 
-> "Começamos pela relação entre café e cafeína. A correlação de Pearson é 0,9998, praticamente perfeita. No gráfico de dispersão os pontos formam uma reta. Cada unidade de café equivale a cerca de 95 miligramas de cafeína, valor próximo ao de uma xícara. Na prática, as duas colunas trazem a mesma informação.
+> "Começamos por café e cafeína. A correlação de Pearson é 0,9998, praticamente perfeita: cada unidade de café equivale a cerca de 95 miligramas de cafeína. As duas colunas trazem a mesma informação.
 >
-> Depois, café e qualidade do sono. Agrupamos por `Sleep_Quality` e calculamos a média de consumo. Quem tem sono `Poor` consome em média 2,98; quem tem sono `Excellent`, 2,05. A média cai de forma contínua conforme o sono melhora, e a mediana acompanha, então não é efeito de valores extremos.
+> Depois, café e qualidade do sono. Quem tem sono `Poor` consome em média 2,98; quem tem sono `Excellent`, 2,05. A média cai conforme o sono melhora, e a mediana acompanha.
 >
-> Em seguida, sono e estresse. Com estresse baixo, a média é de 7,25 horas de sono; com estresse médio, 5,58; com estresse alto, 4,45. São quase três horas de diferença. E, pelos boxplots, as faixas quase não se sobrepõem.
+> Em seguida, sono e estresse. Com estresse baixo, são 7,25 horas de sono; com médio, 5,58; com alto, 4,45. Quase três horas de diferença.
 >
-> Isso nos levou à análise conjunta. Cruzamos estresse com qualidade do sono, o que daria 12 combinações. Só 4 existem nos dados: estresse alto sempre com sono `Poor`, médio sempre com `Fair` e baixo com `Good` ou `Excellent`.
+> Isso nos levou à análise conjunta. Cruzando estresse com qualidade do sono, esperávamos 12 combinações, e só 4 existem: estresse alto sempre com sono `Poor`, médio sempre com `Fair` e baixo com `Good` ou `Excellent`.
 >
-> Ou seja, neste dataset sintético, estresse e qualidade do sono são a mesma informação escrita de duas formas, e ambas derivam das horas de sono. O maior consumo de café está no grupo estresse alto com sono ruim, 2,98, que também é o menor grupo, com menos de 10% das pessoas.
+> Ou seja, neste dataset sintético, estresse e qualidade do sono são a mesma informação escrita de duas formas, e ambas derivam das horas de sono. O maior consumo de café está no grupo de estresse alto com sono ruim, que é também o menor grupo, com menos de 10% das pessoas.
 >
 > Essa descoberta explica o resultado do modelo de Machine Learning, que o Pedro Nicolotti apresenta agora."
 
-**Números-chave:** r = 0,9998 · 95 mg por unidade · café por sono: 2,98 / 2,76 / 2,45 / 2,05 · sono por estresse: 7,25 / 5,58 / 4,45 h · 4 de 12 combinações · `High`×`Poor` 961 pessoas (9,61%) · `Low`×`Good` 5.637 (56,37%).
+#### Números-chave
+
+r = 0,9998 · 95 mg por unidade · café por sono: 2,98 / 2,76 / 2,45 / 2,05 · sono por estresse: 7,25 / 5,58 / 4,45 h · 4 de 12 combinações · `High`×`Poor` 961 pessoas (9,61%) · `Low`×`Good` 5.637 (56,37%).
 
 **Faixas de horas de sono (explicam as 4 combinações):** `Poor` de 3 a 5 h · `Fair` de 5 a 6 h · `Good` de 6 a 8 h · `Excellent` de 8 a 10 h. O estresse segue os mesmos cortes: `High` de 3 a 5 h, `Medium` de 5 a 6 h e `Low` de 6 a 10 h.
 
-**Perguntas prováveis**
+#### Perguntas prováveis
 
 | Pergunta | Resposta |
 |---|---|
@@ -402,7 +421,7 @@ df.groupby("Gender")["Sleep_Hours"].mean().round(2)
 | Por que a correlação café × sono é fraca (−0,19) se as médias por grupo são tão diferentes? | A correlação mede a relação pessoa a pessoa, com muita variação individual. As médias por grupo escondem essa variação. As duas leituras são verdadeiras. |
 | Qual a diferença entre `groupby` e `pivot_table`? | O `groupby` devolve uma lista de grupos; a `pivot_table` organiza o mesmo resultado em linhas e colunas, formato que o mapa de calor precisa. |
 
-**Alteração de código para treinar**
+#### Código para treinar
 
 ```python
 # Correlação entre outras duas colunas
@@ -419,15 +438,21 @@ df.groupby("Stress_Level", observed=True)["Coffee_Intake"].mean().round(2)
 pd.crosstab(df["Stress_Level"], df["Sleep_Quality"])
 ```
 
-**Passagem:** "Essa descoberta explica o resultado do modelo de Machine Learning, que o Pedro Nicolotti apresenta agora."
+#### Passagem
+
+"Essa descoberta explica o resultado do modelo de Machine Learning, que o Pedro Nicolotti apresenta agora."
 
 ---
 
 ### 3.4 Pedro Henrique Nicolotti Marcondes da Silveira — Machine Learning (Q8), saúde (Q10) e LGPD
 
-**O que você apresenta:** o modelo de classificação e por que ele não funciona, a análise dos problemas de saúde e o tratamento ético dos dados.
+#### O que você apresenta
 
-**O que estudar no notebook:** células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
+o modelo de classificação e por que ele não funciona, a análise dos problemas de saúde e o tratamento ético dos dados.
+
+#### O que estudar no notebook
+
+células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 
 | Trecho | Função | O que faz |
 |---|---|---|
@@ -441,7 +466,7 @@ pd.crosstab(df["Stress_Level"], df["Sleep_Quality"])
 | LGPD | `groupby(colunas).size()` | Tamanho de cada grupo de quase-identificadores |
 | LGPD | `pd.cut(df["Age"], bins=FAIXAS_ETARIAS)` | Transforma idade exata em faixa etária |
 
-**Conceitos do seu bloco**
+#### Conceitos do seu bloco
 
 - **Árvore de Decisão:** sequência de perguntas do tipo "cafeína maior que X?", que termina numa classe prevista.
 - **Atributos (X) e alvo (y):** X são as seis colunas usadas para prever; y é `Sleep_Quality`.
@@ -454,27 +479,23 @@ pd.crosstab(df["Stress_Level"], df["Sleep_Quality"])
 - **k-anonimato:** cada combinação de quase-identificadores deve aparecer em pelo menos k registros. Usamos k = 5.
 - **Generalização e supressão:** trocar o valor exato por uma faixa; retirar os registros que continuam em grupos pequenos.
 
-**Fala sugerida (cerca de 3 min 30)**
+#### Fala sugerida (2 min 10)
 
-> "Na questão 8, criamos uma Árvore de Decisão para prever a qualidade do sono a partir de seis atributos: consumo de café, cafeína, idade, IMC, frequência cardíaca e atividade física. O `ID` ficou de fora.
+> "Na questão 8, treinamos uma Árvore de Decisão para prever a qualidade do sono com seis atributos, entre eles café, idade e IMC. Separamos 80% dos dados para treino e 20% para teste.
 >
-> Separamos 80% dos dados para treino e 20% para teste, de forma estratificada. A árvore sem limite de profundidade acertou 100% no treino e só 38,9% no teste, um caso claro de overfitting. Limitando a profundidade a 3, a acurácia no teste foi de 56,40%.
+> A árvore sem limite acertou 100% no treino e só 38,9% no teste: overfitting. Limitando a profundidade a 3, chegou a 56,4%. Mas prever sempre `Good`, a classe mais comum, já acerta 56,4%. O modelo empata com o chute, porque a qualidade do sono depende das horas de sono, que não estão entre os atributos do enunciado.
 >
-> Parece razoável, mas não é: prever sempre `Good`, a classe mais comum, já acerta 56,37%. Nosso modelo empata com o chute. O motivo é o que o Pedro mostrou: a qualidade do sono depende das horas de sono, que não estão entre os seis atributos pedidos no enunciado.
+> Na questão 10, usamos só os 4.059 registros com `Health_Issues` preenchido. O IMC sobe com a gravidade, de 24 para 27 e 32. O café, não: o grupo `Severe` consome menos que o `Mild`, e tem só 17 pessoas. Não podemos afirmar que o café causa problemas de saúde: associação não é causalidade, e os dados são sintéticos.
 >
-> Na questão 10, analisamos só os 4.059 registros com `Health_Issues` preenchido. São 3.579 `Mild`, 463 `Moderate` e apenas 17 `Severe`. O IMC sobe com a gravidade, de 24,4 para 27,3 e 32,0. A frequência cardíaca e a proporção de fumantes sobem pouco. Já o café não segue esse padrão: o grupo `Severe` consome menos, 2,49, do que o `Mild`, 2,69.
->
-> Então não podemos afirmar que o café causa problemas de saúde. Associação não é causalidade, não há tendência crescente, o grupo `Severe` tem só 17 pessoas e os dados são sintéticos.
->
-> Por fim, a LGPD. Oito das 16 colunas são dados sensíveis de saúde. Remover o `ID` não anonimiza: combinando idade, gênero, país e ocupação, 89% dos registros ficam em grupos com menos de cinco pessoas, e 3.084 são únicos.
->
-> Aplicamos duas medidas: generalização, trocando a idade exata por faixas etárias, e supressão dos registros que continuavam em grupos pequenos. O risco caiu de 89% para zero, preservando 97,6% dos registros.
+> Por fim, a LGPD. Oito das 16 colunas são dados sensíveis de saúde. Remover o `ID` não anonimiza: combinando idade, gênero, país e ocupação, 89% dos registros ficam em grupos com menos de cinco pessoas. Trocamos a idade por faixas etárias e suprimimos os grupos pequenos: o risco caiu para zero, preservando 97,6% dos registros.
 >
 > Com os dados tratados, o Rodriggo apresenta as hipóteses que testamos."
 
-**Números-chave:** treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · `Caffeine_mg` com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
+#### Números-chave
 
-**Perguntas prováveis**
+treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · `Caffeine_mg` com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
+
+#### Perguntas prováveis
 
 | Pergunta | Resposta |
 |---|---|
@@ -492,7 +513,7 @@ pd.crosstab(df["Stress_Level"], df["Sleep_Quality"])
 | Por que a última faixa etária vai de 45 a 80? | Há só 185 registros acima de 60 anos. Com uma faixa separada, a supressão eliminava todos os idosos. Juntar reduz a precisão, mas não apaga um grupo. |
 | Por que k = 5? | É um valor de referência comum e está na célula de configuração como `K_ANONIMATO`. Aumentar o k protege mais e descarta mais registros. |
 
-**Alteração de código para treinar**
+#### Código para treinar
 
 ```python
 # Mudar a profundidade da árvore
@@ -514,15 +535,21 @@ df_saude.groupby("Health_Issues", observed=True)["Age"].mean().round(2)
 medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 ```
 
-**Passagem:** "Com os dados tratados, o Rodriggo apresenta as hipóteses que testamos."
+#### Passagem
+
+"Com os dados tratados, o Rodriggo apresenta as hipóteses que testamos."
 
 ---
 
 ### 3.5 Rodriggo Miranda — Hipóteses H1 a H4, cuidados e conclusão
 
-**O que você apresenta:** as quatro hipóteses do grupo, cada uma com enunciado, análise, resultado e conclusão, e o fechamento do trabalho. Você também é o apoio técnico nas perguntas de código.
+#### O que você apresenta
 
-**O que estudar no notebook:** células 107 a 121.
+as quatro hipóteses do grupo, cada uma com enunciado, análise, resultado e conclusão, e o fechamento do trabalho. Você também é o apoio técnico nas perguntas de código.
+
+#### O que estudar no notebook
+
+células 107 a 121.
 
 | Hipótese | Função | O que faz |
 |---|---|---|
@@ -534,7 +561,7 @@ medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 | H3 | `pivot_table(index="Sleep_Quality", columns="Consumo", ...)` | Taxa de problemas dentro de cada estrato |
 | H4 | `stats.f_oneway(grupo1, grupo2, grupo3, ...)` | ANOVA: compara a média de três ou mais grupos |
 
-**Conceitos do seu bloco**
+#### Conceitos do seu bloco
 
 - **Hipótese:** afirmação testável. Estrutura usada: enunciado → dados → análise → resultado → conclusão.
 - **p-valor:** probabilidade de observar uma diferença daquele tamanho se não houvesse associação. Abaixo de 0,05, a diferença é estatisticamente significativa.
@@ -546,23 +573,23 @@ medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 - **Variável mediadora e estratificação:** na H3, o sono fica entre o café e a saúde. Ao comparar pessoas com a mesma qualidade de sono, a diferença por consumo de café some.
 - **Efeito de limiar × efeito contínuo:** degrau (piora de uma vez ao passar de um valor) ou rampa (piora aos poucos).
 
-**Fala sugerida (cerca de 3 min)**
+#### Fala sugerida (2 min 10)
 
-> "Com base na análise exploratória, formulamos quatro hipóteses e testamos cada uma com a mesma estrutura: enunciado, dados, análise, resultado e conclusão.
+> "Testamos quatro hipóteses, todas com a mesma estrutura: enunciado, análise, resultado e conclusão.
 >
-> Hipótese 1: mais café está associado a menos horas de sono. A correlação é −0,19, com p menor que 0,001. Na regressão, controlando idade, IMC, atividade física, fumo e álcool, cada unidade a mais de café corresponde a cerca de 10 minutos a menos de sono. A média cai de 6,96 horas, em quem consome até uma unidade, para 6,12, em quem passa de cinco. Hipótese confirmada, mas com efeito pequeno: o café explica só 3,6% da variação do sono.
+> Hipótese 1: mais café está associado a menos sono. A correlação é −0,19, e na regressão, controlando idade, IMC e hábitos, cada unidade de café corresponde a cerca de 10 minutos a menos de sono. Confirmada, mas com efeito pequeno: o café explica 3,6% da variação do sono.
 >
-> Hipótese 2: passar de 400 miligramas de cafeína por dia marca uma piora clara. Quem passa de 400 dorme menos, 6,24 contra 6,69 horas, e tem mais registros de problemas de saúde, 49,7% contra 39,3%. Mas, olhando por faixas, a piora é gradual: é uma rampa, não um degrau. Hipótese parcialmente confirmada.
+> Hipótese 2: passar de 400 miligramas de cafeína por dia marca uma piora clara. Quem passa dorme menos e tem mais problemas de saúde registrados, 50% contra 39%. Mas a piora é gradual: é uma rampa, não um degrau. Parcialmente confirmada.
 >
-> Hipótese 3: o café só se associa à saúde por meio do sono. Sem controle, a taxa de problemas sobe de 37% para 46% entre quem consome menos e mais de três unidades. Mas, comparando pessoas com a mesma qualidade de sono, a diferença desaparece: em `Good`, 14,9% contra 14,2%. Hipótese confirmada: a associação entre café e saúde passa pelo sono.
+> Hipótese 3: o café só se associa à saúde por meio do sono. No geral, a taxa de problemas sobe de 37% para 46% com mais café. Comparando pessoas com a mesma qualidade de sono, a diferença desaparece. Confirmada.
 >
-> Hipótese 4: tabagismo, álcool e atividade física influenciam a saúde. Aqui, o resultado surpreende: fumantes e não fumantes têm praticamente a mesma taxa de problemas, 39,8% contra 40,8%, com p de 0,45. O mesmo vale para álcool e atividade física. Hipótese rejeitada. Isso contraria o conhecimento médico e mostra um limite do dataset: o gerador sintético não modelou esses efeitos.
+> Hipótese 4: tabagismo, álcool e atividade física influenciam a saúde. Fumantes e não fumantes têm praticamente a mesma taxa, 40% contra 41%. Rejeitada: o gerador sintético não modelou esses efeitos, o que mostra um limite do dataset.
 >
-> Antes de concluir, os cuidados: os dados são sintéticos, correlação não é causa, quase 60% da coluna de saúde está vazia, alguns grupos são muito pequenos e a unidade do consumo de café não é informada.
+> Os cuidados: os dados são sintéticos, correlação não é causa, quase 60% da coluna de saúde está vazia e alguns grupos são muito pequenos.
 >
-> Nossa conclusão: mais café acompanha menos sono e mais estresse, mas o café, sozinho, não explica os problemas de saúde. E o próprio trabalho mostra por que é preciso conhecer a origem dos dados antes de confiar no que eles dizem. Obrigado. Estamos à disposição para perguntas."
+> Nossa conclusão: mais café acompanha menos sono e mais estresse, mas o café, sozinho, não explica os problemas de saúde. Obrigado. Estamos à disposição para perguntas."
 
-**Números-chave**
+#### Números-chave
 
 | Hipótese | Resultado | Veredito |
 |---|---|---|
@@ -573,7 +600,7 @@ medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 
 **Cuidado com as palavras:** diga "associado a", "acompanha" ou "corresponde a". Evite "o café reduz" e "o café causa". Se o professor notar a palavra "efeito" no notebook, explique que é efeito no sentido estatístico (coeficiente da regressão), não causal.
 
-**Perguntas prováveis**
+#### Perguntas prováveis
 
 | Pergunta | Resposta |
 |---|---|
@@ -591,7 +618,7 @@ medir_risco(df, QUASE_IDENTIFICADORES, k=10)
 | Fizeram muitos testes. Isso não aumenta a chance de falso positivo? | Aumenta, e por isso não tiramos conclusão de um p-valor isolado. Olhamos também o tamanho da diferença. |
 | O que fariam diferente com dados reais? | Buscaríamos a unidade das medidas, a origem dos ausentes, uma base legal para os dados de saúde e um desenho de estudo que permitisse discutir causa. |
 
-**Alteração de código para treinar**
+#### Código para treinar
 
 ```python
 # H2 com outro limite de cafeína
@@ -608,7 +635,9 @@ stats.f_oneway(*[g["Coffee_Intake"] for _, g in df.groupby("Stress_Level", obser
 stats.pearsonr(df["Coffee_Intake"], df["Heart_Rate"])
 ```
 
-**Fechamento:** "Obrigado. Estamos à disposição para perguntas."
+#### Passagem
+
+"Obrigado. Estamos à disposição para perguntas."
 
 ---
 
@@ -616,7 +645,7 @@ stats.pearsonr(df["Coffee_Intake"], df["Heart_Rate"])
 
 1. **Notebook:** rodar Restart & Run All no computador que será usado na apresentação. O notebook não precisa de arquivo `.env`.
 2. **Leitura individual (antes do ensaio):** seção 2 inteira e o próprio bloco.
-3. **Primeira rodada, cronometrada:** cada um apresenta o bloco com os slides. Anotar quem passou do tempo.
+3. **Primeira rodada, cronometrada:** cada um apresenta o bloco com os slides, usando o cronômetro do roteiro individual. O relógio deve marcar 1:30, 3:30, 5:30, 7:40 e 9:50 ao fim de cada bloco. Quem passar do tempo corta frases de apoio, nunca o resultado principal nem a passagem.
 4. **Segunda rodada, perguntas:** quem acabou de apresentar responde a três perguntas do próprio bloco, feitas pelos colegas, e a uma da seção 2.7.
 5. **Terceira rodada, código:** cada um faz uma das alterações indicadas no próprio bloco, em célula nova, e explica o resultado.
 6. **Troca de blocos:** cada um explica em uma frase o resultado principal do bloco de outro colega. O professor pode perguntar fora da ordem.

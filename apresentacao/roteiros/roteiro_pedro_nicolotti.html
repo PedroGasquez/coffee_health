@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro · Pedro Nicolotti · Coffee &amp; Health</title>
+<style>
+:root{
+  --fundo:#faf6f0; --papel:#ffffff; --texto:#2a1f17; --suave:#6f6156; --linha:#e6dccf;
+  --cafe:#8a5a2b; --cafe-forte:#6b4320; --creme:#f3e6d3; --ok:#2f7d4f; --ok-fundo:#e3f3e8;
+  --alerta:#b7791f; --alerta-fundo:#fbf0d9; --erro:#b23b2e; --erro-fundo:#fbe4e0;
+  --codigo:#f4eee6; --sombra:0 1px 2px rgba(42,31,23,.06),0 4px 14px rgba(42,31,23,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --fundo:#16110d; --papel:#211a14; --texto:#f3e9dc; --suave:#b3a595; --linha:#3a2e24;
+    --cafe:#e0a458; --cafe-forte:#f4c97a; --creme:#2c2119; --ok:#7fb685; --ok-fundo:#1f2e22;
+    --alerta:#e0a458; --alerta-fundo:#33281a; --erro:#e2644f; --erro-fundo:#3a211d;
+    --codigo:#1b1510; --sombra:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--cafe)}
+code{background:var(--codigo);border-radius:5px;padding:1px 5px;font:.9em Consolas,"Cascadia Mono",Menlo,monospace}
+pre{background:var(--codigo);border:1px solid var(--linha);border-radius:10px;padding:14px;overflow-x:auto;margin:0}
+pre code{background:none;padding:0;font-size:13.5px;line-height:1.5}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.6rem} h2{font-size:1.25rem} h3{font-size:1.05rem} h4{font-size:1rem}
+p{margin:0 0 .8em} ul,ol{margin:0 0 .8em;padding-left:1.3em} li{margin:.25em 0}
+blockquote{margin:0 0 .8em;padding:.2em 0 .2em 1em;border-left:4px solid var(--cafe);color:var(--texto)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cafe);outline-offset:2px}
+.pagina{max-width:920px;margin:0 auto;padding:0 16px 64px}
+
+/* cabeçalho */
+.topo{padding:24px 0 12px}
+.topo .rotulo{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cafe);font-weight:700}
+.topo h1{margin:.2em 0 .15em}
+.topo .bloco{color:var(--suave);margin:0}
+.fatos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fato{background:var(--papel);border:1px solid var(--linha);border-radius:99px;padding:5px 12px;font-size:.88rem}
+.fato b{color:var(--cafe-forte)}
+
+/* abas */
+.abas{position:sticky;top:0;z-index:5;background:var(--fundo);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--linha);scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;border:1px solid var(--linha);background:var(--papel);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.abas button[aria-selected="true"]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+@media (prefers-color-scheme:dark){.abas button[aria-selected="true"]{color:#16110d}}
+.painel{padding-top:22px}
+.painel[hidden]{display:none}
+.painel>h2{margin-bottom:.8em}
+.titulo-impressao{display:none}
+
+/* cartões */
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:18px;box-shadow:var(--sombra);margin-bottom:16px}
+.cartao>:last-child{margin-bottom:0}
+.grade{display:grid;gap:16px}
+@media (min-width:720px){.grade.duas{grid-template-columns:1fr 1fr}}
+.destaque{background:var(--creme);border-color:transparent}
+.passagem{font-size:1.05rem;font-weight:600}
+.dica{color:var(--suave);font-size:.9rem}
+.tabela{overflow-x:auto;margin-bottom:.8em}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--linha);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.slides{list-style:none;padding:0;margin:0;counter-reset:s}
+.slides li{counter-increment:s;padding:6px 0 6px 34px;position:relative;border-bottom:1px dashed var(--linha)}
+.slides li:last-child{border-bottom:0}
+.slides li::before{content:counter(s);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--creme);color:var(--cafe-forte);font-size:.78rem;font-weight:700;display:grid;place-items:center}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.checklist li:last-child label{border-bottom:0}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--cafe);flex:none}
+.checklist input:checked+span{color:var(--suave);text-decoration:line-through}
+.barra{height:8px;border-radius:99px;background:var(--creme);overflow:hidden;margin:10px 0 4px}
+.barra i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+
+/* ensaio */
+.relogio{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.tempo{font:700 2.6rem/1 Consolas,"Cascadia Mono",Menlo,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tempo small{font-size:1rem;color:var(--suave);font-weight:400}
+.estado{font-weight:700;border-radius:99px;padding:4px 12px;font-size:.85rem;background:var(--ok-fundo);color:var(--ok)}
+.estado.atencao{background:var(--alerta-fundo);color:var(--alerta)}
+.estado.estourou{background:var(--erro-fundo);color:var(--erro)}
+.barra.tempo-barra i{background:var(--ok)}
+.barra.tempo-barra.atencao i{background:var(--alerta)}
+.barra.tempo-barra.estourou i{background:var(--erro)}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--linha);background:var(--papel);border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.principal{background:var(--cafe);border-color:var(--cafe);color:#fff}
+@media (prefers-color-scheme:dark){.btn.principal{color:#16110d}}
+.btn.ok{background:var(--ok-fundo);border-color:transparent;color:var(--ok)}
+.btn.rever{background:var(--alerta-fundo);border-color:transparent;color:var(--alerta)}
+.btn[aria-pressed="true"]{background:var(--creme);border-color:var(--cafe)}
+.fala{list-style:none;padding:0;margin:0}
+.fala li{border:1px solid var(--linha);border-left:5px solid var(--linha);background:var(--papel);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:1.08rem;line-height:1.65;cursor:pointer;transition:opacity .2s}
+.fala li .meta{display:block;font-size:.76rem;color:var(--suave);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.fala.rodando li{opacity:.45}
+.fala.rodando li.atual{opacity:1;border-left-color:var(--cafe);box-shadow:var(--sombra)}
+.fala.rodando li.dito{opacity:.3}
+.fala.memoria li:not(.aberto) .resto{display:none}
+.fala.memoria li:not(.aberto) .deixa::after{content:" …";color:var(--suave)}
+.resultado{margin-top:10px;font-size:.92rem;color:var(--suave)}
+
+/* cartões de pergunta */
+.baralhos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.carta{min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;cursor:pointer}
+.carta .tipo{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cafe);font-weight:700}
+.carta .pergunta{font-size:1.2rem;font-weight:600;line-height:1.4}
+.carta .resposta{border-top:1px dashed var(--linha);padding-top:12px;text-align:left;font-size:1.02rem}
+.carta .toque{color:var(--suave);font-size:.88rem}
+.placar{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--suave);margin-bottom:6px}
+
+/* dobras do conhecimento comum */
+.dobra{border:1px solid var(--linha);border-radius:12px;background:var(--papel);margin-bottom:10px;overflow:hidden}
+.dobra>button{width:100%;text-align:left;border:0;background:none;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.dobra>button::after{content:"+";color:var(--cafe);font-weight:700}
+.dobra>button[aria-expanded="true"]::after{content:"–"}
+.dobra-corpo{padding:0 16px 14px}
+.dobra-corpo[hidden]{display:none}
+.copiar{float:right;margin:8px;border:1px solid var(--linha);background:var(--papel);border-radius:8px;padding:3px 10px;font-size:.8rem}
+.bloco-codigo{position:relative;margin-bottom:.8em}
+.so-impressao{display:none}
+.rodape{margin-top:32px;color:var(--suave);font-size:.85rem;text-align:center}
+
+/* impressão e PDF: tudo aberto, sem controles */
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  :root{--fundo:#fff;--papel:#fff;--texto:#000;--suave:#444;--linha:#bbb;--cafe:#6b4320;--cafe-forte:#4a2e15;--creme:#f1e8dc;--codigo:#f3f3f3;--sombra:none}
+  body{font-size:10.5pt;line-height:1.45;background:#fff}
+  .pagina{max-width:none;padding:0}
+  .abas,.botoes,.baralhos,.copiar,.so-tela,.dica.so-tela,.rodape .so-tela{display:none!important}
+  .painel,.painel[hidden],.dobra-corpo,.dobra-corpo[hidden]{display:block!important}
+  .painel{padding-top:10pt}
+  #p-comum{break-before:page}
+  .titulo-impressao{display:block}
+  .so-impressao{display:block}
+  .cartao{box-shadow:none;break-inside:avoid;padding:10pt;margin-bottom:8pt}
+  .dobra{border:0;margin:0}
+  .dobra>button{padding:8pt 0 2pt;font-size:11.5pt}
+  .dobra>button::after{content:""}
+  .dobra-corpo{padding:0}
+  .fala li,.fala.rodando li,.fala.rodando li.dito{opacity:1;border:0;border-left:3pt solid var(--cafe);border-radius:0;padding:2pt 0 2pt 8pt;font-size:11.5pt;break-inside:avoid}
+  .fala.memoria li:not(.aberto) .resto{display:inline}
+  .fala.memoria li:not(.aberto) .deixa::after{content:""}
+  .tabela{overflow:visible}
+  table{font-size:9.5pt} tr{break-inside:avoid}
+  pre{white-space:pre-wrap;break-inside:avoid} pre code{font-size:9pt}
+  h2,h3,h4{break-after:avoid}
+  .grade.duas{grid-template-columns:1fr 1fr}
+  .checklist input{width:11pt;height:11pt}
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="topo">
+  <div class="rotulo">Coffee &amp; Health · Roteiro individual · Bloco 4 de 5</div>
+  <h1>Pedro Henrique Nicolotti Marcondes da Silveira</h1>
+  <p class="bloco">Machine Learning (Q8), saúde (Q10) e LGPD</p>
+  <div class="fatos">
+    <span class="fato">Tempo de fala: <b>2 min 10</b></span>
+    <span class="fato">Você fala de <b>5:30</b> a <b>7:40</b></span>
+    <span class="fato">Antes: <b>Pedro Gasquez</b></span>
+    <span class="fato">Depois: <b>Rodriggo</b></span>
+    <span class="fato">Apresentação inteira: <b>9 min 50</b></span>
+  </div>
+</header>
+
+<nav class="abas" role="tablist" aria-label="Seções do roteiro">
+  <button role="tab" aria-selected="true" aria-controls="p-bloco" id="a-bloco">Meu bloco</button>
+  <button role="tab" aria-selected="false" aria-controls="p-fala" id="a-fala">Ensaiar a fala</button>
+  <button role="tab" aria-selected="false" aria-controls="p-estudo" id="a-estudo">Estudar</button>
+  <button role="tab" aria-selected="false" aria-controls="p-perguntas" id="a-perguntas">Perguntas</button>
+  <button role="tab" aria-selected="false" aria-controls="p-comum" id="a-comum">Todos precisam saber</button>
+</nav>
+
+<main>
+<section class="painel" id="p-bloco" role="tabpanel" aria-labelledby="a-bloco">
+  <h2 class="titulo-impressao">1. Meu bloco</h2>
+  <div class="cartao destaque">
+    <h3>O que você apresenta</h3>
+    <p>O modelo de classificação e por que ele não funciona, a análise dos problemas de saúde e o tratamento ético dos dados.</p>
+
+  </div>
+  <div class="grade duas">
+    <div class="cartao">
+      <h3>Seus slides, na ordem</h3>
+      <ol class="slides"><li>Problemas de saúde: o culpado não é o café</li><li>cartão &quot;LGPD e ética&quot; de &quot;Antes de tirar conclusões</li></ol>
+    </div>
+    <div class="cartao">
+      <h3>No notebook</h3>
+      <p>Células 72 a 80 e 87 a 106</p>
+      <h3>Sua passagem</h3>
+      <div class="passagem">&quot;Com os dados tratados, o Rodriggo apresenta as hipóteses que testamos.&quot;</div>
+      <p class="dica">É a última frase do seu bloco: entrega a palavra sem deixar silêncio.</p>
+    </div>
+  </div>
+  <div class="cartao">
+    <h3>Estou pronto?</h3>
+    <div class="barra so-tela"><i id="check-barra"></i></div>
+    <p class="dica so-tela" id="check-texto"></p>
+    <ul class="checklist" id="checklist"><li><label><input type="checkbox"><span>Li a aba “Todos precisam saber” inteira.</span></label></li><li><label><input type="checkbox"><span>Rodei no notebook as células do meu bloco: Células 72 a 80 e 87 a 106.</span></label></li><li><label><input type="checkbox"><span>Ensaiei a fala em voz alta e fiquei dentro de 2 min 10.</span></label></li><li><label><input type="checkbox"><span>Respondi sem olhar a todas as perguntas do meu bloco.</span></label></li><li><label><input type="checkbox"><span>Fiz uma alteração de código em célula nova e expliquei o resultado.</span></label></li><li><label><input type="checkbox"><span>Sei dizer a minha passagem de cor.</span></label></li></ul>
+  </div>
+</section>
+
+<section class="painel" id="p-fala" role="tabpanel" aria-labelledby="a-fala" hidden>
+  <h2 class="titulo-impressao">2. Fala sugerida (2 min 10)</h2>
+  <div class="cartao so-tela">
+    <div class="relogio">
+      <div class="tempo"><span id="cron">0:00</span> <small>de 2:10</small></div>
+      <span class="estado" id="estado">Pronto para começar</span>
+    </div>
+    <div class="barra tempo-barra" id="tempo-barra"><i></i></div>
+    <div class="botoes">
+      <button class="btn principal" id="b-iniciar">Iniciar ensaio</button>
+      <button class="btn" id="b-proximo" disabled>Próximo parágrafo</button>
+      <button class="btn" id="b-zerar">Zerar</button>
+      <button class="btn" id="b-memoria" aria-pressed="false">Modo memória</button>
+    </div>
+    <p class="resultado" id="resultado"></p>
+    <p class="dica">Fale em voz alta. Toque no parágrafo (ou use Espaço / →) ao terminar cada um: o roteiro mostra se você está no ritmo. No modo memória, só o começo de cada parágrafo aparece.</p>
+  </div>
+  <ol class="fala" id="fala"><li><span class="meta">Parágrafo 1 · cerca de 20 s</span><span class="deixa">Na questão 8, treinamos uma</span><span class="resto"> Árvore de Decisão para prever a qualidade do sono com seis atributos, entre eles café, idade e IMC. Separamos 80% dos dados para treino e 20% para teste.</span></li><li><span class="meta">Parágrafo 2 · cerca de 36 s</span><span class="deixa">A árvore sem limite acertou</span><span class="resto"> 100% no treino e só 38,9% no teste: overfitting. Limitando a profundidade a 3, chegou a 56,4%. Mas prever sempre <code>Good</code>, a classe mais comum, já acerta 56,4%. O modelo empata com o chute, porque a qualidade do sono depende das horas de sono, que não estão entre os atributos do enunciado.</span></li><li><span class="meta">Parágrafo 3 · cerca de 35 s</span><span class="deixa">Na questão 10, usamos só</span><span class="resto"> os 4.059 registros com <code>Health_Issues</code> preenchido. O IMC sobe com a gravidade, de 24 para 27 e 32. O café, não: o grupo <code>Severe</code> consome menos que o <code>Mild</code>, e tem só 17 pessoas. Não podemos afirmar que o café causa problemas de saúde: associação não é causalidade, e os dados são sintéticos.</span></li><li><span class="meta">Parágrafo 4 · cerca de 33 s</span><span class="deixa">Por fim, a LGPD. Oito</span><span class="resto"> das 16 colunas são dados sensíveis de saúde. Remover o <code>ID</code> não anonimiza: combinando idade, gênero, país e ocupação, 89% dos registros ficam em grupos com menos de cinco pessoas. Trocamos a idade por faixas etárias e suprimimos os grupos pequenos: o risco caiu para zero, preservando 97,6% dos registros.</span></li><li><span class="meta">Parágrafo 5 · cerca de 7 s</span><span class="deixa">Com os dados tratados, o</span><span class="resto"> Rodriggo apresenta as hipóteses que testamos.</span></li></ol>
+  <p class="dica">219 palavras · pede um ritmo de cerca de 101 palavras por minuto, o de uma fala calma. Se passar do tempo, corte frases de apoio, nunca o resultado principal nem a passagem.</p>
+</section>
+
+<section class="painel" id="p-estudo" role="tabpanel" aria-labelledby="a-estudo" hidden>
+  <h2 class="titulo-impressao">3. Para estudar</h2>
+  <div class="cartao"><h3>O que estudar no notebook</h3><p>células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+  <th>Trecho</th>
+  <th>Função</th>
+  <th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Q8</td>
+  <td><code>train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)</code></td>
+  <td>Separa 8.000 registros para treino e 2.000 para teste, mantendo a proporção das classes</td>
+</tr>
+<tr>
+  <td>Q8</td>
+  <td><code>DecisionTreeClassifier(max_depth=3)</code> e <code>.fit</code></td>
+  <td>Cria e treina a árvore</td>
+</tr>
+<tr>
+  <td>Q8</td>
+  <td><code>.predict</code> e <code>accuracy_score</code></td>
+  <td>Prevê e mede o percentual de acerto</td>
+</tr>
+<tr>
+  <td>Q8</td>
+  <td><code>classification_report</code>, <code>ConfusionMatrixDisplay</code></td>
+  <td>Acerto por classe e matriz de confusão</td>
+</tr>
+<tr>
+  <td>Q8</td>
+  <td><code>feature_importances_</code></td>
+  <td>Peso de cada atributo na decisão</td>
+</tr>
+<tr>
+  <td>Q10</td>
+  <td><code>df[df[&quot;Health_Issues&quot;] != &quot;Não informado&quot;]</code></td>
+  <td>Filtra só os registros preenchidos</td>
+</tr>
+<tr>
+  <td>Q10</td>
+  <td><code>pd.crosstab(..., normalize=&quot;index&quot;) * 100</code></td>
+  <td>Percentual de fumantes dentro de cada categoria</td>
+</tr>
+<tr>
+  <td>LGPD</td>
+  <td><code>groupby(colunas).size()</code></td>
+  <td>Tamanho de cada grupo de quase-identificadores</td>
+</tr>
+<tr>
+  <td>LGPD</td>
+  <td><code>pd.cut(df[&quot;Age&quot;], bins=FAIXAS_ETARIAS)</code></td>
+  <td>Transforma idade exata em faixa etária</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+  <div class="cartao"><h3>Conceitos do seu bloco</h3><ul>
+<li><strong>Árvore de Decisão:</strong> sequência de perguntas do tipo &quot;cafeína maior que X?&quot;, que termina numa classe prevista.</li>
+<li><strong>Atributos (X) e alvo (y):</strong> X são as seis colunas usadas para prever; y é <code>Sleep_Quality</code>.</li>
+<li><strong><code>stratify=y</code>:</strong> garante a mesma proporção de <code>Poor</code>, <code>Fair</code>, <code>Good</code> e <code>Excellent</code> no treino e no teste.</li>
+<li><strong>Overfitting:</strong> a árvore sem limite de profundidade acerta 100% no treino e 38,90% no teste; ela decorou em vez de aprender.</li>
+<li><strong>Poda (<code>max_depth=3</code>):</strong> limitar a profundidade reduz o overfitting.</li>
+<li><strong>Baseline:</strong> o resultado de um &quot;modelo&quot; trivial. Prever sempre <code>Good</code> acerta 56,37%. Um modelo só é útil se superar isso.</li>
+<li><strong>Matriz de confusão:</strong> linhas são as classes reais, colunas são as previstas; a diagonal são os acertos.</li>
+<li><strong>Quase-identificador:</strong> dado que sozinho não identifica, mas combinado identifica (<code>Age</code>, <code>Gender</code>, <code>Country</code>, <code>Occupation</code>).</li>
+<li><strong>k-anonimato:</strong> cada combinação de quase-identificadores deve aparecer em pelo menos k registros. Usamos k = 5.</li>
+<li><strong>Generalização e supressão:</strong> trocar o valor exato por uma faixa; retirar os registros que continuam em grupos pequenos.</li>
+</ul>
+</div>
+  <div class="cartao destaque"><h3>Números-chave</h3><p>treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · <code>Caffeine_mg</code> com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.</p>
+</div>
+  <div class="cartao"><h3>Código para treinar</h3>
+    <p class="dica">O professor pode pedir uma alteração na hora. Faça em uma célula nova, execute e leia o resultado em voz alta.</p>
+    <div class="bloco-codigo"><button class="copiar so-tela" type="button">Copiar</button><pre><code class="language-python"># Mudar a profundidade da árvore
+modelo = DecisionTreeClassifier(max_depth=5, random_state=RANDOM_STATE).fit(X_train, y_train)
+accuracy_score(y_test, modelo.predict(X_test))          # cerca de 0,558
+
+# Incluir Sleep_Hours nos atributos
+X2 = df[ATRIBUTOS_Q8 + [&quot;Sleep_Hours&quot;]]
+X2_train, X2_test, y2_train, y2_test = train_test_split(
+    X2, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+)
+modelo2 = DecisionTreeClassifier(max_depth=3, random_state=RANDOM_STATE).fit(X2_train, y2_train)
+accuracy_score(y2_test, modelo2.predict(X2_test))       # cerca de 0,97
+
+# Q10 com outra coluna
+df_saude.groupby(&quot;Health_Issues&quot;, observed=True)[&quot;Age&quot;].mean().round(2)
+
+# Risco de reidentificação com outro k
+medir_risco(df, QUASE_IDENTIFICADORES, k=10)
+</code></pre></div>
+
+  </div>
+</section>
+
+<section class="painel" id="p-perguntas" role="tabpanel" aria-labelledby="a-perguntas" hidden>
+  <h2 class="titulo-impressao">4. Perguntas prováveis</h2>
+  <div class="so-tela">
+    <div class="baralhos" id="baralhos"></div>
+    <div class="placar" id="placar"></div>
+    <div class="barra"><i id="cartas-barra"></i></div>
+    <div class="cartao carta" id="carta" tabindex="0" role="button" aria-live="polite"></div>
+    <div class="botoes">
+      <button class="btn rever" id="b-rever">Preciso revisar</button>
+      <button class="btn ok" id="b-sei">Sabia</button>
+      <button class="btn" id="b-embaralhar">Embaralhar</button>
+      <button class="btn" id="b-so-rever" aria-pressed="false">Só as que preciso revisar</button>
+      <button class="btn" id="b-limpar">Recomeçar</button>
+    </div>
+    <p class="dica">Responda em voz alta antes de virar a carta. Seu progresso fica salvo neste navegador.</p>
+  </div>
+  <div class="so-impressao">
+    <h3>Do seu bloco</h3>
+    <div class="tabela"><table>
+<thead>
+<tr>
+  <th>Pergunta</th>
+  <th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Por que separar treino e teste?</td>
+  <td>Para avaliar o modelo em dados que ele nunca viu. Avaliar no próprio treino mede memória, não aprendizado.</td>
+</tr>
+<tr>
+  <td>O que é overfitting?</td>
+  <td>O modelo se ajusta demais ao treino, inclusive ao ruído, e erra em dados novos. Vimos 100% no treino e 38,9% no teste.</td>
+</tr>
+<tr>
+  <td>Uma acurácia de 56% é boa?</td>
+  <td>Não. É igual à de prever sempre <code>Good</code>. O modelo não aprendeu nada útil.</td>
+</tr>
+<tr>
+  <td>Como melhorar o modelo?</td>
+  <td>Incluindo <code>Sleep_Hours</code>: a acurácia no teste vai para cerca de 97%. Não usamos porque o enunciado define os seis atributos, e porque seria quase &quot;entregar a resposta&quot;.</td>
+</tr>
+<tr>
+  <td>Por que <code>random_state=42</code>?</td>
+  <td>Fixa o sorteio para o resultado ser reproduzível. O 42 é convenção; qualquer número serviria.</td>
+</tr>
+<tr>
+  <td>Por que <code>Caffeine_mg</code> e <code>Coffee_Intake</code> juntos, se são redundantes?</td>
+  <td>O enunciado pede os dois. A árvore usa praticamente só um deles, por isso a importância se concentra na cafeína.</td>
+</tr>
+<tr>
+  <td>Por que não usar o <code>ID</code> como atributo?</td>
+  <td>É um número sequencial sem relação com o sono; o modelo poderia decorar registros por ele.</td>
+</tr>
+<tr>
+  <td>O percentual de fumantes em <code>Severe</code> é confiável?</td>
+  <td>Pouco. Com 17 pessoas, um fumante a mais muda o percentual em quase 6 pontos.</td>
+</tr>
+<tr>
+  <td>Por que tratar LGPD se os dados são sintéticos?</td>
+  <td>Porque a mesma estrutura, coletada de pessoas reais, estaria sujeita à lei. Mostramos como o projeto se comportaria.</td>
+</tr>
+<tr>
+  <td>Qual a diferença entre anonimização e pseudonimização?</td>
+  <td>Na pseudonimização, troca-se o identificador por um código e ainda é possível voltar à pessoa com uma chave. Na anonimização, isso não é mais possível, e o dado deixa de ser pessoal (art. 12).</td>
+</tr>
+<tr>
+  <td>Qual base legal permitiria tratar esses dados?</td>
+  <td>Por serem dados de saúde, uma das hipóteses do art. 11, como consentimento específico do titular ou estudo por órgão de pesquisa, com anonimização sempre que possível.</td>
+</tr>
+<tr>
+  <td>Por que a última faixa etária vai de 45 a 80?</td>
+  <td>Há só 185 registros acima de 60 anos. Com uma faixa separada, a supressão eliminava todos os idosos. Juntar reduz a precisão, mas não apaga um grupo.</td>
+</tr>
+<tr>
+  <td>Por que k = 5?</td>
+  <td>É um valor de referência comum e está na célula de configuração como <code>K_ANONIMATO</code>. Aumentar o k protege mais e descarta mais registros.</td>
+</tr>
+</tbody>
+</table></div>
+
+  </div>
+</section>
+
+<section class="painel" id="p-comum" role="tabpanel" aria-labelledby="a-comum" hidden>
+  <h2 class="titulo-impressao">5. Conhecimento comum (todos precisam saber)</h2>
+  <p class="dica so-tela">O professor pode perguntar qualquer item daqui a qualquer integrante. As perguntas e os números também estão nos cartões da aba Perguntas.</p>
+  <div class="dobra"><button type="button" aria-expanded="true">2.1 O projeto em 30 segundos</button><div class="dobra-corpo"><blockquote>
+<p>&quot;Analisamos um conjunto de dados <strong>sintético</strong> com 10 mil pessoas para investigar como o consumo de café se relaciona com sono, estresse e saúde. Fizemos a carga do CSV, verificamos a qualidade dos dados, tratamos os valores ausentes num fluxo ETL, respondemos às dez questões do enunciado com análise exploratória, avaliamos os riscos de LGPD e testamos quatro hipóteses. A conclusão é que mais café acompanha menos sono, mas o café sozinho não explica os problemas de saúde. E, por serem dados sintéticos, falamos em associação, nunca em causa.&quot;</p>
+</blockquote>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.2 O dataset</button><div class="dobra-corpo" hidden><ul>
+<li>Arquivo: <code>data/synthetic_coffee_health_10000.csv</code>. <strong>10.000 registros</strong>, <strong>16 colunas</strong>, cada linha é uma pessoa.</li>
+<li><strong>Sintético:</strong> foi gerado por computador; nenhuma linha é uma pessoa real. Por isso os resultados mostram como o gerador foi programado, não evidência clínica.</li>
+<li>O CSV <strong>nunca é alterado</strong>. <code>df_original</code> guarda a leitura e <code>df</code> é a cópia de trabalho.</li>
+</ul>
+<div class="tabela"><table>
+<thead>
+<tr>
+  <th>Coluna</th>
+  <th>O que é</th>
+  <th>Tipo estatístico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ID</code></td>
+  <td>Identificador do registro</td>
+  <td>Identificador (removido no ETL)</td>
+</tr>
+<tr>
+  <td><code>Age</code></td>
+  <td>Idade em anos (18 a 80)</td>
+  <td>Numérica discreta</td>
+</tr>
+<tr>
+  <td><code>Gender</code></td>
+  <td><code>Male</code>, <code>Female</code>, <code>Other</code></td>
+  <td>Categórica nominal</td>
+</tr>
+<tr>
+  <td><code>Country</code></td>
+  <td>País (20 países)</td>
+  <td>Categórica nominal</td>
+</tr>
+<tr>
+  <td><code>Coffee_Intake</code></td>
+  <td>Consumo de café; a unidade não está no arquivo</td>
+  <td>Numérica contínua</td>
+</tr>
+<tr>
+  <td><code>Caffeine_mg</code></td>
+  <td>Cafeína em miligramas</td>
+  <td>Numérica contínua</td>
+</tr>
+<tr>
+  <td><code>Sleep_Hours</code></td>
+  <td>Horas de sono (3 a 10)</td>
+  <td>Numérica contínua</td>
+</tr>
+<tr>
+  <td><code>Sleep_Quality</code></td>
+  <td><code>Poor</code> &lt; <code>Fair</code> &lt; <code>Good</code> &lt; <code>Excellent</code></td>
+  <td>Categórica ordinal</td>
+</tr>
+<tr>
+  <td><code>BMI</code></td>
+  <td>Índice de Massa Corporal (IMC)</td>
+  <td>Numérica contínua</td>
+</tr>
+<tr>
+  <td><code>Heart_Rate</code></td>
+  <td>Frequência cardíaca (bpm)</td>
+  <td>Numérica discreta</td>
+</tr>
+<tr>
+  <td><code>Stress_Level</code></td>
+  <td><code>Low</code> &lt; <code>Medium</code> &lt; <code>High</code></td>
+  <td>Categórica ordinal</td>
+</tr>
+<tr>
+  <td><code>Physical_Activity_Hours</code></td>
+  <td>Horas de atividade física; período não informado</td>
+  <td>Numérica contínua</td>
+</tr>
+<tr>
+  <td><code>Health_Issues</code></td>
+  <td><code>Mild</code> &lt; <code>Moderate</code> &lt; <code>Severe</code>; <strong>59,41% ausentes</strong></td>
+  <td>Categórica ordinal</td>
+</tr>
+<tr>
+  <td><code>Occupation</code></td>
+  <td><code>Office</code>, <code>Service</code>, <code>Student</code>, <code>Healthcare</code>, <code>Other</code></td>
+  <td>Categórica nominal</td>
+</tr>
+<tr>
+  <td><code>Smoking</code></td>
+  <td>0 = não, 1 = sim</td>
+  <td>Binária</td>
+</tr>
+<tr>
+  <td><code>Alcohol_Consumption</code></td>
+  <td>0 = não, 1 = sim</td>
+  <td>Binária</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contagem por tipo: 5 contínuas, 2 discretas, 3 nominais, 3 ordinais, 2 binárias e 1 identificador.</p>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.3 Bibliotecas Python</button><div class="dobra-corpo" hidden><div class="tabela"><table>
+<thead>
+<tr>
+  <th>Biblioteca</th>
+  <th>Para que serve</th>
+  <th>Onde aparece no notebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>pandas</code></td>
+  <td>Ler o CSV e manipular tabelas (DataFrame)</td>
+  <td>Tudo: <code>read_csv</code>, <code>groupby</code>, <code>value_counts</code>, <code>describe</code>, <code>corr</code>, <code>crosstab</code>, <code>cut</code></td>
+</tr>
+<tr>
+  <td><code>matplotlib</code></td>
+  <td>Base dos gráficos: figura, eixos, títulos, rótulos</td>
+  <td><code>plt.subplots</code>, <code>ax.bar</code>, <code>ax.hist</code>, <code>ax.set_title</code></td>
+</tr>
+<tr>
+  <td><code>seaborn</code></td>
+  <td>Gráficos estatísticos prontos, construídos sobre o matplotlib</td>
+  <td><code>regplot</code> (Q5), <code>boxplot</code> (Q6, Q7), <code>heatmap</code> (Q9), <code>set_theme</code></td>
+</tr>
+<tr>
+  <td><code>scikit-learn</code></td>
+  <td>Machine Learning</td>
+  <td><code>train_test_split</code>, <code>DecisionTreeClassifier</code>, <code>accuracy_score</code> (Q8), <code>LinearRegression</code> (H1)</td>
+</tr>
+<tr>
+  <td><code>scipy</code></td>
+  <td>Testes estatísticos</td>
+  <td><code>pearsonr</code>, <code>spearmanr</code>, <code>ttest_ind</code>, <code>chi2_contingency</code>, <code>f_oneway</code> (hipóteses)</td>
+</tr>
+<tr>
+  <td><code>pathlib</code></td>
+  <td>Caminhos de arquivo</td>
+  <td><code>Path</code> na célula de configuração</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frase para decorar: <strong>&quot;pandas manipula, matplotlib e seaborn desenham, scikit-learn treina o modelo e scipy testa as hipóteses.&quot;</strong></p>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.4 Conceitos</button><div class="dobra-corpo" hidden><p><strong>Dados e pandas</strong></p>
+<ul>
+<li><strong>DataFrame:</strong> tabela do pandas, com linhas e colunas. <strong>Series:</strong> uma coluna só.</li>
+<li><strong><code>df.shape</code>:</strong> (linhas, colunas). <strong><code>df.dtypes</code>:</strong> tipo de cada coluna. <strong><code>df.head()</code>:</strong> cinco primeiras linhas. <strong><code>df.describe()</code>:</strong> contagem, média, desvio padrão, mínimo, quartis e máximo das colunas numéricas.</li>
+<li><strong>Tipo no pandas × tipo estatístico:</strong> <code>int64</code> é número inteiro, <code>float64</code> é decimal e <code>str</code> é texto. Isso diz como o dado está guardado, não o que ele significa. <code>Smoking</code> é <code>int64</code>, mas é uma variável binária, não uma medida.</li>
+<li><strong><code>groupby</code>:</strong> separa os registros em grupos e calcula algo em cada um. <code>df.groupby(&quot;Gender&quot;)[&quot;Age&quot;].mean()</code> é &quot;média de idade em cada gênero&quot;.</li>
+<li><strong><code>value_counts()</code>:</strong> conta quantas vezes cada valor aparece.</li>
+</ul>
+<p><strong>Estatística descritiva</strong></p>
+<ul>
+<li><strong>Média:</strong> soma dividida pela quantidade. Sensível a valores extremos.</li>
+<li><strong>Mediana:</strong> valor do meio quando os dados estão ordenados. Não é puxada por extremos.</li>
+<li><strong>Média ≈ mediana</strong> indica distribuição equilibrada, sem distorção forte por <em>outliers</em>. É o que acontece em quase todo o dataset.</li>
+<li><strong>Desvio padrão:</strong> quanto os valores se afastam da média, em geral.</li>
+<li><strong>Outlier:</strong> valor muito distante dos demais.</li>
+</ul>
+<p><strong>Qualidade e ETL</strong></p>
+<ul>
+<li><strong>Valor ausente (<code>NaN</code>):</strong> informação não registrada. <strong>Não significa zero nem &quot;sem problema&quot;.</strong></li>
+<li><strong>ETL:</strong> <em>Extract, Transform, Load</em>. Extração (ler o CSV), transformação (cópia, duplicados, ausentes, ordinais, remoção do <code>ID</code>) e carga (o DataFrame limpo <code>df</code>).</li>
+<li><strong>EDA:</strong> análise exploratória de dados; conhecer os dados com tabelas e gráficos antes de concluir qualquer coisa.</li>
+</ul>
+<p><strong>Relações entre variáveis</strong></p>
+<ul>
+<li><strong>Correlação de Pearson (<code>r</code>):</strong> vai de −1 a +1. Perto de +1, as duas sobem juntas; perto de −1, uma sobe e a outra desce; perto de 0, não há relação linear.</li>
+<li><strong>Correlação não é causalidade:</strong> duas coisas variarem juntas não prova que uma causa a outra. Pode haver uma terceira variável por trás, que é o que a H3 mostra com o sono.</li>
+<li><strong>p-valor:</strong> probabilidade de ver uma diferença daquele tamanho se, na verdade, não existisse associação. Abaixo de 0,05, dizemos que é estatisticamente significativa. Com 10 mil registros, diferenças pequenas já ficam significativas, então significativo não quer dizer importante.</li>
+</ul>
+<p><strong>Machine Learning (Q8)</strong></p>
+<ul>
+<li><strong>Classificação:</strong> prever uma categoria. Aqui, a qualidade do sono.</li>
+<li><strong>Treino e teste:</strong> 80% dos dados ensinam o modelo e 20% ficam escondidos para avaliar.</li>
+<li><strong>Acurácia:</strong> percentual de acertos no teste.</li>
+<li><strong>Overfitting:</strong> o modelo decora o treino (100% de acerto) e erra em dados novos (38,9%).</li>
+</ul>
+<p><strong>LGPD</strong></p>
+<ul>
+<li><strong>Dado pessoal:</strong> relacionado a pessoa identificada ou identificável. <strong>Dado sensível:</strong> entre outros, dado de saúde.</li>
+<li><strong>Anonimização:</strong> impedir que o dado seja ligado à pessoa. Tirar o <code>ID</code> não basta.</li>
+</ul>
+<p><strong>Boas práticas do projeto</strong></p>
+<ul>
+<li><strong>Números fixos ficam na célula de configuração</strong>, no início do notebook (semente aleatória, tamanho do teste, top 5, limites das faixas), não espalhados no código. Muda-se num lugar só, e o notebook roda sem nenhum arquivo extra.</li>
+<li><strong><code>RANDOM_STATE=42</code>:</strong> semente que faz o sorteio de treino e teste dar sempre o mesmo resultado.</li>
+<li><strong>Git com branch e pull request:</strong> cada etapa foi feita numa branch <code>feat/</code> ou <code>fix/</code> e revisada antes de entrar na <code>main</code>.</li>
+</ul>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.5 Números que todos devem saber de cor</button><div class="dobra-corpo" hidden><div class="tabela"><table>
+<thead>
+<tr>
+  <th>O quê</th>
+  <th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Registros e colunas</td>
+  <td>10.000 e 16</td>
+</tr>
+<tr>
+  <td>Ausentes em <code>Health_Issues</code></td>
+  <td>5.941 (59,41%); as outras 15 colunas estão completas</td>
+</tr>
+<tr>
+  <td>Duplicados</td>
+  <td>Nenhum</td>
+</tr>
+<tr>
+  <td>Gênero</td>
+  <td><code>Female</code> 50,01% · <code>Male</code> 47,73% · <code>Other</code> 2,26%</td>
+</tr>
+<tr>
+  <td>Idade média</td>
+  <td>cerca de 35 anos</td>
+</tr>
+<tr>
+  <td>Consumo médio de café</td>
+  <td>2,51 (mínimo 0, máximo 8,2)</td>
+</tr>
+<tr>
+  <td>Sono médio</td>
+  <td>6,6 horas</td>
+</tr>
+<tr>
+  <td>Fumantes e consumo de álcool</td>
+  <td>20% e 30%</td>
+</tr>
+<tr>
+  <td>Café × cafeína</td>
+  <td>r = 0,9998; cerca de 95 mg por unidade</td>
+</tr>
+<tr>
+  <td>Café por qualidade do sono</td>
+  <td><code>Poor</code> 2,98 · <code>Excellent</code> 2,05</td>
+</tr>
+<tr>
+  <td>Sono por estresse</td>
+  <td><code>Low</code> 7,25 h · <code>Medium</code> 5,58 h · <code>High</code> 4,45 h</td>
+</tr>
+<tr>
+  <td>Acurácia da árvore (Q8)</td>
+  <td>56,40%, igual a chutar sempre <code>Good</code> (56,37%)</td>
+</tr>
+<tr>
+  <td>Café × horas de sono (H1)</td>
+  <td>r = −0,19; cerca de 10 minutos a menos por unidade</td>
+</tr>
+</tbody>
+</table></div>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.6 O fio da história</button><div class="dobra-corpo" hidden><ol>
+<li>Os dados estão limpos, exceto por uma coluna com quase 60% de vazios.</li>
+<li>As pessoas e os países são muito parecidos entre si no consumo de café.</li>
+<li>Café e cafeína são quase a mesma informação.</li>
+<li>Quem dorme pior e quem está mais estressado bebe mais café.</li>
+<li>Estresse e qualidade do sono, neste dataset, são a mesma informação escrita de dois jeitos.</li>
+<li>O modelo de ML não consegue prever o sono só com café e dados corporais.</li>
+<li>O café não explica os problemas de saúde; o que aparece é o sono no meio do caminho.</li>
+<li>Tudo isso vale para dados sintéticos, com cuidado ético e de LGPD.</li>
+</ol>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.7 Perguntas que qualquer integrante pode receber</button><div class="dobra-corpo" hidden><div class="tabela"><table>
+<thead>
+<tr>
+  <th>Pergunta</th>
+  <th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>O que quer dizer &quot;dataset sintético&quot;?</td>
+  <td>Foi gerado por computador, não coletado de pessoas. Serve para estudo; os padrões refletem as regras do gerador.</td>
+</tr>
+<tr>
+  <td>Então o café causa problema de saúde?</td>
+  <td>Não dá para afirmar. A análise é exploratória, mostra associação, os dados são sintéticos e o grupo <code>Severe</code> até consome menos café que os outros.</td>
+</tr>
+<tr>
+  <td>Por que não preencheram os vazios de <code>Health_Issues</code>?</td>
+  <td>Porque são quase 60% da coluna. Preencher com <code>Mild</code> ou tratar como &quot;sem problema&quot; inventaria informação. Rotulamos como <code>Não informado</code> e, na Q10, filtramos só os preenchidos.</td>
+</tr>
+<tr>
+  <td>Como garantem que o arquivo original não foi alterado?</td>
+  <td>O CSV só é lido. Trabalhamos em <code>df</code>, cópia de <code>df_original</code>, e no fim conferimos que o original continua com os 5.941 ausentes.</td>
+</tr>
+<tr>
+  <td>Qual a diferença entre média e mediana?</td>
+  <td>A média soma e divide; a mediana é o valor central. A mediana não é puxada por extremos. Quando as duas são próximas, não há distorção por <em>outliers</em>.</td>
+</tr>
+<tr>
+  <td>Para que serve a célula de configuração?</td>
+  <td>Reúne os valores fixos do projeto, como a semente e o tamanho do teste, com nome e comentário. Evita números soltos no código e permite mudar tudo num lugar só.</td>
+</tr>
+<tr>
+  <td>Qual a unidade de <code>Coffee_Intake</code>?</td>
+  <td>O arquivo não informa. Como cada unidade equivale a cerca de 95 mg de cafeína, é compatível com xícaras, mas tratamos como &quot;unidade de consumo&quot;.</td>
+</tr>
+<tr>
+  <td>Quem fez o quê?</td>
+  <td>Cada um responde pelo próprio bloco, e todos revisaram o notebook inteiro pelos pull requests.</td>
+</tr>
+<tr>
+  <td>Usaram inteligência artificial?</td>
+  <td>Sim, como apoio, e isso está declarado na seção do documento impresso sobre IA generativa. O grupo revisou e sabe explicar cada trecho.</td>
+</tr>
+</tbody>
+</table></div>
+</div></div><div class="dobra"><button type="button" aria-expanded="false">2.8 Se o professor pedir para alterar o código</button><div class="dobra-corpo" hidden><p>O enunciado avisa que isso pode acontecer. Regras para não se perder:</p>
+<ul>
+<li>Antes da apresentação, rode <strong>Restart &amp; Run All</strong> e confirme que não há erro.</li>
+<li>Para testar algo, <strong>crie uma célula nova</strong> abaixo da original em vez de editar a que funciona.</li>
+<li>Depois de alterar, rode a célula e leia o resultado em voz alta.</li>
+<li>Os valores fixos estão na célula de configuração (seção 2 do notebook). Se alterar uma constante lá, é preciso <strong>executar de novo as células seguintes</strong>. Na hora, é mais rápido redefinir a variável numa célula nova, por exemplo <code>TOP_N_PAISES = 10</code>.</li>
+<li>Ao agrupar por <code>Sleep_Quality</code>, <code>Stress_Level</code> ou <code>Health_Issues</code>, use <code>observed=True</code>.</li>
+</ul>
+<p>Alterações que todos devem conseguir fazer:</p>
+<div class="bloco-codigo"><button class="copiar so-tela" type="button">Copiar</button><pre><code class="language-python">df.head(10)                                   # dez primeiras linhas
+df[&quot;Age&quot;].describe()                          # resumo de uma coluna
+df[&quot;Occupation&quot;].value_counts()               # contagem por categoria
+df.groupby(&quot;Occupation&quot;)[&quot;Coffee_Intake&quot;].mean()   # média por grupo
+df[&quot;Coffee_Intake&quot;].corr(df[&quot;Sleep_Hours&quot;])   # correlação entre duas colunas
+</code></pre></div>
+<hr />
+</div></div>
+</section>
+</main>
+
+<footer class="rodape">
+  Gerado a partir de <code>apresentacao/roteiro_apresentacao.md</code> · <a class="so-tela" href="index.html">Roteiros dos outros integrantes</a>
+</footer>
+</div>
+
+<script type="application/json" id="dados">{"slug": "pedro_nicolotti", "tempo": 130, "palavras": [33, 60, 59, 56, 11], "limiarAtencao": 0.85, "toleranciaRitmo": 5.0, "intervaloRelogio": 250, "cartas": [{"id": "bloco-0", "baralho": "bloco", "p": "Por que separar treino e teste?", "r": "Para avaliar o modelo em dados que ele nunca viu. Avaliar no próprio treino mede memória, não aprendizado."}, {"id": "bloco-1", "baralho": "bloco", "p": "O que é overfitting?", "r": "O modelo se ajusta demais ao treino, inclusive ao ruído, e erra em dados novos. Vimos 100% no treino e 38,9% no teste."}, {"id": "bloco-2", "baralho": "bloco", "p": "Uma acurácia de 56% é boa?", "r": "Não. É igual à de prever sempre <code>Good<\/code>. O modelo não aprendeu nada útil."}, {"id": "bloco-3", "baralho": "bloco", "p": "Como melhorar o modelo?", "r": "Incluindo <code>Sleep_Hours<\/code>: a acurácia no teste vai para cerca de 97%. Não usamos porque o enunciado define os seis atributos, e porque seria quase &quot;entregar a resposta&quot;."}, {"id": "bloco-4", "baralho": "bloco", "p": "Por que <code>random_state=42<\/code>?", "r": "Fixa o sorteio para o resultado ser reproduzível. O 42 é convenção; qualquer número serviria."}, {"id": "bloco-5", "baralho": "bloco", "p": "Por que <code>Caffeine_mg<\/code> e <code>Coffee_Intake<\/code> juntos, se são redundantes?", "r": "O enunciado pede os dois. A árvore usa praticamente só um deles, por isso a importância se concentra na cafeína."}, {"id": "bloco-6", "baralho": "bloco", "p": "Por que não usar o <code>ID<\/code> como atributo?", "r": "É um número sequencial sem relação com o sono; o modelo poderia decorar registros por ele."}, {"id": "bloco-7", "baralho": "bloco", "p": "O percentual de fumantes em <code>Severe<\/code> é confiável?", "r": "Pouco. Com 17 pessoas, um fumante a mais muda o percentual em quase 6 pontos."}, {"id": "bloco-8", "baralho": "bloco", "p": "Por que tratar LGPD se os dados são sintéticos?", "r": "Porque a mesma estrutura, coletada de pessoas reais, estaria sujeita à lei. Mostramos como o projeto se comportaria."}, {"id": "bloco-9", "baralho": "bloco", "p": "Qual a diferença entre anonimização e pseudonimização?", "r": "Na pseudonimização, troca-se o identificador por um código e ainda é possível voltar à pessoa com uma chave. Na anonimização, isso não é mais possível, e o dado deixa de ser pessoal (art. 12)."}, {"id": "bloco-10", "baralho": "bloco", "p": "Qual base legal permitiria tratar esses dados?", "r": "Por serem dados de saúde, uma das hipóteses do art. 11, como consentimento específico do titular ou estudo por órgão de pesquisa, com anonimização sempre que possível."}, {"id": "bloco-11", "baralho": "bloco", "p": "Por que a última faixa etária vai de 45 a 80?", "r": "Há só 185 registros acima de 60 anos. Com uma faixa separada, a supressão eliminava todos os idosos. Juntar reduz a precisão, mas não apaga um grupo."}, {"id": "bloco-12", "baralho": "bloco", "p": "Por que k = 5?", "r": "É um valor de referência comum e está na célula de configuração como <code>K_ANONIMATO<\/code>. Aumentar o k protege mais e descarta mais registros."}, {"id": "todos-0", "baralho": "todos", "p": "O que quer dizer &quot;dataset sintético&quot;?", "r": "Foi gerado por computador, não coletado de pessoas. Serve para estudo; os padrões refletem as regras do gerador."}, {"id": "todos-1", "baralho": "todos", "p": "Então o café causa problema de saúde?", "r": "Não dá para afirmar. A análise é exploratória, mostra associação, os dados são sintéticos e o grupo <code>Severe<\/code> até consome menos café que os outros."}, {"id": "todos-2", "baralho": "todos", "p": "Por que não preencheram os vazios de <code>Health_Issues<\/code>?", "r": "Porque são quase 60% da coluna. Preencher com <code>Mild<\/code> ou tratar como &quot;sem problema&quot; inventaria informação. Rotulamos como <code>Não informado<\/code> e, na Q10, filtramos só os preenchidos."}, {"id": "todos-3", "baralho": "todos", "p": "Como garantem que o arquivo original não foi alterado?", "r": "O CSV só é lido. Trabalhamos em <code>df<\/code>, cópia de <code>df_original<\/code>, e no fim conferimos que o original continua com os 5.941 ausentes."}, {"id": "todos-4", "baralho": "todos", "p": "Qual a diferença entre média e mediana?", "r": "A média soma e divide; a mediana é o valor central. A mediana não é puxada por extremos. Quando as duas são próximas, não há distorção por <em>outliers<\/em>."}, {"id": "todos-5", "baralho": "todos", "p": "Para que serve a célula de configuração?", "r": "Reúne os valores fixos do projeto, como a semente e o tamanho do teste, com nome e comentário. Evita números soltos no código e permite mudar tudo num lugar só."}, {"id": "todos-6", "baralho": "todos", "p": "Qual a unidade de <code>Coffee_Intake<\/code>?", "r": "O arquivo não informa. Como cada unidade equivale a cerca de 95 mg de cafeína, é compatível com xícaras, mas tratamos como &quot;unidade de consumo&quot;."}, {"id": "todos-7", "baralho": "todos", "p": "Quem fez o quê?", "r": "Cada um responde pelo próprio bloco, e todos revisaram o notebook inteiro pelos pull requests."}, {"id": "todos-8", "baralho": "todos", "p": "Usaram inteligência artificial?", "r": "Sim, como apoio, e isso está declarado na seção do documento impresso sobre IA generativa. O grupo revisou e sabe explicar cada trecho."}, {"id": "numeros-0", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Registros e colunas&lt;/b&gt;", "r": "10.000 e 16"}, {"id": "numeros-1", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Ausentes em <code>Health_Issues<\/code>&lt;/b&gt;", "r": "5.941 (59,41%); as outras 15 colunas estão completas"}, {"id": "numeros-2", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Duplicados&lt;/b&gt;", "r": "Nenhum"}, {"id": "numeros-3", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Gênero&lt;/b&gt;", "r": "<code>Female<\/code> 50,01% · <code>Male<\/code> 47,73% · <code>Other<\/code> 2,26%"}, {"id": "numeros-4", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Idade média&lt;/b&gt;", "r": "cerca de 35 anos"}, {"id": "numeros-5", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Consumo médio de café&lt;/b&gt;", "r": "2,51 (mínimo 0, máximo 8,2)"}, {"id": "numeros-6", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Sono médio&lt;/b&gt;", "r": "6,6 horas"}, {"id": "numeros-7", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Fumantes e consumo de álcool&lt;/b&gt;", "r": "20% e 30%"}, {"id": "numeros-8", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Café × cafeína&lt;/b&gt;", "r": "r = 0,9998; cerca de 95 mg por unidade"}, {"id": "numeros-9", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Café por qualidade do sono&lt;/b&gt;", "r": "<code>Poor<\/code> 2,98 · <code>Excellent<\/code> 2,05"}, {"id": "numeros-10", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Sono por estresse&lt;/b&gt;", "r": "<code>Low<\/code> 7,25 h · <code>Medium<\/code> 5,58 h · <code>High<\/code> 4,45 h"}, {"id": "numeros-11", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Acurácia da árvore (Q8)&lt;/b&gt;", "r": "56,40%, igual a chutar sempre <code>Good<\/code> (56,37%)"}, {"id": "numeros-12", "baralho": "numeros", "p": "Qual é o valor? &lt;b&gt;Café × horas de sono (H1)&lt;/b&gt;", "r": "r = −0,19; cerca de 10 minutos a menos por unidade"}]}</script>
+<script>
+(function(){
+'use strict';
+const D=JSON.parse(document.getElementById('dados').textContent);
+const $=id=>document.getElementById(id);
+const CHAVE='roteiro:'+D.slug+':';
+const ler=(k,padrao)=>{try{const v=localStorage.getItem(CHAVE+k);return v===null?padrao:JSON.parse(v)}catch(e){return padrao}};
+const gravar=(k,v)=>{try{localStorage.setItem(CHAVE+k,JSON.stringify(v))}catch(e){}};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* ---------- abas ---------- */
+const abas=[...document.querySelectorAll('.abas button')];
+function abrir(id){
+  abas.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);$(b.getAttribute('aria-controls')).hidden=!on});
+  gravar('aba',id);
+}
+abas.forEach(b=>b.addEventListener('click',()=>{abrir(b.getAttribute('aria-controls'));window.scrollTo({top:document.querySelector('.abas').offsetTop})}));
+const abaSalva=ler('aba','p-bloco'); if($(abaSalva))abrir(abaSalva);
+
+/* ---------- dobras ---------- */
+document.querySelectorAll('.dobra>button').forEach(b=>b.addEventListener('click',()=>{
+  const aberto=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',!aberto);b.nextElementSibling.hidden=aberto;
+}));
+
+/* ---------- copiar código ---------- */
+document.querySelectorAll('.bloco-codigo').forEach(bl=>{
+  const b=bl.querySelector('.copiar');
+  b.addEventListener('click',()=>{
+    const txt=bl.querySelector('code').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}).catch(()=>{b.textContent='Selecione e copie'});
+  });
+});
+
+/* ---------- checklist ---------- */
+const marcados=ler('check',{});
+const caixas=[...document.querySelectorAll('#checklist input')];
+function pintarCheck(){
+  const n=caixas.filter(c=>c.checked).length;
+  $('check-barra').style.width=(n/caixas.length*100)+'%';
+  $('check-texto').textContent=n===caixas.length?'Tudo pronto. Bom ensaio!':n+' de '+caixas.length+' etapas concluídas';
+}
+caixas.forEach((c,i)=>{c.checked=!!marcados[i];c.addEventListener('change',()=>{marcados[i]=c.checked;gravar('check',marcados);pintarCheck()})});
+pintarCheck();
+
+/* ---------- ensaio da fala ---------- */
+const itens=[...document.querySelectorAll('#fala li')], lista=$('fala');
+const alvo=D.tempo, total=D.palavras.reduce((a,b)=>a+b,0);
+const acumulado=D.palavras.map((_,i)=>D.palavras.slice(0,i+1).reduce((a,b)=>a+b,0)/total*alvo);
+let rodando=false, inicio=0, decorrido=0, atual=-1, relogio=null;
+function estadoTempo(s){return s>alvo?'estourou':s>alvo*D.limiarAtencao?'atencao':''}
+function pintarTempo(){
+  const s=rodando?(Date.now()-inicio)/1000:decorrido, e=estadoTempo(s);
+  $('cron').textContent=mmss(s);
+  $('tempo-barra').className='barra tempo-barra '+e;
+  $('tempo-barra').firstElementChild.style.width=Math.min(s/alvo*100,100)+'%';
+  if(rodando){
+    const est=$('estado');est.className='estado '+e;
+    if(e==='estourou')est.textContent='Passou '+Math.round(s-alvo)+' s do tempo';
+    else{
+      const dif=s-(atual>0?acumulado[atual-1]:0), folga=acumulado[atual]-(atual>0?acumulado[atual-1]:0);
+      est.textContent=dif>folga+D.toleranciaRitmo?'Atrasado neste parágrafo':'No ritmo';
+      if(dif>folga+D.toleranciaRitmo&&!e)est.className='estado atencao';
+    }
+  }
+}
+function marcar(){itens.forEach((li,i)=>{li.classList.toggle('atual',i===atual);li.classList.toggle('dito',i<atual)});
+  if(atual>=0&&itens[atual])itens[atual].scrollIntoView({block:'center',behavior:'smooth'})}
+function iniciar(){
+  rodando=true;inicio=Date.now()-decorrido*1000;if(atual<0)atual=0;
+  lista.classList.add('rodando');$('b-iniciar').textContent='Pausar';$('b-proximo').disabled=false;
+  relogio=setInterval(pintarTempo,D.intervaloRelogio);marcar();pintarTempo();
+}
+function pausar(){rodando=false;decorrido=(Date.now()-inicio)/1000;clearInterval(relogio);$('b-iniciar').textContent='Continuar';$('estado').textContent='Pausado';pintarTempo()}
+function zerar(){rodando=false;clearInterval(relogio);decorrido=0;atual=-1;lista.classList.remove('rodando');
+  $('b-iniciar').textContent='Iniciar ensaio';$('b-proximo').disabled=true;$('estado').className='estado';$('estado').textContent='Pronto para começar';marcar();pintarTempo()}
+function concluir(){
+  const s=(Date.now()-inicio)/1000;rodando=false;clearInterval(relogio);decorrido=s;atual=itens.length;marcar();
+  const dentro=s<=alvo;
+  gravar('ultimo',s);
+  const est=$('estado');est.className='estado '+(dentro?'':'estourou');
+  est.textContent=dentro?'Dentro do tempo: '+mmss(s):'Passou '+Math.round(s-alvo)+' s: corte frases de apoio';
+  $('b-iniciar').textContent='Ensaiar de novo';$('b-proximo').disabled=true;lista.classList.remove('rodando');pintarTempo();pintarResultado();
+}
+function proximo(){if(!rodando)return;if(atual>=itens.length-1){concluir();return}atual++;marcar();pintarTempo()}
+function pintarResultado(){
+  const u=ler('ultimo',null);
+  $('resultado').textContent=u===null?'':'Último ensaio: '+mmss(u)+(u<=alvo?' (dentro do tempo)':' (acima do tempo)');
+}
+$('b-iniciar').addEventListener('click',()=>{if(rodando)pausar();else{if(atual>=itens.length)zerar();iniciar()}});
+$('b-proximo').addEventListener('click',proximo);
+$('b-zerar').addEventListener('click',zerar);
+$('b-memoria').addEventListener('click',e=>{const on=lista.classList.toggle('memoria');e.currentTarget.setAttribute('aria-pressed',on);itens.forEach(li=>li.classList.remove('aberto'))});
+itens.forEach((li,i)=>li.addEventListener('click',()=>{
+  if(lista.classList.contains('memoria')&&!li.classList.contains('aberto')){li.classList.add('aberto');return}
+  if(rodando&&i===atual)proximo();
+}));
+pintarResultado();pintarTempo();
+
+/* ---------- cartões de pergunta ---------- */
+const nomes={bloco:'Meu bloco',todos:'Todos precisam saber',numeros:'Números de cor'};
+let baralho=ler('baralho','bloco'), soRever=false, fila=[], pos=0, virada=false;
+const notas=ler('notas',{});
+function cartasDo(b){return D.cartas.filter(c=>c.baralho===b)}
+function montarFila(embaralhar){
+  fila=cartasDo(baralho).filter(c=>!soRever||notas[c.id]==='rever');
+  if(embaralhar)for(let i=fila.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fila[i],fila[j]]=[fila[j],fila[i]]}
+  pos=0;virada=false;
+}
+function pintarBaralhos(){
+  $('baralhos').innerHTML='';
+  Object.keys(nomes).forEach(b=>{
+    const cs=cartasDo(b);if(!cs.length)return;
+    const bt=document.createElement('button');bt.className='btn';bt.setAttribute('aria-pressed',b===baralho);
+    bt.textContent=nomes[b]+' · '+cs.filter(c=>notas[c.id]==='sei').length+'/'+cs.length;
+    bt.addEventListener('click',()=>{baralho=b;gravar('baralho',b);soRever=false;$('b-so-rever').setAttribute('aria-pressed',false);montarFila(false);pintarCartas()});
+    $('baralhos').appendChild(bt);
+  });
+}
+function pintarCartas(){
+  pintarBaralhos();
+  const cs=cartasDo(baralho), sei=cs.filter(c=>notas[c.id]==='sei').length, rever=cs.filter(c=>notas[c.id]==='rever').length;
+  $('placar').innerHTML='';
+  [['Sabia',sei],['Para revisar',rever],['Não vistas',cs.length-sei-rever]].forEach(([t,n])=>{const s=document.createElement('span');s.textContent=t+': '+n;$('placar').appendChild(s)});
+  $('cartas-barra').style.width=(cs.length?sei/cs.length*100:0)+'%';
+  const carta=$('carta');carta.innerHTML='';
+  const fim=pos>=fila.length;
+  $('b-sei').disabled=$('b-rever').disabled=fim||!virada;
+  const linha=(cls,txt,html)=>{const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=txt;else d.textContent=txt;carta.appendChild(d)};
+  if(fim){
+    linha('tipo',nomes[baralho]);
+    linha('pergunta',!fila.length&&soRever?'Nenhuma carta marcada para revisar.':sei===cs.length?'Você domina todas as cartas deste baralho.':'Fim da rodada.');
+    linha('toque',rever?'Ative "Só as que preciso revisar" para repetir as '+rever+' que faltam.':'Escolha outro baralho ou embaralhe para repetir.');
+    return;
+  }
+  const c=fila[pos];
+  linha('tipo',nomes[baralho]+' · carta '+(pos+1)+' de '+fila.length);
+  linha('pergunta',c.p,true);
+  if(virada)linha('resposta',c.r,true);else linha('toque','Responda em voz alta e toque para ver a resposta');
+}
+function virar(){if(pos<fila.length&&!virada){virada=true;pintarCartas()}}
+function avaliar(nota){if(pos>=fila.length||!virada)return;notas[fila[pos].id]=nota;gravar('notas',notas);pos++;virada=false;pintarCartas()}
+$('carta').addEventListener('click',virar);
+$('carta').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();virar()}});
+$('b-sei').addEventListener('click',()=>avaliar('sei'));
+$('b-rever').addEventListener('click',()=>avaliar('rever'));
+$('b-embaralhar').addEventListener('click',()=>{montarFila(true);pintarCartas()});
+$('b-so-rever').addEventListener('click',e=>{soRever=!soRever;e.currentTarget.setAttribute('aria-pressed',soRever);montarFila(false);pintarCartas()});
+$('b-limpar').addEventListener('click',()=>{cartasDo(baralho).forEach(c=>delete notas[c.id]);gravar('notas',notas);montarFila(false);pintarCartas()});
+montarFila(false);pintarCartas();
+
+/* ---------- teclado ---------- */
+addEventListener('keydown',e=>{
+  if(e.target.closest('button,a,input,[role=button]'))return;
+  if(!$('p-fala').hidden&&rodando&&(e.key===' '||e.key==='ArrowRight'||e.key==='ArrowDown')){e.preventDefault();proximo()}
+  else if(!$('p-perguntas').hidden){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();virar()}
+    else if(e.key==='ArrowRight')avaliar('sei');
+    else if(e.key==='ArrowLeft')avaliar('rever');
+  }
+});
+})();
+</script>
+</body>
+</html>

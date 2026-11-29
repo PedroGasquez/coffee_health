@@ -18,7 +18,7 @@ Os resultados indicam associações nos dados sintéticos, não relações de ca
 data/        dataset original (não deve ser alterado)
 docs/        enunciado e dicionário de dados (Read_Dataset_Coffee_Health.md) e trilha do projeto (trilha_projeto.csv)
 notebooks/   notebook com a análise (analise_coffee_health_v1.ipynb é a versão entregue)
-scripts/     gerador do documento impresso no padrão ABNT
+scripts/     geradores do documento impresso (ABNT) e dos roteiros individuais
 ```
 
 ## Requisitos
@@ -54,6 +54,18 @@ O documento de análise fica em `docs/documento/` (`.docx` editável e `.pdf` pa
    ```
 
 A opção `--pdf` abre o arquivo no Word para atualizar o sumário, as listas e a numeração e exportar o PDF; exige Windows com Microsoft Word. Sem ela, só o `.docx` é gerado, e o sumário é atualizado ao abrir o arquivo no Word (F9).
+
+## Roteiros da apresentação
+
+O roteiro completo da apresentação presencial (10 minutos) fica em `apresentacao/roteiro_apresentacao.md`. A partir dele são gerados, em `apresentacao/roteiros/`, um roteiro individual por integrante: uma página interativa (`.html`, com cronômetro de ensaio, cartões de perguntas e lista de preparação) e uma versão para imprimir (`.pdf`). Comece por `apresentacao/roteiros/index.html`.
+
+Para atualizar depois de editar o Markdown:
+
+```
+python scripts/gerar_roteiros.py --pdf
+```
+
+A opção `--pdf` usa o Edge ou o Chrome em modo headless; sem ela, só as páginas `.html` são geradas.
 
 ## Entregas
 
