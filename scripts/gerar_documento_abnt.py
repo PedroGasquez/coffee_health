@@ -149,7 +149,7 @@ def elementos_pre_textuais(d):
         "(r = 0,9998); o consumo médio de café diminui à medida que a qualidade do sono melhora (2,98 no sono "
         "ruim contra 2,05 no excelente); e a média de horas de sono cai de 7,25 h no estresse baixo para 4,45 h "
         "no estresse alto. A árvore de decisão construída para prever a qualidade do sono obteve acurácia de "
-        "56,40%, equivalente à da classe majoritária; refeita com a inclusão de Sleep_Hours, alcançou 96,95%. "
+        "56,40%, equivalente à da classe majoritária; com a inclusão de Sleep_Hours, alcançou 96,95%. "
         "Quanto às hipóteses, confirmou-se a associação negativa, "
         "fraca e consistente, entre café e duração do sono; confirmou-se parcialmente a piora dos indicadores "
         "acima de 400 mg diários de cafeína, sem efeito de limiar; confirmou-se que a associação entre café e "
@@ -657,9 +657,9 @@ def questoes(d):
     d.paragrafo(
         "Como referência, calculou-se a acurácia de um classificador trivial, que sempre prevê a classe mais "
         "frequente (Good). Além da árvore sem limite de profundidade, treinou-se uma árvore com profundidade "
-        "máxima igual a 3, a fim de observar o efeito do sobreajuste (*overfitting*). De forma complementar, "
-        "as duas árvores foram treinadas novamente com a inclusão de Sleep_Hours, variável que não consta "
-        "entre os atributos do enunciado, nos mesmos registros de treinamento e de teste. A Tabela 9 compara "
+        "máxima igual a 3, a fim de observar o efeito do sobreajuste (*overfitting*). As duas árvores "
+        "foram treinadas também com a inclusão de Sleep_Hours, variável que não consta entre os atributos "
+        "do enunciado, nos mesmos registros de treinamento e de teste. A Tabela 9 compara "
         "os modelos, e a Figura 7 apresenta a matriz de confusão e a importância dos atributos das árvores "
         "limitadas, com e sem Sleep_Hours."
     )
@@ -696,16 +696,16 @@ def questoes(d):
         "fortemente entre as quatro classes."
     )
     d.paragrafo(
-        "O modelo refeito com Sleep_Hours confirma essa explicação. A árvore com profundidade máxima 3 passa "
-        "a acertar 96,95% dos registros de teste (97,32% no treino), 40,55 pontos percentuais acima do "
+        "O modelo com Sleep_Hours confirma essa explicação. A árvore com profundidade máxima 3 "
+        "acerta 96,95% dos registros de teste (97,32% no treino), 40,55 pontos percentuais acima do "
         "classificador de referência, e a árvore sem limite de profundidade chega a 96,80%, de modo que a "
         "profundidade adicional não traz ganho. Na árvore limitada, Sleep_Hours concentra 100,00% da "
-        "importância, e os seis atributos do enunciado deixam de ser utilizados. Os 61 erros no teste ocorrem "
+        "importância, e os seis atributos do enunciado não são utilizados. Os 61 erros no teste ocorrem "
         "todos nos valores de fronteira entre duas classes (8 erros em 5,0 h, 36 em 6,0 h e 17 em 8,0 h), nos "
         "quais a mesma quantidade de horas aparece em duas categorias de Sleep_Quality."
     )
     d.paragrafo(
-        "Esse ganho deve ser lido com cautela. Como Sleep_Quality corresponde, na prática, a faixas de "
+        "Esse resultado deve ser lido com cautela. Como Sleep_Quality corresponde, na prática, a faixas de "
         "Sleep_Hours (de 3 a 5 h, de 5 a 6 h, de 6 a 8 h e de 8 a 10 h), incluir essa variável equivale quase "
         "a informar a resposta ao modelo. O resultado não indica que os hábitos permitam prever a qualidade "
         "do sono; indica que, nesse conjunto de dados, o consumo de café, a cafeína, a idade, o índice de "
@@ -1129,7 +1129,7 @@ def conclusao(d):
         "praticamente a mesma informação (r = 0,9998); o consumo médio de café diminui à medida que a "
         "qualidade do sono melhora; e a duração do sono cai 2,80 horas entre o estresse baixo e o alto. A "
         "árvore de decisão, com acurácia de 56,40%, não superou a simples previsão da classe majoritária, o "
-        "que mostra que os atributos indicados não permitem prever a qualidade do sono. Refeita com a "
+        "que mostra que os atributos indicados não permitem prever a qualidade do sono. Com a "
         "inclusão de Sleep_Hours, a árvore alcançou 96,95%, com toda a importância concentrada nessa "
         "variável, o que confirma que a qualidade do sono é, nesses dados, uma faixa da duração do sono."
     )
