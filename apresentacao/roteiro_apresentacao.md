@@ -461,6 +461,7 @@ células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 | Q8 | `.predict` e `accuracy_score` | Prevê e mede o percentual de acerto |
 | Q8 | `classification_report`, `ConfusionMatrixDisplay` | Acerto por classe e matriz de confusão |
 | Q8 | `feature_importances_` | Peso de cada atributo na decisão |
+| Q8 | `ATRIBUTOS_Q8 + ["Sleep_Hours"]` e `df.loc[X_train.index, ...]` | Refaz o modelo com as horas de sono, nos mesmos registros de treino e teste |
 | Q10 | `df[df["Health_Issues"] != "Não informado"]` | Filtra só os registros preenchidos |
 | Q10 | `pd.crosstab(..., normalize="index") * 100` | Percentual de fumantes dentro de cada categoria |
 | LGPD | `groupby(colunas).size()` | Tamanho de cada grupo de quase-identificadores |
@@ -493,7 +494,7 @@ células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 
 #### Números-chave
 
-treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · `Caffeine_mg` com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
+treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · `Caffeine_mg` com 88,38% da importância · com `Sleep_Hours`: podada 97,32% / 96,95%, livre 100% / 96,80%, `Sleep_Hours` com 100% da importância, 61 erros nas fronteiras (5, 6 e 8 h) · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
 
 #### Perguntas prováveis
 
@@ -502,7 +503,8 @@ treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,
 | Por que separar treino e teste? | Para avaliar o modelo em dados que ele nunca viu. Avaliar no próprio treino mede memória, não aprendizado. |
 | O que é overfitting? | O modelo se ajusta demais ao treino, inclusive ao ruído, e erra em dados novos. Vimos 100% no treino e 38,9% no teste. |
 | Uma acurácia de 56% é boa? | Não. É igual à de prever sempre `Good`. O modelo não aprendeu nada útil. |
-| Como melhorar o modelo? | Incluindo `Sleep_Hours`: a acurácia no teste vai para cerca de 97%. Não usamos porque o enunciado define os seis atributos, e porque seria quase "entregar a resposta". |
+| Como melhorar o modelo? | Incluindo `Sleep_Hours`. Refizemos o modelo assim, como complemento, na própria Q8: a acurácia no teste vai de 56,40% para 96,95%, e `Sleep_Hours` fica com 100% da importância. A resposta oficial continua sendo a dos seis atributos do enunciado, porque incluir as horas de sono é quase "entregar a resposta". |
+| Se `Sleep_Hours` explica tudo, por que não chega a 100%? | Os 61 erros no teste estão nos valores de fronteira (5, 6 e 8 horas), em que o mesmo número de horas aparece em duas classes. Nenhum atributo separa esses casos. |
 | Por que `random_state=42`? | Fixa o sorteio para o resultado ser reproduzível. O 42 é convenção; qualquer número serviria. |
 | Por que `Caffeine_mg` e `Coffee_Intake` juntos, se são redundantes? | O enunciado pede os dois. A árvore usa praticamente só um deles, por isso a importância se concentra na cafeína. |
 | Por que não usar o `ID` como atributo? | É um número sequencial sem relação com o sono; o modelo poderia decorar registros por ele. |
@@ -520,13 +522,12 @@ treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,
 modelo = DecisionTreeClassifier(max_depth=5, random_state=RANDOM_STATE).fit(X_train, y_train)
 accuracy_score(y_test, modelo.predict(X_test))          # cerca de 0,558
 
-# Incluir Sleep_Hours nos atributos
-X2 = df[ATRIBUTOS_Q8 + ["Sleep_Hours"]]
-X2_train, X2_test, y2_train, y2_test = train_test_split(
-    X2, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
-)
-modelo2 = DecisionTreeClassifier(max_depth=3, random_state=RANDOM_STATE).fit(X2_train, y2_train)
-accuracy_score(y2_test, modelo2.predict(X2_test))       # cerca de 0,97
+# Modelo refeito com Sleep_Hours (já treinado na célula 76)
+accuracy_score(y_test, modelo_podado_sono.predict(X_test_sono))   # 0,9695
+
+# Só Sleep_Hours, sem os seis atributos do enunciado: o resultado é o mesmo
+so_sono = DecisionTreeClassifier(max_depth=3, random_state=RANDOM_STATE).fit(X_train_sono[["Sleep_Hours"]], y_train)
+accuracy_score(y_test, so_sono.predict(X_test_sono[["Sleep_Hours"]]))   # 0,9695
 
 # Q10 com outra coluna
 df_saude.groupby("Health_Issues", observed=True)["Age"].mean().round(2)
