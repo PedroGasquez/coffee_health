@@ -149,7 +149,8 @@ def elementos_pre_textuais(d):
         "(r = 0,9998); o consumo médio de café diminui à medida que a qualidade do sono melhora (2,98 no sono "
         "ruim contra 2,05 no excelente); e a média de horas de sono cai de 7,25 h no estresse baixo para 4,45 h "
         "no estresse alto. A árvore de decisão construída para prever a qualidade do sono obteve acurácia de "
-        "56,40%, equivalente à da classe majoritária. Quanto às hipóteses, confirmou-se a associação negativa, "
+        "56,40% e F1 macro de 0,18, equivalentes aos da classe majoritária. Quanto às hipóteses, confirmou-se a "
+        "associação negativa, "
         "fraca e consistente, entre café e duração do sono; confirmou-se parcialmente a piora dos indicadores "
         "acima de 400 mg diários de cafeína, sem efeito de limiar; confirmou-se que a associação entre café e "
         "problemas de saúde desaparece quando se controla a qualidade do sono; e rejeitou-se a influência de "
@@ -659,16 +660,31 @@ def questoes(d):
         "máxima igual a 3, a fim de observar o efeito do sobreajuste (*overfitting*). A Tabela 9 compara os "
         "modelos, e a Figura 7 apresenta a matriz de confusão e a importância dos atributos da árvore limitada."
     )
+    d.paragrafo(
+        "Além da acurácia, os modelos foram avaliados pelo F1-score, média harmônica entre precisão e "
+        "revocação (*recall*). O F1 macro é a média simples do F1 das quatro classes, de modo que cada classe "
+        "tem o mesmo peso e um modelo que ignora as classes minoritárias é penalizado; o F1 ponderado pondera "
+        "o F1 de cada classe pelo número de registros. Como as classes de Sleep_Quality são desbalanceadas, o "
+        "F1 é mais informativo que a acurácia neste problema."
+    )
     d.tabela(
-        "Acurácia dos modelos de classificação da qualidade do sono",
-        ["Modelo", "Acurácia no treino (%)", "Acurácia no teste (%)"],
+        "Acurácia e F1-score dos modelos de classificação da qualidade do sono",
         [
-            ["Referência (sempre prever Good)", "56,36", "56,40"],
-            ["Árvore de decisão sem limite de profundidade", "100,00", "38,90"],
-            ["Árvore de decisão com profundidade máxima 3", "56,51", "56,40"],
+            "Modelo",
+            "Acurácia no treino (%)",
+            "Acurácia no teste (%)",
+            "F1 macro no treino",
+            "F1 macro no teste",
+            "F1 ponderado no teste",
         ],
-        [8.0, 4.0, 4.0],
+        [
+            ["Referência (sempre prever Good)", "56,36", "56,40", "0,18", "0,18", "0,41"],
+            ["Árvore de decisão sem limite de profundidade", "100,00", "38,90", "1,00", "0,26", "0,40"],
+            ["Árvore de decisão com profundidade máxima 3", "56,51", "56,40", "0,19", "0,18", "0,41"],
+        ],
+        [5.0, 2.2, 2.2, 2.2, 2.2, 2.2],
         FONTE_AUTORES,
+        tamanho=TAMANHO_TABELA_MEDIA,
     )
     d.figura(PASTA_FIGURAS / "q8_arvore.png", "Matriz de confusão e importância dos atributos da árvore de decisão", FONTE_AUTORES)
     d.paragrafo(
@@ -677,6 +693,14 @@ def questoes(d):
         "profundidade limitada, a acurácia no teste sobe para 56,40%, valor que apenas iguala o do "
         "classificador de referência. A matriz de confusão confirma que o modelo prevê quase sempre a classe "
         "Good, embora Caffeine_mg responda por 88,38% da importância dos atributos."
+    )
+    d.paragrafo(
+        "O F1-score reforça essa leitura. A árvore limitada tem F1 macro de 0,18 e F1 ponderado de 0,41 no "
+        "teste, valores idênticos aos do classificador de referência: seu F1 é de 0,72 na classe Good, nulo em "
+        "Poor e Fair e de 0,01 em Excellent. A árvore sem limite obtém F1 macro maior no teste (0,26), apesar "
+        "da acurácia menor, porque distribui as previsões entre as quatro classes; ainda assim, o valor é "
+        "próximo do que se obteria sorteando as classes nas proporções observadas, e o F1 macro de 1,00 no "
+        "treino confirma o sobreajuste."
     )
     d.paragrafo(
         "Conclui-se que os seis atributos indicados não permitem prever a qualidade do sono nesse conjunto de "
@@ -1101,7 +1125,8 @@ def conclusao(d):
         "vez de presumidos como ausência de problema. Quanto aos padrões, o consumo de café e a cafeína são "
         "praticamente a mesma informação (r = 0,9998); o consumo médio de café diminui à medida que a "
         "qualidade do sono melhora; e a duração do sono cai 2,80 horas entre o estresse baixo e o alto. A "
-        "árvore de decisão, com acurácia de 56,40%, não superou a simples previsão da classe majoritária, o "
+        "árvore de decisão, com acurácia de 56,40% e F1 macro de 0,18, não superou a simples previsão da classe "
+        "majoritária, o "
         "que mostra que os atributos indicados não permitem prever a qualidade do sono."
     )
     d.paragrafo(
