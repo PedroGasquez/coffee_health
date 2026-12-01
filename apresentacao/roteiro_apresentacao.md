@@ -117,6 +117,7 @@ Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-le
 - **Treino e teste:** 80% dos dados ensinam o modelo e 20% ficam escondidos para avaliar.
 - **Acurácia:** percentual de acertos no teste.
 - **F1-score:** média entre precisão e *recall*. O F1 macro dá o mesmo peso a cada classe, então denuncia o modelo que ignora as classes pequenas.
+- **Recall:** dos registros de uma classe, quantos o modelo encontrou. O recall macro é a média entre as quatro classes; a meta testada foi 75%.
 - **Overfitting:** o modelo decora o treino (100% de acerto) e erra em dados novos (38,9%).
 
 **LGPD**
@@ -147,6 +148,7 @@ Frase para decorar: **"pandas manipula, matplotlib e seaborn desenham, scikit-le
 | Sono por estresse | `Low` 7,25 h · `Medium` 5,58 h · `High` 4,45 h |
 | Acurácia da árvore (Q8) | 56,40%, igual a chutar sempre `Good` (56,37%) |
 | F1 macro da árvore (Q8) | 0,18, o mesmo de chutar sempre `Good` |
+| Melhor recall macro (Q8) | 31,94% (Regressão Logística balanceada), longe da meta de 75% |
 | Café × horas de sono (H1) | r = −0,19; cerca de 10 minutos a menos por unidade |
 
 ### 2.6 O fio da história
@@ -477,6 +479,7 @@ células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 - **Poda (`max_depth=3`):** limitar a profundidade reduz o overfitting.
 - **Baseline:** o resultado de um "modelo" trivial. Prever sempre `Good` acerta 56,37%. Um modelo só é útil se superar isso.
 - **F1 macro:** média do F1 das quatro classes, cada uma com o mesmo peso. A árvore podada tem 0,18, igual à baseline, porque quase só prevê `Good` (F1 0,72 em `Good` e praticamente zero nas outras). A árvore livre tem 0,26 no teste e 1,00 no treino: de novo, overfitting.
+- **Recall macro e a meta de 75%:** comparamos as árvores com Regressão Logística, KNN, Naive Bayes e rede neural, nos mesmos seis atributos. O melhor foi a Regressão Logística balanceada, com 31,94%: ela acha metade dos `Poor` e dos `Excellent`, mas só 11% dos `Good`. Com `Sleep_Hours`, uma árvore de profundidade 2 chega a 96,76%.
 - **Matriz de confusão:** linhas são as classes reais, colunas são as previstas; a diagonal são os acertos.
 - **Quase-identificador:** dado que sozinho não identifica, mas combinado identifica (`Age`, `Gender`, `Country`, `Occupation`).
 - **k-anonimato:** cada combinação de quase-identificadores deve aparecer em pelo menos k registros. Usamos k = 5.
@@ -486,7 +489,7 @@ células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 
 > "Na questão 8, treinamos uma Árvore de Decisão para prever a qualidade do sono com seis atributos, entre eles café, idade e IMC. Separamos 80% dos dados para treino e 20% para teste.
 >
-> A árvore sem limite acertou 100% no treino e só 38,9% no teste: overfitting. Limitando a profundidade a 3, chegou a 56,4%. Mas prever sempre `Good`, a classe mais comum, já acerta 56,4%. O F1 macro, que dá o mesmo peso a cada classe, confirma: 0,18, igual ao do chute. O modelo empata com o chute, porque a qualidade do sono depende das horas de sono, que não estão entre os atributos do enunciado.
+> A árvore sem limite acertou 100% no treino e só 38,9% no teste: overfitting. Limitando a profundidade a 3, chegou a 56,4%. Mas prever sempre `Good`, a classe mais comum, já acerta 56,4%. O F1 macro, que dá o mesmo peso a cada classe, confirma: 0,18, igual ao do chute. Testamos outros algoritmos: o melhor encontrou só 32% de cada classe, longe da meta de 75%. O modelo empata com o chute, porque a qualidade do sono depende das horas de sono, que não estão entre os atributos do enunciado.
 >
 > Na questão 10, usamos só os 4.059 registros com `Health_Issues` preenchido. O IMC sobe com a gravidade, de 24 para 27 e 32. O café, não: o grupo `Severe` consome menos que o `Mild`, e tem só 17 pessoas. Não podemos afirmar que o café causa problemas de saúde: associação não é causalidade, e os dados são sintéticos.
 >
@@ -496,7 +499,7 @@ células 72 a 80 (Q8), 87 a 94 (Q10) e 95 a 106 (LGPD).
 
 #### Números-chave
 
-treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · F1 macro no teste: podada e baseline 0,18, livre 0,26 · `Caffeine_mg` com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
+treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,40% · baseline 56,37% · F1 macro no teste: podada e baseline 0,18, livre 0,26 · melhor recall macro 31,94% (meta 75%); com `Sleep_Hours` 96,76% · `Caffeine_mg` com 88,38% da importância · 4.059 preenchidos: 3.579 / 463 / 17 · IMC 24,36 / 27,26 / 31,98 · fumantes 19,22% / 22,89% / 23,53% · café 2,69 / 2,80 / 2,49 · risco de reidentificação 89,1% → 2,37% → 0% · 9.763 registros preservados.
 
 #### Perguntas prováveis
 
@@ -505,6 +508,7 @@ treino 8.000 e teste 2.000 · árvore livre 100% / 38,90% · podada 56,51% / 56,
 | Por que separar treino e teste? | Para avaliar o modelo em dados que ele nunca viu. Avaliar no próprio treino mede memória, não aprendizado. |
 | O que é overfitting? | O modelo se ajusta demais ao treino, inclusive ao ruído, e erra em dados novos. Vimos 100% no treino e 38,9% no teste. |
 | Uma acurácia de 56% é boa? | Não. É igual à de prever sempre `Good`. O modelo não aprendeu nada útil. |
+| Algum modelo chega a 75% de recall? | Não com os seis atributos. O melhor, a Regressão Logística balanceada, ficou em 31,94% de recall macro. Balancear as classes só troca um erro por outro: ela passa a achar `Poor` e `Excellent`, mas perde quase todos os `Good`. |
 | Por que olhar o F1 e não só a acurácia? | Porque as classes são desbalanceadas: 56% são `Good`. A acurácia premia quem chuta a classe maior; o F1 macro dá o mesmo peso às quatro classes e caiu para 0,18, mostrando que o modelo ignora `Poor`, `Fair` e `Excellent`. |
 | Como melhorar o modelo? | Incluindo `Sleep_Hours`: a acurácia no teste vai para cerca de 97%. Não usamos porque o enunciado define os seis atributos, e porque seria quase "entregar a resposta". |
 | Por que `random_state=42`? | Fixa o sorteio para o resultado ser reproduzível. O 42 é convenção; qualquer número serviria. |

@@ -149,7 +149,8 @@ def elementos_pre_textuais(d):
         "(r = 0,9998); o consumo médio de café diminui à medida que a qualidade do sono melhora (2,98 no sono "
         "ruim contra 2,05 no excelente); e a média de horas de sono cai de 7,25 h no estresse baixo para 4,45 h "
         "no estresse alto. A árvore de decisão construída para prever a qualidade do sono obteve acurácia de "
-        "56,40% e F1 macro de 0,18, equivalentes aos da classe majoritária. Quanto às hipóteses, confirmou-se a "
+        "56,40% e F1 macro de 0,18, equivalentes aos da classe majoritária, e nenhum outro classificador testado "
+        "superou 32% de revocação macro. Quanto às hipóteses, confirmou-se a "
         "associação negativa, "
         "fraca e consistente, entre café e duração do sono; confirmou-se parcialmente a piora dos indicadores "
         "acima de 400 mg diários de cafeína, sem efeito de limiar; confirmou-se que a associação entre café e "
@@ -703,6 +704,42 @@ def questoes(d):
         "treino confirma o sobreajuste."
     )
     d.paragrafo(
+        "Para verificar se outro algoritmo alcançaria uma revocação (*recall*) macro de 75%, isto é, se "
+        "encontraria em média três quartos dos registros de cada classe, compararam-se as árvores com outros "
+        "classificadores treinados nos mesmos seis atributos e na mesma divisão: árvore de decisão e regressão "
+        "logística com pesos balanceados entre as classes, k vizinhos mais próximos (KNN, k = 15), Naive Bayes "
+        "e uma rede neural do tipo perceptron multicamadas. A Tabela 10 apresenta a revocação macro, a "
+        "ponderada (igual à acurácia) e a de cada classe no conjunto de teste."
+    )
+    d.tabela(
+        "Revocação (%) dos classificadores da qualidade do sono no conjunto de teste",
+        ["Modelo", "Macro", "Ponderada", "Poor", "Fair", "Good", "Excellent"],
+        [
+            ["Regressão logística balanceada", "31,94", "21,15", "46,88", "15,61", "10,82", "54,44"],
+            ["Árvore de decisão balanceada (profundidade 3)", "30,63", "19,70", "10,94", "51,22", "0,00", "60,37"],
+            ["Árvore de decisão sem limite de profundidade", "25,93", "38,90", "9,38", "22,44", "55,23", "16,67"],
+            ["Naive Bayes", "25,48", "55,70", "3,65", "0,24", "98,05", "0,00"],
+            ["KNN (k = 15)", "25,46", "53,75", "0,52", "7,80", "92,02", "1,48"],
+            ["Rede neural (perceptron multicamadas)", "25,18", "56,20", "0,00", "1,71", "99,02", "0,00"],
+            ["Árvore de decisão com profundidade máxima 3", "25,07", "56,40", "0,00", "0,00", "99,91", "0,37"],
+            ["Referência (sempre prever Good)", "25,00", "56,40", "0,00", "0,00", "100,00", "0,00"],
+        ],
+        [5.2, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8],
+        FONTE_AUTORES,
+        tamanho=TAMANHO_TABELA_MEDIA,
+    )
+    d.paragrafo(
+        "Nenhum modelo se aproxima da meta. O melhor resultado, da regressão logística balanceada, é de "
+        "31,94%, 43 pontos percentuais abaixo de 75%. O balanceamento das classes apenas desloca o erro: esse "
+        "modelo encontra 46,88% dos registros Poor e 54,44% dos Excellent, mas somente 10,82% dos Good, e sua "
+        "revocação ponderada cai para 21,15%. Os demais classificadores repetem o comportamento da referência, "
+        "com revocação macro entre 25,07% e 25,48%, porque preveem quase sempre a classe Good. Como "
+        "referência fora do enunciado, uma árvore com profundidade 1 que inclui Sleep_Hours atinge 75,10% de "
+        "revocação ponderada, mas apenas 47,80% de revocação macro; com profundidade 2, a revocação macro "
+        "chega a 96,76%. Os algoritmos de conjunto (*ensemble*), como floresta aleatória, não foram avaliados, "
+        "pois a biblioteca correspondente foi bloqueada pelo controle de aplicativos do sistema operacional."
+    )
+    d.paragrafo(
         "Conclui-se que os seis atributos indicados não permitem prever a qualidade do sono nesse conjunto de "
         "dados. As Questões 7 e 9 indicam o motivo: Sleep_Quality está ligada principalmente a Sleep_Hours, "
         "variável que não integra a lista de preditores, enquanto os atributos utilizados se sobrepõem "
@@ -714,7 +751,7 @@ def questoes(d):
     d.paragrafo(
         "Os registros foram agrupados simultaneamente por Stress_Level e Sleep_Quality e, para cada "
         "combinação, calcularam-se a quantidade de pessoas, a média de Coffee_Intake e a média de Sleep_Hours "
-        "(Tabela 10 e Figura 8)."
+        "(Tabela 11 e Figura 8)."
     )
     d.tabela(
         "Consumo de café e horas de sono por nível de estresse e qualidade do sono",
@@ -750,7 +787,7 @@ def questoes(d):
     d.paragrafo(
         "Conforme o enunciado, foram considerados somente os 4.059 registros em que Health_Issues está "
         "preenchido (40,59% do total). Para cada categoria, calcularam-se a quantidade de registros, as médias "
-        "das variáveis indicadas e a distribuição percentual de Smoking (Tabela 11 e Figura 9)."
+        "das variáveis indicadas e a distribuição percentual de Smoking (Tabela 12 e Figura 9)."
     )
     d.tabela(
         "Indicadores por categoria de problemas de saúde",
@@ -805,8 +842,8 @@ def hipoteses(d):
         "Dados e análise: calcularam-se as correlações de Pearson e de Spearman entre as duas variáveis; "
         "ajustou-se uma regressão linear múltipla de Sleep_Hours sobre Coffee_Intake, com Age, BMI, "
         "Physical_Activity_Hours, Smoking e Alcohol_Consumption como variáveis de controle; comparou-se a "
-        "média de sono em quatro faixas de consumo (Tabela 12); e repetiu-se a correlação em três faixas etárias "
-        "(Tabela 13). A Figura 10 ilustra os dois resultados."
+        "média de sono em quatro faixas de consumo (Tabela 13); e repetiu-se a correlação em três faixas etárias "
+        "(Tabela 14). A Figura 10 ilustra os dois resultados."
     )
     d.tabela(
         "Horas de sono por faixa de consumo de café",
@@ -855,7 +892,7 @@ def hipoteses(d):
         "Dados e análise: os registros foram divididos em dois grupos, até 400 mg e acima de 400 mg de "
         "Caffeine_mg, comparados por meio do teste *t* (Sleep_Hours e Heart_Rate) e do teste qui-quadrado "
         "(problema de saúde registrado). Em seguida, os indicadores foram calculados em seis faixas de "
-        "cafeína, para verificar se existe um salto na marca de 400 mg (Tabelas 14 e 15 e Figura 11)."
+        "cafeína, para verificar se existe um salto na marca de 400 mg (Tabelas 15 e 16 e Figura 11)."
     )
     d.tabela(
         "Indicadores nos grupos até 400 mg e acima de 400 mg de cafeína",
@@ -907,7 +944,7 @@ def hipoteses(d):
         "Dados e análise: calculou-se a proporção de registros com problema de saúde por nível de consumo de "
         "café, primeiro na amostra completa e depois dentro de cada categoria de Sleep_Quality. O consumo foi "
         "dividido em dois grupos, abaixo de 3 e a partir de 3 unidades, e também nas quatro faixas utilizadas "
-        "na Hipótese 1 (Tabela 16 e Figura 12)."
+        "na Hipótese 1 (Tabela 17 e Figura 12)."
     )
     d.tabela(
         "Proporção de registros com problema de saúde por consumo de café e qualidade do sono",
@@ -950,7 +987,7 @@ def hipoteses(d):
         "registro de problema de saúde; o teste *t* comparou as horas de sono de quem tem e de quem não tem "
         "cada hábito; a análise de variância comparou as horas de atividade física entre as categorias de "
         "Health_Issues; e calcularam-se as correlações de Pearson da atividade física com BMI, Heart_Rate e "
-        "Sleep_Hours. Os resultados dos hábitos binários constam da Tabela 17 e da Figura 13."
+        "Sleep_Hours. Os resultados dos hábitos binários constam da Tabela 18 e da Figura 13."
     )
     d.tabela(
         "Problemas de saúde e horas de sono por tabagismo e consumo de álcool",
@@ -965,7 +1002,7 @@ def hipoteses(d):
     )
     d.figura(PASTA_FIGURAS / "h4_habitos.png", "Hipótese 4: problemas de saúde por tabagismo e consumo de álcool", FONTE_AUTORES)
     d.paragrafo(
-        "Resultados: nas colunas da Tabela 17, \"sim\" e \"não\" indicam a presença e a ausência do hábito. Não "
+        "Resultados: nas colunas da Tabela 18, \"sim\" e \"não\" indicam a presença e a ausência do hábito. Não "
         "há diferença estatisticamente significativa: os problemas de saúde aparecem em 39,82% dos fumantes e "
         "em 40,78% dos não fumantes (p = 0,4477), e em 39,81% de quem consome álcool contra 40,93% de quem não "
         "consome (p = 0,3062). As horas de sono também não diferem (p = 0,4263 e p = 0,7358). A atividade "
@@ -1035,7 +1072,7 @@ def lgpd(d):
     )
     d.paragrafo(
         "Duas técnicas de anonimização foram aplicadas a uma versão dos dados destinada ao compartilhamento, e "
-        "a Tabela 18 compara o risco antes e depois de cada uma:"
+        "a Tabela 19 compara o risco antes e depois de cada uma:"
     )
     d.alineas([
         "generalização: a idade exata foi substituída por três faixas etárias (de 18 a 29, de 30 a 44 e de 45 a 80 anos);",
@@ -1126,7 +1163,8 @@ def conclusao(d):
         "praticamente a mesma informação (r = 0,9998); o consumo médio de café diminui à medida que a "
         "qualidade do sono melhora; e a duração do sono cai 2,80 horas entre o estresse baixo e o alto. A "
         "árvore de decisão, com acurácia de 56,40% e F1 macro de 0,18, não superou a simples previsão da classe "
-        "majoritária, o "
+        "majoritária, e nenhum dos outros classificadores testados passou de 31,94% de revocação macro, diante "
+        "de uma meta de 75%, o "
         "que mostra que os atributos indicados não permitem prever a qualidade do sono."
     )
     d.paragrafo(
